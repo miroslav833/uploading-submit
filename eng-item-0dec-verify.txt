@@ -1,0 +1,8 @@
+Key: 5.5 MN. The figure shows a bored pile (drilled hole, cage, tremie concrete), 800 mm across and 18.0 m long, in clay to 10.0 m (q_c 1.0 MPa, f_s 50 kPa) over sand (q_c 10.0 MPa, f_s 60 kPa). LTRC report FHWA/LA.23/682 (2023), p. 193, gives Togliani's method: q_b = k3 q_c, q_c averaged 8D above to 4D below the tip (here 10.0 MPa, all sand), k3 = 0.1 + 0.01 x 22.5 = 0.325 for a bored pile, so Q_b = 3.25 MPa x 0.5027 m^2 = 1634 kN. Shaft f = k1 sqrt(q_c) in kPa with k1 = 1.1(0.4 + ln R_f) for R_f >= 1 % (clay, R_f 5.0 %, k1 2.210, f 69.9 kPa) and 1.2(0.8 + R_f/8) for R_f < 1 % (sand, R_f 0.60 %, k1 1.050, f 105.0 kPa). Shaft loads 1757 kN (10.0 m) and 2111 kN (8.0 m); total 5502 kN. The most tempting wrong answer comes from generic factors (0.5 q_c at the tip, shaft equal to f_s): 5.0 MN; R_f as a fraction gives 4.3, the driven lambda 6.0. These lines check it.
+
+import math
+k1 = lambda R: 1.2 * (0.8 + R / 8) if R < 1 else 1.1 * (0.4 + math.log(R))
+Qb = (0.1 + 0.01 * 18 / 0.8) * 10000 * math.pi * 0.4 ** 2
+Qs = math.pi * 0.8 * (k1(100 * 50 / 1000) * 1000 ** .5 * 10 + k1(100 * 60 / 10000) * 10000 ** .5 * 8)
+print(round((Qb + Qs) / 1000, 3))  # 5.502
+
