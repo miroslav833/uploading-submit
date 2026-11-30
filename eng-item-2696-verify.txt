@@ -1,0 +1,7 @@
+Readings from the figure: interior wall, both faces indoors; pier 1.20 m wide between doors 2.10 m high, storey 3.00 m; horizontal shear; one FRCM layer on each face over the pier; basalt grid, horizontal yarns 0.042 mm, vertical yarns 0.032 mm, E_f 89 GPa; tensile curve: stage A to 220 MPa, failure 1100 MPa (characteristic); conventional stress limit 650 MPa.
+
+CNR-DT 215/2018: 650 MPa lies beyond stage A, so alpha = 1.5 (Sec. 3.1); 1.5 x 650 = 975 MPa, not above 1100 MPa; design stress 0.90 x 975/1.5 = 585 MPa (Sec. 3.2, Table 3.1); l_f = min(2.10 m, H = 1.20 m) = 1.20 m (Fig. 4.1); V_t,f = (1/2) x 2 x 0.042 x 1200 x 0.80 x 585 = 23.59 kN (Eq. 4.1a). Competing routes: no amplification 15.7 kN; design from the composite failure stress 26.6 kN; eta_a 0.80 21.0 kN; l_f 2.10 m 41.3 kN; vertical yarns 18.0 kN.
+
+s = min(1.5 * 650, 1100)
+V = 1 / 2 * 2 * 0.042 * min(2100, 1200) * 0.80 * 0.90 * s / 1.5
+print(round(V / 1e3, 2))  # 23.59
