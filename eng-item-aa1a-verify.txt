@@ -1,0 +1,9 @@
+Readings from the drawing: perforated clay bricks with a 250 x 55 mm face, stretcher bond, 10 mm joints (bed joints 65 mm apart); vertical CFRP strip 200 mm wide, wet lay-up, t_f 0.165 mm, E_f 230 GPa, bonded directly on the bricks; strip end 110 mm above a crack along a bed joint, no anchorage; bricks f_bm 24 MPa, no tensile tests. Stem: FC 1.2, gamma_f,d 1.2.
+
+CNR-DT 200 R1/2013, Sec. 5.3.2 (pp. 56-58): f_btm = 2.4 MPa; b = 200 + 250 = 450 mm, k_b = sqrt((3 - 0.4444)/1.4444) = 1.330; Gamma_Fd = 1.330 x 0.031/1.2 x sqrt(24 x 2.4) = 0.2608 N/mm; f_bd = 1.304 MPa; Eq. 5.2 gives 113 mm, so l_ed = 150 mm; f_fdd = (1/1.2) sqrt(2 x 230000 x 0.2608/0.165) = 710.6 MPa; joints 65 mm < 150 mm, x 0.85; Eq. 5.7 factor 0.7333 x 1.2667 = 0.9289; F = 710.6 x 0.85 x 0.9289 x 200 x 0.165 = 18.51 kN. Competing routes: no 85 % joint rule 21.8 kN; no Eq. 5.7 19.9 kN; b = 250 mm 16.9 kN; b_d = 55 mm 17.0 kN; b_f/b held at 0.25 19.6 kN; FC left out 20.3 kN; k_G 0.093 mm 32.1 kN.
+
+import math
+G = math.sqrt((3 - 200/450) / (1 + 200/450)) * 0.031 / 1.2 * math.sqrt(24 * 2.4)
+f = math.sqrt(2 * 230000 * G / 0.165) / 1.2
+r = 110 / 150
+print(round(G, 4), round(f * 0.85 * r * (2 - r) * 200 * 0.165 / 1e3, 2))  # 0.2608 18.51
