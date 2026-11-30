@@ -1,0 +1,7 @@
+Key: 106 m^3/s. The drawing gives a bed width of 14.0 m, a break in slope to the floodplain at 2.6 m where the width is 22.0 m, a vegetation limit at 1.5 m (width 18.6 m), a flood drift line at 3.3 m and ice scars at 4.4 m. Bank height is the break, 2.6 m (Guidelines page 17), so Ycc = 2.6 + 1.0 = 3.6 m (page 18). A = 0.5 x (14 + 22) x 2.6 + 22 x 1.0 = 68.8 m^2, P = 14 + 2 x sqrt(4.0^2 + 2.6^2) = 23.54 m, R = 2.9225 m. B is over 10 m, so V = 14 R^0.6 S^0.4 = 1.5375 m/s and Q = 105.8 m^3/s. The drift line (3.3 m) is below 3.6 m, so highwater does not govern; ice scars are not highwater; the drainage area is over 100 km^2, so the runoff potential check does not apply. Taking the vegetation limit as the bank height gives 46.6 m^3/s, or 90.0 once the drift line is applied. The area and perimeter rule above the banks is the one that reproduces the Guidelines' own sample (page 61: B 1.5, h 1.2, T 6, S 0.014, n 0.055 gives V 2.5 m/s and Q 20 at Y 1.8 m). These lines check the key.
+
+import math
+A = 0.5 * (14 + 22) * 2.6 + 22 * 1.0
+P = 14 + 2 * math.hypot(4.0, 2.6)
+print(round(14 * (A / P) ** 0.6 * 0.0008 ** 0.4 * A, 1))  # 105.8
+
