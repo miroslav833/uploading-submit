@@ -1,0 +1,9 @@
+The answer is 151 kN m per metre (150.97 before rounding).
+
+The plan gives 27 degrees (30.0 grades) between the walls and the road axis, 8.0 m square to the walls and 8.4 m square to the free edges.
+
+SETRA, Ponts-cadres et portiques, guide de conception (1992), section 3.4.2 a) on page 48: for a shape factor eta = right width / right span below 2, the angle psi of M1 from the axis square to the free edges is phi + (100 - phi)(1 - 0.5 eta)^2, in grades. Here eta = 1.05 and psi = 45.79 grades, so M1 lies 54.21 grades or 48.79 degrees from the road axis.
+
+On the section square to the free edges: 400 x cos^2(48.79 deg) + (-40) x sin^2(48.79 deg) = 173.6 - 22.6 = 151.0.
+
+A direction square to the walls gives 51 and one half way to the axis 280. An elastic plate calculation of this slab puts M1 54 to 59 degrees from the road axis, which would give 75 to 113 instead; the question asks for the guide's estimate. The slab is a made-up case.
