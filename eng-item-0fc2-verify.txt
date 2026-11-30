@@ -1,0 +1,8 @@
+Key: about 4360 kN (4356.3). From the drawing: plate diameter 500 (u = 1570.8 mm), d = 1600 - 100 - 400 = 1100 mm, piles at (+-650, +-650), so l = 650 x sqrt(2) - 250 = 669.2 mm < d and the critical section is at l/2 (JSCE 2007 commentary to 9.2.2.3, item ii, printed p. 168): u_p = 2 pi (250 + 334.6) = 3673.3 mm. f_pcd = 0.9798, beta_d = 0.9765, beta_p = 0.8434, beta_r = 1.7369 (with u). V_pcd = 4356 kN. The likeliest slip is the d/2 section of Eq. (9.2.11) without the commentary, which gives 5961 kN. These lines check it.
+
+import math
+r, d, p, f, l = 250, 1100, 0.006, 24, 650 * math.sqrt(2) - 250
+u, up = 2 * math.pi * r, 2 * math.pi * (r + l / 2)
+V = (1000 / d) ** 0.25 * (100 * p) ** (1 / 3) * (1 + 1 / (1 + 0.25 * u / d)) * 0.2 * math.sqrt(f) * up * d / 1.3
+print(round(V / 1000, 1))  # 4356.3
+
