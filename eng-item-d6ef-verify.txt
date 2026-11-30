@@ -1,0 +1,8 @@
+Key: 677 kN. Figure data: block 2.40 x 1.00 x 0.80 m, 2.60 t/m3 (m 4.992 t, equal-volume sphere r 0.771 m), 27.0 m/s at 40.0 deg below horizontal; scree with 400 mm stones, M_E 4200 kN/m2, phi 35.0 deg; detail A: stud rails over the whole impact zone. ASTRA 12 006 (2008, v2.03): art. 6.3 uses the vertical speed, 17.36 m/s; art. 6.7 gives F = 2445/sqrt(e) kN and t = m v^2/F = 0.6149 sqrt(e). Art. 6.4 needs e >= 0.5, e >= t + 3 Omax and e >= 2t; with Omax 0.40 m the second governs, e = 2.089 m (2t alone gives 1.513 m). F = 1692 kN there; table 7.1 gives C = 0.4 for elements reinforced against punching, so A_d = 677 kN. The most tempting wrong answer is 2386 kN: only e >= 2t (1.513 m, F 1988 kN) and C = 1.2 for punching despite the stud rails. C = 0.4 at that thickness gives 795 kN; C = 1.2 at 2.089 m gives 2030 kN; the full speed gives 949 kN. These lines check it.
+
+import math
+V = 2.4 * 1.0 * 0.8; m = 2.6 * V; r = (3 * V / 4 / math.pi) ** (1 / 3); vz = 27 * math.sin(math.radians(40))
+K = 2.8 * r ** 0.7 * 4200 ** 0.4 * math.tan(math.radians(35)) * (m * vz ** 2 / 2) ** 0.6
+t1 = m * vz ** 2 / K; e = max(0.5, ((t1 + (t1 ** 2 + 12 * 0.4) ** 0.5) / 2) ** 2, 4 * t1 ** 2)
+print(round(0.4 * K / e ** 0.5, 1))  # 676.7
+
