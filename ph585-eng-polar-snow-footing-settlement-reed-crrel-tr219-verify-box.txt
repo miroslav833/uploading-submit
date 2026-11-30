@@ -1,0 +1,9 @@
+Key: 2.51 in. From the drawing, the snow from 12.0 to 15.0 ft without the ice lens averages G = 0.48029, the string readings in that zone average -14.70 C, and the 10 m reading is -20.0 C. Table II interpolated gives K = 0.48198 and 0.851756. With q = 1.806 ksf, Eq. 12 gives I = 0.7632 in on the summer K, and Eq. 11a gives 0.006757 and 0.003824 in/day, so the first year is 0.7632 + 120 x 0.006757 + 245 x 0.003824 = 2.511 in. The base temperature alone would give 2.63 in, and keeping the ice lens 1.39 in. These lines check the key.
+
+b, q = 6.0, 65.0 / 6.0 ** 2
+G = (0.5*0.471 + 0.5*0.475 + 0.4*0.479 + 0.6*0.483 + 0.8*0.488) / 2.8
+Ks = 0.447223 + 0.7 * (0.496881 - 0.447223)
+rate = lambda K: 0.700 * q / K * (0.575 - G) / (25.2 + q) * (b / (1 + b)) ** 2
+I = 2.65 / Ks * b / (2 + b) * q / (5 - q) * (0.520 - G) / (G - 0.359)
+print(round(I + 120 * rate(Ks) + 245 * rate(0.851756), 3))  # 2.511
+
