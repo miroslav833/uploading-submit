@@ -1,0 +1,7 @@
+The figure carries the clear opening, 152 mm square, lined with fibreglass liner facing the air on all four sides; taps 1.52 m apart reading 11.76 Pa; droplet relaxation time 0.400 ms and Schmidt number 7.50e6.
+Worked by hand: tau_w = 11.76 x 0.152/(4 x 1.52) = 0.2940 Pa and u* = (0.2940/1.20)^0.5 = 0.4950 m/s. With the insulated-duct ceiling fits of Table 2, tau+ = 3.651 at 0.37 m/s gives V+ = 0.019 x 3.651^0.74 = 0.04953, and tau+ = 10.25 at 0.62 m/s gives V+ = 0.014 x 10.25^0.71 = 0.07307. The weight is 0.500, so Eq. 21 gives V+ = 0.06016 and Vd = 0.06016 x 0.4950 = 29.78 mm/s, which is 30 mm/s.
+Smooth-ceiling fits give 5 to 10 mm/s, the steel-duct rows about 1 mm/s, the fits at the actual tau+ 31 mm/s and an interpolation of Vd 32 mm/s.
+This standard-library Python repeats it.
+u=(11.76*0.152/(4*1.52)/1.20)**0.5
+a=0.019*(4e-4*0.37**2/1.5e-5)**0.74; b=0.014*(4e-4*0.62**2/1.5e-5)**0.71; w=(u-0.37)/0.25
+print(a**(1-w)*b**w*u*1e3)   # 29.78
