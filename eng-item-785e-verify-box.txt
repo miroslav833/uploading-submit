@@ -1,0 +1,9 @@
+Key: 68.0 mm (67.96 unrounded), in the first output line of the attached notes.
+
+The drawing gives a 40 m (E-W) by 16 m (N-S) plan, 18 isolators on an 8 m grid, the centre of mass 1.5 m east of the centre of resistance, north-south shaking, and per isolator Keff,min 1.20 kN/mm, Keff,max 1.45 kN/mm, damping 30 %.
+
+IS 1893 (Part 6):2022: Teff,max = 2 pi sqrt(36000/(9.81 x 21600)) = 2.590 s; Sa/g = 1.36/2.590 = 0.5251; beta = sqrt(0.10/0.35) = 0.5345; Delta_SD = Z (Sa/g) beta g T^2/(4 pi^2) = 0.10 x 0.5251 x 0.5345 x 1667 mm = 46.78 mm (full Z). Delta_ID = Delta_SD [1 + 12 e y/(B^2 + D^2)] with e = 1.5 + 0.05 x 40 = 3.5 m, y = 20 m, B = 40 m, D = 16 m: factor 1.4526, Delta_ID = 68.0 mm.
+
+The most tempting wrong answers are 37.4 mm and 31.8 mm: both halve the zone factor as Part 1 does for the design basis earthquake, and then use either the US damping coefficient B = 1.7 or Part 1's damping table (0.50).
+
+Check: import math; T=2*math.pi*math.sqrt(36000/(9.81*21600)); d=0.1*1.36/T*math.sqrt(0.1/0.35)*9.81*T*T/(4*math.pi**2); print(round(1000*d*(1+12*3.5*20/1856),1))
