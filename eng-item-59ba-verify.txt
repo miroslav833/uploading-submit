@@ -1,0 +1,8 @@
+Key: 302 mm. From the drawing: maximum beam 3.20 m, step to sternpost 8.00 m, sternpost 1.20 m above the forebody keel line, step as tested 0.20 m. NACA Report 923, appendix, pages 12 and 13: d = 0.59 (La/b) alpha, d in percent beam, alpha the afterbody keel angle in degrees. La/b = 2.50, so d = 1.475 alpha. The sternpost is fixed, so a step of depth s leaves a keel angle alpha = atan((1.20 - s)/8.00), and s = 0.032 d. Solving the two together gives d = 9.44 percent beam, alpha = 6.40 degrees and s = 0.302 m. Measuring the afterbody length along the keel gives 304 mm and the unrounded constant 9.5/(2.61 x 6.2) gives 301 mm, both inside the accepted band. The most tempting wrong answer keeps the keel angle of the hull as tested, atan(1.00/8.00) = 7.125 degrees: d = 10.51 percent and 336 mm. Taking the sternpost angle, 8.53 degrees, gives 403 mm. These lines check the key.
+
+from math import atan, degrees
+d = 10.0
+for _ in range(50):
+    d = 0.59 * 2.5 * degrees(atan((1.20 - 0.032 * d) / 8.0))
+print(round(32 * d, 1))  # 302.2
+
