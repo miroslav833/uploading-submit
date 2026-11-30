@@ -1,0 +1,7 @@
+Key: 366 m. The drawing gives 55°, the sign 4.6 m from the nearest rail along the road, 6.05 m across the rails, a sidewalk, +2 %, a 10.0 m single-unit truck and 95 km/h. Clearance distance along the road: (4.6 + 2.0) + 6.05/sin 55° + 2.4/sin 55° = 16.916 m. Pedestrians: 16.916/1.22 = 13.87 s. Truck: 26.9 m of travel, about 8.7 s on Figure 10-2, times 1.1 for the grade, plus 2 s, about 11.6 s. The greater time is the pedestrian one, so Dstopped = 0.278 x 95 x 13.865 = 366.2 m. The truck time alone would give about 306 m. These lines check it.
+
+import math
+s = math.sin(math.radians(55))
+cd = 4.6 + 2.0 + 6.05 / s + 2.4 / s
+print(round(0.278 * 95 * cd / 1.22, 1))  # 366.2
+
