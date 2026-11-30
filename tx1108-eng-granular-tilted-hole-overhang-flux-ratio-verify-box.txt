@@ -1,0 +1,9 @@
+The numbers are only in the sketch: 46.0 g/s through a 9.5 mm floor hole, 0.30 mm glass beads with a 24 degree angle of repose, and in the second can the same hole in a panel whose normal points 20 degrees above the horizontal.
+
+In the convention of Sheldon and Durian the tilt is theta = 90 + 20 = 110 degrees. Their large-hole law is W/W0 = (cos theta + 0.78)/1.78. Worked by hand, cos 110 = -0.342, so W = 46.0 x 0.438/1.78 = 46.0 x 0.246 = 11.3 g/s.
+
+The most tempting wrong answer is 13.7 g/s, from setting alpha to the cosine of the angle of repose, an idea the paper tests and does not support. Scaling by projected area gives no flow, and a cut-off at 114 degrees gives 1.6 g/s.
+
+A one-line Python check prints 11.3. It is import math; print(round(46.0*(math.cos(math.radians(110))+0.78)/1.78, 1))
+
+The law and alpha = 0.78 are in Sheldon and Durian, Granular Matter 12, 579 (2010), open at arXiv:0810.0495.
