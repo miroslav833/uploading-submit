@@ -1,0 +1,8 @@
+Key: 104 kN/m. From the drawing: H-shaped barrette 2.80 m long in the direction of movement and 1.00 m wide, 0.20 m from its face to the crest, slope 1.5 horizontal to 1 vertical, marked level 0.60 m below the ground; creep pressure 400 kPa, shaft friction 50 kPa, short-duration frontal modulus 15.0 MPa. Fascicule 62 Titre V, annex C.5. Article 2: friction length 2.80 - 1.00 = 1.80 m per side. Article 3: plateaus 400 and 2 x 1.80 x 50 = 180 kN/m, equal moduli. Article 5: O is 1.067 m above the ground on the axis, 5B = 5.00 m of soil is reached 3.20 m below it, ratio 1.667/4.267 = 0.3906 on the plateaus: 156.2 and 70.3 kN/m. Article 6: zc = 2.00 m, ratio 0.65 on the whole law. Article 4: permanent state 0.65 x 2 x 7500 x 0.006 = 58.5 kN/m. Article 8: the short-duration law reaches 58.5 kN/m at 3.0 mm, so the braking brings it to 6.0 mm: 0.65 x (90 + 70.3) = 104.2 kN/m. The most tempting wrong answer is 117 kN/m, from adding the two separate responses, from ignoring the crest, or from friction on the full 2.80 m. These lines check the key.
+
+t = ((0.2 + 1.4) / 1.5 + 0.6) / ((0.2 + 1.4) / 1.5 + (5.0 - 0.2) / 1.5)
+s = 0.5 * (1 + 0.6 / 2.0)
+rv = s * 2 * 7500 * 0.006
+d = rv / (s * 2 * 15000) + 0.003
+print(round(s * (min(15000 * d, 400 * t) + min(15000 * d, 180 * t)), 1))  # 104.2
+
