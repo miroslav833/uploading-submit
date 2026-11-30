@@ -1,0 +1,10 @@
+From the drawing, the mean density is (0.06×130 + 0.10×150 + 0.16×270)/0.32 = 206.25 kg/m³. With 105 kPa, Eq. 7 gives 0.7605 Mg/m³, and Eq. 1 gives a sinkage of 0.2332 m, an arc of 0.5040 m and a parameter of 41.58 kg/m. One side has 1491 + 1520 + 501 = 3512 N with h_r = 0.32/0.22 = 1.4545, and the vehicle has twice that, 7.024 kN. Without the deep-snow factor it would be 5.76 kN, and with the second-axle coefficient on the third axle 7.96 kN. Eq. 7 and Eq. 1 reproduce the sinkages of six rows of Table C1 to about 4 percent, and Eq. 8 reproduces three predictions there to within 1.5 percent. These lines check the key.
+
+import math
+h, r, w = 0.32, 0.50, 0.40
+rho = (0.06 * 130 + 0.10 * 150 + 0.16 * 270) / h
+z = h * (1 - rho / 1000 / (0.519 + 0.0023 * 105))
+a = r * math.acos((r - z) / r)
+side = 13.6041 * (rho * w * a) ** 1.26 + (0.0475 * 22000 + 0.0246 * 14000) * h / 0.22
+print(round(2 * side))  # 7024
+
