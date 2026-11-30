@@ -1,0 +1,7 @@
+The answer is 0.0035 (0.00347 before rounding).
+
+The drawing gives a body 480 mm long and 120 mm in diameter, a strut chord of 260 mm, a propeller of 250 mm, and the propeller at the aft end of the pod, so the unit is a pushing pod. Section 3.2.3 of ITTC 7.5-02-03-01.3 (Rev. 02, 2021, page 14) gives the inflow speed for a pushing pod as [0.25 (nP)^2 + 0.75 V_A^2]^0.5. Here V_A = 0.55 x 15 x 0.25 = 2.0625 m/s, nP = 15 x 0.275 = 4.125 m/s and the inflow speed is 2.728 m/s.
+
+Form factors: body 1.5 x 0.25^1.5 + 7 x 0.25^3 = 0.297, strut 2 x 0.18 + 60 x 0.18^4 = 0.423. Friction coefficients from 0.075/(log10 Re - 2)^2: body 0.004549 on the model and 0.002007 on the ship, strut 0.005209 and 0.002194. Change of drag (section 3.4, page 16): body 1.863 N, strut 1.184 N, total 3.047 N. Divided by rho n^2 D^4 = 999.1 x 225 x 0.003906 this is 0.00347.
+
+The likeliest wrong answer is 0.0021, from the advance speed alone. The factor 0.8 of a pulling pod gives 0.0062. The case is made up, and the attached script prints every step.
