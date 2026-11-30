@@ -1,0 +1,6 @@
+Readings from the drawing: R = 18.00 mm, h = 45.0 mm (h/R = 2.5), acceleration towards the hemispherical bottom, ethanol with σ = 22.3 mN/m, ρ = 790 kg/m³ and contact angle 0. The stem sets the first lateral period to 1.500 s. In cgs units σ/ρ = 28.23 cm³/s², σ/(ρR³) = 4.840 s⁻² and ω₁² = (2π/1.500)² = 17.55 s⁻², so Ω² = 3.625. Salzman and Masica (NASA TN D-5058, p. 20, Eq. 4): Ω² = 2.6 + 1.84 Bo, so Bo = 0.557 and a = Bo σ/(ρR²) = 4.85 cm/s² = 48.5 mm/s². The other printed form 1.84(1.4 + Bo) gives 49.7 mm/s². The constant 1.5 of earlier work gives 101 mm/s², and 2.8 gives 39.1 mm/s².
+
+from math import pi
+k = 22.3 / 0.790 / 1.800**3
+Bo = ((2 * pi / 1.500)**2 / k - 2.6) / 1.84
+print(round(Bo * 22.3 / 0.790 / 1.800**2 * 10, 2))  # 48.54 mm/s²
