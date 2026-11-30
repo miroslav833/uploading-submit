@@ -1,0 +1,9 @@
+Key: 43.7 kN, in the first output line of the attached notes.
+
+The drawing gives a uniform steel shell 40.0 m high, mean diameter 3.00 m, thickness 12 mm, on a pile cap with bored piles; section S is 12.0 m below the top (x/h = 0.3); the borehole N values are 15 to 25 (Type II soil).
+
+k = 40/(1.5/sqrt2) = 37.71; Table 7 interpolated: CT = 69.77, Cv = 1.4117. A = 0.11310 m2, T = 69.77 x sqrt(600e3 x 40/(2e11 x 0.1131 x 9.81)) = 0.726 s. Sa/g = 1.36/T = 1.874, Ah = 0.12 x 1.874 x 0.75 = 0.1687. Table 12, pile foundation: Dv = 0.66 x 0.3^0.5 - 0.20 x 0.3 + 0.54 x 0.3^4 = 0.3059. V = 1.4117 x 0.1687 x 600 x 0.3059 = 43.7 kN.
+
+The most tempting wrong answer is 54.7 kN, from the raft-on-soil row of Table 12 (Dv = 0.3828), the form usually quoted for chimneys.
+
+Check: import math; T=69.7738*math.sqrt(600e3*40/(2e11*2*math.pi*1.5*0.012*9.81)); Ah=0.12*1.36/T*0.75; print(round(1.4117*Ah*600*(0.66*0.3**0.5-0.2*0.3+0.54*0.3**4),1))
