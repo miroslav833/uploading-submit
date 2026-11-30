@@ -1,0 +1,1 @@
+Answer is 38.3 W/m2. The drawing puts the test façade on the leeward side in run A and the windward side in run B, with a 20 m by 40 m street, so H/W = 0.50 and Smith's geometry factor is 1. The 10 m wind fits give 40.43 W/(m2 K) windward and 34.05 leeward at 6.00 m/s. Times 6.00 K, the rise is 38.3 W/m2. The free-stream fits fed the 10 m speed would give 32.9.
