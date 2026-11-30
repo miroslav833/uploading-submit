@@ -1,0 +1,5 @@
+Key: 2000000 cycles. From the drawing: grouted length 6.0 to 14.0 m below LAT (submerged zone, splash zone ends at 3.0 m below LAT, seabed at 26.0 m), shear keys inside the grout, cathodic protection on the outer steel, stress range 80.0 MPa. DNV-OS-J101 (May 2014), Table 7-15 note 5, page 135: shear keys within the grouted volume are designed with the S-N curves marked in air. Curve E in air: N = 10^12.010 / 80^3 = 1.999e6, below 1e7, so 2.00e6 cycles. The most tempting wrong answer takes the seawater curve with cathodic protection from the submerged row: 10^11.610 / 80^3 = 7.96e5. The free corrosion curve gives 6.66e5. These lines check the key.
+
+ds = 80.0
+print(round(10 ** 12.010 / ds ** 3), round(10 ** 11.610 / ds ** 3), round(10 ** 11.533 / ds ** 3))  # 1998619 795665 666392
+
