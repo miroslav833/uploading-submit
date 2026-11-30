@@ -1,0 +1,5 @@
+Key: 27 degC. Figure data: concrete slab on steel plate girders (Type 2, SDM Figure 3.2 group 2); surfacing 50 + 110 + 30 + 10 = 200 mm including waterproofing; deck at 8 mPD; normal road bridge, integral. SDM 2013 (consolidated to AMD 3/2025): Table 3.17 Te,min = 0 degC for Type 2 normal structures; Table 3.18 adds +3 degC for 200 mm surfacing; height correction 0.04 degC, negligible; Te,min = 3 degC. Clause 3.5.2(6): T0 = 30 degC for contraction. dT_N,con = 30 - 3 = 27 degC. The most tempting wrong answer is 13 degC (Eurocode Fig. 6.1 Te,min = 0 + 4 + 3 = 7 degC with a guessed T0 = 20 degC); T0 23 or 25 gives 16 or 18; leaving out the surfacing correction gives 30. These lines check it.
+
+te_min = 0 + 3 - 0.5 * 8 / 100
+print(round(30 - te_min))  # 27
+
