@@ -1,0 +1,8 @@
+Key: 0.54 N s/m. Both circles pass through the clamped point (0.22, 3.46) mS with the diameter along G. The air circle passes through the crossing (3, -1) mS, so D = (2.78^2 + 4.46^2)/2.78 = 9.93525 mS. The water circle passes through (7, -1) mS, so D = (6.78^2 + 4.46^2)/6.78 = 9.71386 mS. Added resistance: 4.00 x (102.9456 - 100.6517) = 9.1758 N s/m. Tip as a baffled piston: ka = 0.40756, 1 - J1(2ka)/(ka) = 0.080784, resistance 8.6367 N s/m. Difference 0.539. The most tempting wrong answers come from reading the right ends to 0.01 mS: ends 10.16 and 9.93 give D = 9.94 and 9.71, and then 0.895 N s/m. The low-frequency form (ka)^2/2 gives 0.297. The frequency sweep in the notes passes through both crossings with the key value. These lines check the key.
+
+from math import *
+x = 2*2*pi*20e3/1480*4.8e-3
+j = sum((-1)**k/(factorial(k)*factorial(k+1))*(x/2)**(2*k+1) for k in range(20))
+D = lambda g: ((g-.22)**2 + 4.46**2)/(g-.22)
+tip = 998*1480*pi*4.8e-3**2*(1-2*j/x)
+print(4000*(1/D(7)-1/D(3)) - tip)  # 0.539
