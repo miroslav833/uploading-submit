@@ -1,0 +1,8 @@
+Key: 24.8 cm/s. From the drawing: tank radius 2.00 cm, nozzle exit radius 0.20 cm, flat ground level 3.00 cm above the nozzle exit. NASA TM X-2348, symbol list page 2: the depth Hi is the height of the zero-gravity interface above the inlet. With a contact angle of 0 the interface is a hemisphere of the tank radius, and equal volume puts its lowest point R/3 below the flat level: Hi = 3.00 - 0.667 = 2.333 cm. Eq. (6), page 7: Rj = Ri + Hi tan 7 deg for Hi <= 12.4 Ri = 2.48 cm, so Rj = 0.4865 cm, and 1.5 = V^2 Ri^2 / (2 beta Rj) gives V = sqrt(3 x 16.8 x 0.4865) / 0.20 = 24.8 cm/s. Reynolds number 24.8 x 0.40 / 0.0061 = 1620, above 1500. The rounded rule Rj = Ri + 0.12 Hi of the same page gives 24.6 cm/s. The most tempting wrong answer puts the 3.00 cm ground level into the rule, which falls in the 11 degree branch: Rj = 0.6056 cm and 27.6 cm/s. These lines check the key.
+
+from math import tan, radians, sqrt
+Ri, b = 0.2, 16.8
+Hi = 3.0 - 2.0 / 3
+Rj = Ri + Hi * tan(radians(7))
+print(round(sqrt(3 * b * Rj) / Ri, 2))  # 24.76
+
