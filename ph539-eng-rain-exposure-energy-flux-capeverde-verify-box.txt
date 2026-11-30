@@ -1,0 +1,5 @@
+From the figure: A is open 18 min at 20 mm/h, B is open 3 min at 120 mm/h, and each plate is 30 mm by 180 mm. Eq. 19: KE_time = 5.94 I^1.37 J/m2/h. Energies are 0.583 J on A and 1.131 J on B, so the difference is 0.548 J.
+
+The per-depth power law (Eq. 22, 8.40 I^0.30) of the same paper gives 0.476 J instead.
+
+Check in Python: print(0.0054*5.94*(0.05*120**1.37-0.30*20**1.37))
