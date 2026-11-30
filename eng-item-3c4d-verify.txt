@@ -1,0 +1,9 @@
+Readings from the drawing: square heliostats 9.0 m x 9.0 m, hinge axis 5.5 m above ground; aligned grid with 18 m between centres along a row and 16 m between rows; external fence 14 m upwind of row 1, 8.0 m high, 30 % open; no internal fences; wind normal to the fence; gust 30 m/s at 10 m, open country, exponent 0.14, air 1.225 kg/m³; unit considered in row 3.
+
+SAND92-7009 (Peterka and Derickson 1992), Eq. 9 with K = 0.5 for the hinge moment (p. 42): AF = (14 + 32) x 18 = 828 m², AH = 2 x 81 = 162 m², AS = 18 x 8.0 x 0.70 = 100.8 m², GBA = (81 + 100.8)/828 = 0.2196. Fig. 27 peak curve: C = 0.90 - 3.2 GBA = 0.1974. Mean wind at hinge height (30/1.6)(5.5/10)^0.14 = 17.24 m/s, Q = 182.1 Pa. M = C Q A c = 0.1974 x 182.1 x 81 x 9.0 = 26.2 kN·m. Half-last-digit changes give 25.4 to 27.0 kN·m. Competing routes: K = 1 or the gross fence area 19.9 kN·m, fence left out 78 kN·m, gust dynamic pressure 67 kN·m, mean curve with gust pressure 31 kN·m, pressure at 10 m 31 kN·m.
+
+A, c, H = 81.0, 9.0, 5.5
+AF, AH, AS = 46 * 18, 2 * A, 18 * 8.0 * 0.7
+g = (0.5 * AH + AS) / AF
+Q = 0.5 * 1.225 * (30 / 1.6 * (H / 10) ** 0.14) ** 2
+print(round(g, 4), round((0.90 - 3.2 * g) * Q * A * c / 1e3, 1))  # 0.2196 26.2
