@@ -1,0 +1,7 @@
+Key: 10.3 kN/m2. Figure data: slope above 34 deg, roof 12 deg (alpha = 22 deg at the break B, the uphill roof edge), roof 11.0 m long, earth fill with rockfill armour (irregular surface); expert: dry flowing avalanche, d_L 1.60 m, v_L 18.0 m/s, roof bare. ASTRA 12 007 (2007): fig. 8.1 gamma = 3.0 kN/m3 (dry); fig. 8.2 mu = 0.35 (dry snow on an irregular surface); fig. 8.3 q_nL = 3.0 x 1.60 x cos 12 = 4.70 kN/m2, q_nU = 3.0 x 18^2 x sin 22 / (6 x 9.81) = 6.19 kN/m2, parallel components mu times the normal ones; fig. 8.4 raises the deflection force to 4 q_nU = 24.75 kN/m2 over 1.5 d_L = 2.4 m after the break. Largest parallel traction 0.35 x (4.70 + 24.75) = 10.3 kN/m2. The most tempting wrong answer is 7.3 kN/m2: the deflection force spread over the landing strip d_L / sin alpha (normal 18.25 kN/m2) times a guessed mu 0.4 (9.1 with mu 0.5, 6.4 with 0.35); the plane-surface mu 0.25 on the right normal gives 7.4 and no raised strip gives 3.8. These lines check it.
+
+import math
+a, b = math.radians(22), math.radians(12)
+qnL = 3.0 * 1.6 * math.cos(b); qnU = 3.0 * 18 ** 2 * math.sin(a) / (6 * 9.81)
+print(round(0.35 * (qnL + 4 * qnU), 2))  # 10.3
+
