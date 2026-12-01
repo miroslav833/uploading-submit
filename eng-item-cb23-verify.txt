@@ -1,0 +1,9 @@
+Key: 8.72 mm (8.724). From the figure: two fillet welds, one per face, 140 mm long, no run-off plates, so l = 140 - 2a each; N = +340 kN / -280 kN normal to the welds (tau_perp); V = +120 kN / -20 kN along the welds (tau_par); A 52 S, sigma_e = 355 N/mm2, road bridge. Fascicule 61 Titre V 1978: article 26.34 factors 1 + 0.5 x 280/340 = 1.412 (N to 480.0 kN) and 1 + 0.5 x 20/120 = 1.083 (V to 130.0 kN), page 87; article 26.33 tau_perp^2 + 1.2 tau_par^2 <= 0.435 sigma_e^2, page 87; stresses = force/(2 a l), page 85; l = 140 - 2a, page 83. 2a(140 - 2a) >= sqrt(480.0^2 + 1.2 x 130.0^2) x 1000/(0.6595 x 355) = 2138 mm2, so 2a^2 - 140a + 1069 = 0 and a = 8.72 mm (l = 122.6 mm). The most tempting wrong answer is 4.81 mm, from the CM66 comparison stress with k = 0.85 on throat-resolved stresses and no amplification; one shared factor of 1.412 on both components gives 9.01 mm; CM66 with both forces taken as lengthwise shear gives 8.37 mm and the full 140 mm length gives 7.64 mm. These lines check the key.
+
+import math
+L, se = 140.0, 355.0
+Fp = (1 + 0.5 * 280 / 340) * 340e3
+Fq = (1 + 0.5 * 20 / 120) * 120e3
+S = math.sqrt(Fp ** 2 + 1.2 * Fq ** 2) / (math.sqrt(0.435) * se) / 2
+print(round((L - math.sqrt(L * L - 8 * S)) / 4, 3))  # 8.724
+
