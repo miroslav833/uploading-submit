@@ -1,0 +1,9 @@
+Readings from the drawing: 4 storeys, H = 12.80 m, mechanism at z = 9.60 m; T_1 = 0.320 s, linear first mode, 5 % damping; record spectrum (5 %): 8.80 mm around T_1, 19.0 mm at 0.400 s; mechanism T = 0.400 s, damping 8 %; first mode only.
+
+CNR-DT 212/2013, 3.2.2.5: gamma_1 = 12/9 = 1.3333; psi = 0.750; eta(5) = 1, eta(8) = sqrt(10/13) = 0.8771; T/T_1 = 1.25, middle branch of Eq. (3.24): 8.80 x 0.75 x 1.3333 x 0.8771 x 1.5625/sqrt(0.0625 + 0.0625) = 34.11 mm; Eq. (3.23): max(34.11, 19.0) = 34.1 mm.
+
+Competing routes: eta inside the root as in the first branch 36.3; maximum of the floor spectrum over periods up to T (Eq. 3.22) 36.7; no eta 38.9; eta squared outside 29.9; third branch 3.8 S_d psi gamma eta 29.3; plain amplification (T/T_1)^2/|1 - (T/T_1)^2| 24.4; gamma = 1 25.6; mechanism taken at roof height 45.5; ground ordinate only 19.0.
+
+import math
+e = math.sqrt(10/13); r = 0.400/0.320
+print(max(8.80*0.75*12/9*e*r**2/math.sqrt((1 - r)**2 + 0.05*r), 19.0))  # 34.11
