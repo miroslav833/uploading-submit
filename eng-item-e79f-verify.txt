@@ -1,0 +1,13 @@
+Key: 1660 Ah (1657.2 unrounded), the line KEY C10 of the first output in the attached notes.
+
+Figure: loads 182 + 116 + 30 = 328 A constant; 53 cells; largest possible drops 1.10, 0.35, 0.95, 1.80 V; lowest load voltage 93.5 V; duty 90 min; 20 C; maker's table in A per 100 Ah of C10.
+
+KTA 3703 (2022-11): margin at least 10 % (4.3.3); discharge period at least 2 h (4.3.4); U_Zmin = (U_Vmin + dU_max)/n (Eq. 4-2); capacity at 20 C and K_limit at least 80 % of nominal (4.5.2.2 (3), (4)).
+
+By hand: I = 1.10 x 328 = 360.8 A; U_Zmin = 97.70/53 = 1.8434 V; 2 h row: 30.6 - 3.9 x 0.868 = 27.215 A per 100 Ah; 360.8/27.215 x 100 = 1325.7 Ah; /0.80 = 1657 Ah.
+
+The most tempting wrong answer is 1356 Ah (sized for 90 min: 1.5 h row gives 33.26 A per 100 Ah). Others: 1507 Ah (no margin), 1732 Ah (15 % margin), 1389 Ah (no voltage drops).
+
+Check: k=30.6-3.9*((93.5+4.2)/53-1.80)/0.05; print(1.10*328/k*100/0.80)
+
+Source: kta-gs.de/fileadmin/regelprogramm/3700/3703_engl_2022_11.pdf
