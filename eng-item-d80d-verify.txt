@@ -1,0 +1,10 @@
+Readings from the drawing: simply supported span 4.50 m, P at mid-span; I 300 x 150, web 15, flanges 20, b_w = 260 mm (mm); characteristic strengths 240 MPa tension and compression, 28.0 MPa in-plane shear; CoV 0.08; tested coating; no instability governs; self-weight negligible.
+
+CNR-DT 205/2007: gamma_f = 1.10 x 1.30 = 1.43; I = 1.3977e8 mm4, W = 9.318e5 mm3; M_Rd = 9.318e5 x 240/1.43 = 156.39 kNm; A_V = 260 x 15 = 3900 mm²; V_Rd = 3900 x 28/1.43 = 76.36 kN; M = 1.125 P, V = 0.5 P; Eq. (4.43): P = 1/sqrt((1.125/156.39)² + (0.5/76.36)²) = 102.8 kN, so 103 kN.
+
+Competing routes: moment and shear checked separately 139; linear interaction 72.8; gamma_f = 1.30 113; A_V = h t_w 109; separate checks with gamma_f = 1.30 153; no partial factor 147.
+
+import math
+I = (150*300**3 - 135*260**3)/12; W = I/150
+MR = W*240/1.43/1e6; VR = 260*15*28/1.43/1e3
+print(1/math.sqrt((4.5/4/MR)**2 + (0.5/VR)**2))  # 102.8
