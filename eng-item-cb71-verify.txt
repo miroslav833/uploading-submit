@@ -1,0 +1,15 @@
+Key: 161 kPa (161.2). Equivalent velocity 18.0 + 2.40 cot 10 deg = 31.611 m/s, q = 499.6 kPa, CN = 21.0/(499.6 x 0.32) = 0.13135. Smiley, NACA TN 2583 (1951), proposed method on p. 11: step 2, CN of the centre line = CN/0.95 = 0.13826 (Eq. 19); step 3, centre-line pressures from the two-dimensional planing plate with that load coefficient (Fig. 4), whose trim by Eq. (5) is 2.711 deg; step 4, across the beam the average of the separated-flow value of Eqs. (6) and (9) and of 1. At 0.95 of the length to the peak the two-dimensional pressure coefficient is 0.3873, centre line 193.5 kPa. At eta/b = 0.45 the separated-flow ratio is 0.666, the average 0.833. Pressure 161.2 kPa. The most tempting wrong answer is 139, with the separated-flow ratio alone and its own mean 0.88 in place of 0.95. Without the 0.95 the result is 153, with 0.88 for it 173, with the separated-flow ratio alone 129, with no fall across the beam 194. The distribution of the actual 10 degree trim scaled to the load gives 117, unscaled 369 with the factor 0.833. Taking 0.94, the mean of 1 and 0.88, in place of the printed 0.95 gives 162.8, and reading the force as the lift gives 163.6. Both are outside the accepted range. The resultant velocity gives 120. An elliptic fall across the beam gives 101 to 103. With linear theory along the plate it comes to 101, where the round product of the root of 19 and the root of 0.19 is a coincidence of the position of P. The second script integrates the two-dimensional pressures and returns Eq. (5) at four trims to five digits, the mean ratio 0.88 of the report, and the key again.
+
+from math import *
+def Z(f,a,b):
+    for _ in range(80):
+        m=(a+b)/2
+        if (f(m)>0)==(f(a)>0): a=m
+        else: b=m
+    return a
+Q=.5*(18+2.4/tan(radians(10)))**2
+t=Z(lambda t:2*pi/(cos(t)/tan(t/2)+tan(t/2)*log(2/(1-cos(t)))+pi-t-sin(t))-21/Q/.32/.95,1e-4,1)
+c,S=cos(t),sin(t); F=lambda s:c*s+(1-c)*log(1+s)+S*(sqrt(1-s*s)+asin(s)); L=lambda s:F(1)-F(s)
+s=Z(lambda s:L(s)-.95*L(-c),-c+1e-12,1); u=(1+s*c-S*sqrt(1-s*s))/(s+c)
+e=Z(lambda e:(pi-2*e+4*cos(e)+sin(2*e))/(8+2*pi)-.45,0,pi/2)
+print(Q*(1-u*u)*(1-(cos(e)/(1+sin(e)))**2/2))  # 161.2
