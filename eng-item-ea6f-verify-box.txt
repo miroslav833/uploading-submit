@@ -1,0 +1,9 @@
+Key: 75.4 mm (75.361 unrounded), at the end of the first output line of the attached notes.
+
+Data in the drawing: plan 40 m (east to west) by 16 m, 18 isolators on an 8 m grid, centre of resistance at the plan centre, centre of mass 1.8 m east of it, shaking north to south; one isolator has Keff,min 1.20 and Keff,max 1.55 kN/mm and a damping of 25 %.
+
+IS 1893 (Part 6):2022, p. 6: Teff,max = 2 pi sqrt(36000/(9.81 x 21600)) = 2.590 s; Sa/g = 1.36/2.590 = 0.5251; beta = sqrt(0.10/0.30) = 0.5774; Delta_SD = Z (Sa/g) beta g T^2/(4 pi^2) = 0.10 x 0.5251 x 0.5774 x 1667 mm = 50.53 mm. P. 7: Delta_ID = Delta_SD [1 + 12 e y/(B^2 + D^2)], with e = 1.8 + 0.05 x 40 = 3.8 m, y = 20 m, B = 40 m, D = 16 m (symbols on pp. 2 and 3): 50.53 x 1.4914 = 75.4 mm.
+
+The most tempting wrong answers are 37.7 and 40.8 mm. Both take half of the zone factor, as Part 1 does for its design coefficient; the second also takes the American damping coefficient 1.6. The formula of 6.1.2 prints Z itself.
+
+Check: from math import *; T=2*pi*sqrt(36000/(9.81*21600)); d=0.10*1.36/T*sqrt(0.10/0.30)*9.81*T*T/(4*pi**2); print(round(1000*d*(1+12*3.8*20/1856),2))
