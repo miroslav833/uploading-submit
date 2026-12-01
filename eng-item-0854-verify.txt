@@ -1,0 +1,9 @@
+The answer is 52.0 Pa (51.96 Pa before rounding).
+
+The drawing gives a fall of 5.0 m per 100 m of tunnel throughout, air flow downhill, and 1250 m from the fire to the lower portal.
+
+ASTRA 13001, edition 2021, V3.01, section 7.2.2 on page 28: Abb. 7.8 sets 135 K over 300 m for a lorry fire with extraction in operation, and 65 K over 800 m without it or before it starts. Gl. 7.20 multiplies the density difference by g, the heated length and the gradient, and Gl. 7.21 is the gas law.
+
+The densities at 91.0 kPa are 1.1042 and 0.7511 kg/m³, and 0.3531 x 9.81 x 300 x 0.050 = 51.96 Pa.
+
+The tunnel is an invented example, and the attached notes print each step.
