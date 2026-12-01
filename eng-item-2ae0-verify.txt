@@ -1,0 +1,10 @@
+Key: 41.4 kN. From the figure: 8 panels of 6.00 m, height 8.00 m, D in the third panel from the left, 10.00 m long; at each of the seven lower joints 380 kN permanent and 360 kN live load that may be absent; two channels back to back 110 mm apart, centroids 26.5 mm from the backs on the flange side, each 91.5 cm2, 846 cm4 and 20350 cm4; lacing on two faces parallel to the truss; 355 N/mm2. Shear of the third panel with live load on the five joints at its right: 380 x (15 - 3)/8 + 360 x 15/8 = 1245 kN, N = 1556 kN. Fascicule 61 Titre V, article 16: m = 3 (page 58, a vertical ends at the joint with the compressed chord), critical stress 0.82 x 3 pi^2 E I/(l^2 A) = 385.8 N/mm2 with I = 13847 cm4, below 461 N/mm2 for buckling sideways with m = 1; page 59: limit 355 (1 - 0.375 x 355/385.8) = 232.5 N/mm2, shear force pi/l x sqrt(m) x I/v0 x (355 - 232.5) x 85.04/232.5 = 41.4 kN with v0 = 81.5 mm. The most tempting wrong answers are 50.7 kN (m = 2.5) and 36.9 kN (live load on all joints). These lines check the key.
+
+from math import pi, sqrt
+N = (380 * 12 / 8 + 360 * 15 / 8) / 0.8 * 1000
+A, v, l, m = 2 * 9150, 81.5, 10000, 3
+I = 2 * (846e4 + 9150 * v ** 2)
+sc = 0.82 * m * pi ** 2 * 210000 * I / l ** 2 / A
+sb = 355 * (1 - 0.375 * 355 / sc)
+print(round(pi / l * sqrt(m) * I / v * (355 - sb) * (N / A) / sb / 1000, 2))  # 41.42
+
