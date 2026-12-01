@@ -1,0 +1,13 @@
+Key: 1730 kN (1731.8 unrounded), the line KEY of the first output in the attached notes.
+
+Drawing: shank 220 mm, 160 mm from the body face to the collar, hook seat 50 mm wide against the collar, hook below the shank; 34CrNiMo6 QT, Rp0.2 735, Rm 905 N/mm2; endurance limit of the root section 150 N/mm2 at 5e6 cycles (0 to maximum cycle, stated as maximum stress, 50 % survival); converter drive; 900 lifts.
+
+KTA 3905 (2020-12): non-redundant points with increased requirements, psi = 1.8 (5.3.2.1); static factors 1.5 (5.3.1.2); fatigue waived only up to 6000 cycles (5.1.2 b); N = U Zsch ka with ka = 3 (5.1.3) and Zsch = 10 for converter drives (KTA 3902 B 1.2.1); fatigue factor 2.5 on the finite-life strength (5.3.2.3). KTA 3902 B 1.2.2.1: S/N line from sigma_D at 5e6 to sigma_X at 1e4, sigma_X = 0.7 Rm when Rp/Rm >= 0.7.
+
+By hand: lever 135 mm; W = pi 220^3/32 = 1 045 365 mm3; N = 900 x 10 x 3 = 27 000; sigma_X = 633.5; c = log(500)/log(633.5/150) = 4.314; strength at 27 000 = 633.5 (2.7)^(-1/4.314) = 503.2; allowed 201.3 N/mm2 (static 490 does not govern); 0.9 G x 135 = 201.3 x 1 045 365, G = 1732 kN.
+
+The most tempting wrong answers are 2165 kN (fatigue factor 2.0), 2150 kN (psi 1.45), 4216 kN (lifts counted as cycles, fatigue waived) and 1962 kN (line drawn from the proof stress).
+
+Check: import math; c=math.log(500)/math.log(633.5/150); s=633.5*2.7**(-1/c)/2.5; print(2*s*math.pi*220**3/32/135/1.8/1e3)
+
+Sources: kta-gs.de/fileadmin/regelprogramm/3900/3905_engl_2020_12.pdf and .../3902_engl_2020_12.pdf
