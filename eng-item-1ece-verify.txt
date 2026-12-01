@@ -1,0 +1,9 @@
+Key: 2590 mm2. From the figure: 6.40 m between support axes, 5.20 m between faces, height 4.50 m, thickness 0.28 m; loads 80 kN/m at the top, 100 kN/m at 2.50 m above the bottom, 250 kN/m at the bottom; 25 MPa and 500 MPa. BAEL 91 revised 99, annex E.5. Span min(6.40, 1.15 x 5.20) = 5.98 m (page 174). Factors 2 - y/h = 1, 1.444, 2 (page 181): V = 724.4 x 2.99 = 2166 kN, tau = 2.1661/(0.28 x 4.50) = 1.719 MPa, tau/(fe/1.15) = 0.003954. Bracket 0.60 + 15 x 1.719/25 = 1.631. Lower network 0.50 x 1.631 x 0.003954 = 0.003225, of which only 0.75 x 0.003954 = 0.002966 has to reach mid-span (pages 181, 182): 0.002966 x 280 x 1800 = 1495 mm2. Upper network 0.30 x 1.631 x 0.003954 = 0.001935 over 0.45 h (single span, figure 5 on page 177): 1097 mm2. Sum 2592 mm2. The most tempting wrong answers are 2720 mm2 (short bars counted) and 2830 mm2 (span between axes). These lines check the key.
+
+l = min(6.4, 1.15 * 5.2)
+V = sum((2 - y / 4.5) * q for y, q in ((4.5, 80), (2.5, 100), (0.0, 250))) * l / 2
+t = V / 1000 / (0.28 * 4.5)
+r = t / (500 / 1.15)
+g = 0.6 + 15 * t / 25
+print(round(0.28 * 4.5 * 1e6 * (0.40 * min(0.5 * g, 0.75) * r + 0.45 * 0.3 * g * r)))  # 2592
+
