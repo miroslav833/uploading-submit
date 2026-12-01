@@ -1,0 +1,9 @@
+The answer is 23.6 m³/s (23.58 m³/s before rounding).
+
+The plan gives a tunnel of 2040 m and cross-passages at 140, 440, 740, 1040, 1340, 1580, 1740 and 1860 m.
+
+ASTRA 13002, edition 2008, V1.06, section 3.3.1 on page 10: a) for a tunnel without smoke extraction the affected stretch is the whole tunnel, at most 1200 m, and the velocity in each open door is at least 1 m/s; d) with one fan per station this must be met in full when a station fails.
+
+The worst stretch holds the doors from 740 m to 1860 m. With the left station running, the velocities from 1860 m back to 740 m are 1.000, 1.043, 1.254, 1.863, 3.046 and 4.896 m/s. Their sum is 13.10 m/s, and 13.10 x 1.80 m² is 23.58 m³/s. The right station would need 22.25 m³/s.
+
+A second calculation that marches from the fan instead confirms that 23.58 m³/s leaves 1.000 m/s in the last door. The tunnel is an invented example.
