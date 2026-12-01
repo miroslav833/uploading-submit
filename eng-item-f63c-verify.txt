@@ -1,0 +1,11 @@
+Readings from the drawing: b = 350 mm, b_f = 100 mm, t_f = 2 x 0.167 = 0.334 mm, E_f = 230 GPa, f_fk = 3000 MPa; f_cm = 20 MPa, f_ctm = 1.55 MPa, FC = 1.35; straight anchor in line with the sheet, d_a = 8 mm, hole 12 mm, stem 160 mm embedded, fan 130 mm at 22.5 deg half-angle, A_fc = 20 mm², f_fak = 3500 MPa; fan resin 70/25 MPa; column 400 x 400 mm, stem on its axis; section 300 mm from the end of the sheet; indoor.
+
+CNR-DT 200 R2/2026, 4.1.2-4.1.5 (pp. 43-53): Gamma_Fm = 1.25/4 x sqrt(20 x 1.55)/1.35 x 0.25 = 0.3222 N/mm; k_b = 1.1547; f_fdm = 769.2 MPa; f_fdm b_f t_f = 25.69 kN. N_PO = 43.0, N_S = pi x 12 x 160 x 2.0 x 5.568/2.70 = 24.88, N_DB = 135.3, N_FR = 33.25 kN, so sliding governs. F = 0.7 x (25.69 + 24.88)/1.30 = 27.23 kN < 73.2 kN.
+
+Competing routes: k_k omitted 38.9; gamma_f2 omitted 35.4; anchor diameter for hole 22.8; k_b omitted 25.4; k_b inside Gamma 26.3; preformed k_Gm 24.5; characteristic k_Gk 23.0; FC omitted 34.0; design f_fdd for f_fdm 20.8; sliding not checked 31.7; sheet alone 13.7; rupture cap 73.2; k_Gk 0.60 with sliding unchecked 27.5.
+
+import math
+G = 1.25/4*math.sqrt(20*1.55)/1.35*0.25; kb = math.sqrt((2-100/350)/(1+100/350))
+Fd = kb*math.sqrt(2*230e3*G/0.334)*100*0.334
+NS = math.pi*12*160*2.0*math.sqrt(20*1.55)/(2*1.35)
+print(0.7*(Fd + NS)/1.30/1e3)  # 27.23
