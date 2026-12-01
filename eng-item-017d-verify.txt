@@ -1,0 +1,10 @@
+Key: 85.4 kN m/m (85.39), the central value. From the figure: span from the web face a = 2.80 - 0.25 = 2.55 m; wheel 1.00 m inside the free edge, so c = 1.55 m; wheel 1.20 m from the deck end, the nearest side edge, so d = 1.20 m (d/a = 0.47 < 3); F 0.30 m from the end, x2 = 0.30 m, x1 = -0.90 m; h1/h2 = 0.45/0.20 = 2.25; P = 100 kN. BPEL 91 annex 12 B (page 277): lambda = (pi/20)(1 + c/a)(4 + h1/h2) = 1.578; mu = (1 + c/a)(1 - d/8a) = 1.513; p = 1/ch(lambda x1/c) = 0.690; q1 = 0.1 (c/a) max(1 - d/a, 0.03) = 0.0322; q = q1^(x2/a) = 0.667; Ma(F) = -(100 x 1.578/pi)(0.690 + 1.513 x 0.667) = -85.4 kN m/m. The most tempting wrong answer is 41.9 kN m/m, from a triangular 45 degree spread in place of the annex rule; dropping the side-edge term mu q although d/a is below 3 gives 34.6 kN m/m; the span taken from the girder axis gives 94.2 kN m/m. These lines check the key.
+
+import math
+P, a, c, d, x2, r = 100.0, 2.55, 1.55, 1.20, 0.30, 0.45 / 0.20
+lam = math.pi / 20 * (1 + c / a) * (4 + r)
+mu = (1 + c / a) * (1 - d / (8 * a))
+p = 1 / math.cosh(lam * (x2 - d) / c)
+q = (0.1 * c / a * max(1 - d / a, 0.03)) ** (x2 / a)
+print(round(P * lam / math.pi * (p + mu * q), 2))  # 85.39
+
