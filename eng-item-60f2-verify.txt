@@ -1,0 +1,7 @@
+The answer is 0.0803 (0.08029 before rounding).
+
+Moodie et al., Water Resources Research e2020WR027192, Eq. 16: alpha_YR = 8.2 [u* c_b/(w_s S0)]^-0.37 with c_b the total near-bed concentration. Slope from panel (b): S0 = 0.800/12500 = 6.40e-5. Then u* c_b/(w_s S0) = 416.7, alpha = 0.880, Z = w_s/(alpha kappa u*) = 0.665, and c(2.80)/c(0.20) = [(1.20/2.80)/(3.80/0.20)]^0.665 = 0.0803.
+
+The bulk Wright-Parker coefficient (alpha = 0.42) gives 0.00507 and the plain Rouse profile 0.109.
+
+A short check in Python 3: a=8.2*(0.05*6.4e-3/(0.012*6.4e-5))**-0.37; Z=0.012/(a*0.41*0.05); print(((1.2/2.8)/(3.8/0.2))**Z)   # about 0.0803
