@@ -1,0 +1,8 @@
+Key: 51.9 kN m (51.86). From the figure: column axes 6.30 m, column depth 0.40 m, so l = 5.90 m between inner faces; secondary beams 2.10 m from each axis, a = 1.90 and 4.00 m; p = 38 kN/m and P = 90 kN ultimate; beam 0.30 x 0.80 rectangular; columns 0.30 x 0.40 (0.40 in plane); clear heights 4.50 m (pinned footing) and 3.00 m; the first floor is the floor below the roof. BAEL 91 annex E.2: k = x(1 - x)(2 - x)/2.125 gives 0.1724 + 0.1358 (page 143); M' = 38 x 5.90^2/8.5 + 5.90 x 0.3082 x 90 = 319.3 kN m (page 149); h's = hs = 4.50 m, h'n = 0.9 x 3.00 = 2.70 m (page 145); K = 0.0128/5.90 = 2.169e-3, Ks = 0.0016/4.50 = 3.556e-4, Kn = 0.0016/2.70 = 5.926e-4; Mn = 319.3 x 5.926e-4/(2.169e-3 + 1.56 x 9.482e-4) = 51.9 kN m (page 150). Reading k off the printed scale as 0.172 and 0.136 gives 51.84 (51.8), which is also accepted. The most tempting wrong answer is 66.7 kN m, from the general end-node formula of E.2.4,11 and E.2.4,21 (no 1.56) with h'n = 0.8 hn; the same formula with h'n = 0.9 hn gives 60.7 kN m, and an elastic sub-frame (2EI/l for the beam, 4EI/h and 3EI/h for the columns) gives 64.0 kN m. These lines check the key.
+
+l, P, p = 5.90, 90.0, 38.0
+k = lambda x: x * (1 - x) * (2 - x) / 2.125
+Mp = p * l ** 2 / 8.5 + l * P * (k(1.90 / l) + k(4.00 / l))
+K, Ks, Kn = 0.3 * 0.8 ** 3 / 12 / l, 0.0016 / 4.50, 0.0016 / 2.70
+print(round(Mp * Kn / (K + 1.56 * (Ks + Kn)), 2))  # 51.86
+
