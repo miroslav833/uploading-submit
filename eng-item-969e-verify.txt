@@ -1,0 +1,9 @@
+Key: 124 MPa (124.13). From the figure: strands stressed at 8 C; concrete at strand level 22 C at 2.5 h (end of casting) and 5.5 h, 62 C from 9.5 h to 15.5 h, 32 C at release, 19.5 h after anchoring; fprg = 1860 MPa, rho1000 = 2.5 %, Ep = 190 000 MPa, stress after anchoring 1440 MPa. BPEL 91 annex 6: area above 20 C up to release 454 C h, t_pa = 454/42 = 10.81 h (page 194); t_eb = 10.81 x 1.14^42 = 2653 h, t = 2673 h (page 196); annex 2 relaxation 6e-3 x 2.5 x 2.673^0.1694 x e^((7.742 - 7.5)/1.1) x 1440 = 31.8 MPa (pages 145 and 146); thermal loss 190 000 x 1e-5 x (62 - 8) x 0.90 = 92.3 MPa (pages 198 and 199); shrinkage nil during the cycle (page 195). Total 124.1 MPa. The most tempting wrong answer is 83.1 MPa, from the Eurocode 2 factor 0.5 in the thermal loss; the same factor with heating counted from the 22 C concrete gives 69.8 MPa (70.2 MPa with the Eurocode 2 relaxation law), heating counted from 20 C gives 104 MPa and no factor (1 - lambda) gives 134 MPa. These lines check the key.
+
+import math
+tpa = (3 * 2 + 4 * 22 + 6 * 42 + 4 * 27) / 42
+t = 19.5 + tpa * 1.14 ** 42
+mu = 1440 / 1860
+rel = 6e-3 * 2.5 * (t / 1000) ** (0.75 * (1 - mu)) * math.exp((10 * mu - 7.5) / 1.1) * 1440
+print(round(rel + 190000e-5 * (62 - 8) * 0.9, 2))  # 124.13
+
