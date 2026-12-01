@@ -1,0 +1,11 @@
+Readings from the drawing: unit 400 x 800 mm, four edges supported, vertical; panes 6 mm (outside) and 4 mm, air space 16 mm, clear uncoated glass; site altitude 50 m; outside -15 °C, room minimum 20 °C; gas space resistance 0.16 m²K/W; sealing data unknown.
+
+CNR-DT 210/2013, 4.8.4-4.8.5 and 6.3.4 (pp. 105-108, 190-192): winter scenario T_p = 30 °C, p_p = 990 hPa, p = 1030 hPa, H_p = 600 m, no sun; R 0.04/0.16/0.13 gives pane temperatures -10.76 and 6.21 °C, gas -2.27 °C; p_H = 0.012 x (50 - 600) = -6.60 kPa; p_C = 0.34 x (-32.27) - 4.0 = -14.97 kPa; p_i = -21.57 kPa; k5 = 0.05014, a* = 323.8 mm, phi = 0.3004; load 6.48 kPa on each pane.
+
+Competing routes: DIN 18008 winter corner (dT -25 K, dp +4 kPa, dH -300 m) 4.84; dT -25 K with the guide's sealing data 5.74; dH -300 m 5.58; T_p 27 °C 6.17; T_p 20 °C 5.46; no altitude change 4.50; mean of air temperatures as gas temperature 5.99; no barometric term 5.28; no load sharing 21.6; outer pane temperature as gas temperature 7.35.
+
+R = 0.04 + 0.16 + 0.13; q = 35 / R
+Ti = ((-15 + q*0.04) + (20 - q*0.13)) / 2
+pi = 0.012*(50 - 600) + 0.34*(Ti - 30) - 4.0
+astar = 28.9*(16*216*64/(280*0.05014))**0.25
+print(abs(pi) / (1 + (400/astar)**4))  # 6.48
