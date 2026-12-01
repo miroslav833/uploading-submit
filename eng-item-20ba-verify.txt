@@ -1,0 +1,15 @@
+Key: 417 mm2. From the figure: girder 2.80 x 0.60 m; levels 0.50, 1.10 and 2.45 m above the bottom; anchors 0.26 m high; 2.00, 2.00 and 1.80 MN along the girder and 0.20 MN downward at the top level; ft 2.4 MPa, fe 500 MPa; stage 2 on the side away from the tendons. BPEL 91 revised 99, annex 4. Prisms 0.60, 0.60, 0.70 m and regularisation length equal to the depth, 2.80 m (page 156). Steel stress 333.3 MPa, surface steel 240 mm2 (page 161). Bursting 0.283, 0.189, 0.283 MN, bound 0.300 MN, so 900 mm2 (page 162). Forces spread over 0.43, 0.43, 0.48 m (page 163). Largest shear at 1.315 m: 4.000 - 2.996 = 1.004 MN. Normal force on that cut (page 158, N = F - T, written there for the part above: 0.200 - 0.109): the part below gets 0.4545 x 0.20 = 0.0909 MN upward from the shear stresses of the section, so the cut is compressed. tau = 1.195 MPa; reduced shear 1.004 (1 - (2.4/3.585)^2) = 0.5540 MN; (0.5540 - 0.0909)/333.3 = 1389 mm2, more than 240 + 900 (page 164). Case b, side away from the tendons: 0.3 on each area (page 165), not added. 0.3 x 1389 = 417 mm2. The most tempting wrong answers are 499 mm2 (no transverse force), 342 mm2 (surface and bursting only) and 759 mm2 (all three added). These lines check the key.
+
+e, b, F, G, T, a = 2.8, 0.6, (2.0, 2.0, 1.8), (0, 0, -0.2), (0.5, 1.1, 2.45), 0.26
+d = [2 * min(0.5, 0.3), 2 * min(0.3, 0.675), 2 * min(0.675, 0.35)]
+W = [min((a + x) / 2, 2 * a) for x in d]
+N, M = sum(F), sum(f * (t - e / 2) for f, t in zip(F, T))
+def cut(t):
+    k, z = [min(1, max(0, (t - c) / w + 0.5)) for c, w in zip(T, W)], t / e
+    V = sum(f * x for f, x in zip(F, k)) - N * z - 6 * M / e ** 3 * ((t - e / 2) ** 2 - e * e / 4)
+    return abs(V), sum(g * x for g, x in zip(G, k)) - sum(G) * (3 * z * z - 2 * z ** 3)
+V, P = max(cut(e * i / 5600) for i in range(5601))
+A = V * (1 - (2.4 / (6 * V / (b * e))) ** 2) - P
+B = max([0.15 * max(F)] + [0.25 * (1 - a / x) * f / k for x, f, k in zip(d, F, (1, 1.5, 1))])
+print(round(0.3 * max(A, 0.04 * max(F) + B) / (1000 / 3) * 1e6))  # 417
+
