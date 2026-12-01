@@ -1,0 +1,13 @@
+Key: 223 kN (223.2 unrounded), the line KEY HS of the first output in the attached notes.
+
+Figure: three specimens, permanent deformation after unloading from each load step, measured over L0; pipe outer diameter da = 273.0 mm; ultimate loads 655, 641, 668 kN; S355J2+N bars t = 20 mm, certificate ReH 412, Rm 505 N/mm2; EN 10025-2 minima 345 and 470 N/mm2.
+
+KTA 3205.3 (2018-10): vertical clamps are rigid standard supports; yield load at 0.2 % of L0, L0 = da for clamps (5.1 (4), A 2); smallest measured value (A 4 (1)); F_H = min(P_Tr/4 or P_Tr/(2.4 K2), P_F/(1.6 K3)) (Table 5-1); P_Tr > 4 F_N gives HS = 1.7 F_N (5.1 (6)).
+
+By hand: limit 0.546 mm; specimen 2 at 240 + 20 x 0.136/0.25 = 250.9 kN (specimens 1 and 3: 276.8, 286.3); K3 = 1.194, K2 = 1.074; 250.9/(1.6 x 1.194) = 131.3 kN against 248.6 kN from the ultimate load; 641 > 525.2; HS = 1.7 x 131.3 = 223.2 kN.
+
+The most tempting wrong answers are 210 kN (1.5 for both factors: 250.9/(1.5 x 1.194) = 140.1, then 1.5 x 140.1), 241 kN (mean of the specimens), 197 kN (factor 1.5 for HS) and 267 kN (no K3).
+
+Check: pf=240+20*(0.546-0.41)/(0.66-0.41); fh=min(pf/(1.6*412/345), max(641/4, 641/(2.4*505/470))); print(641>4*fh, 1.7*fh)
+
+Source: kta-gs.de/fileadmin/regelprogramm/3200/3205_3_engl_2018_10.pdf
