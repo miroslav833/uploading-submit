@@ -1,0 +1,13 @@
+Key: 0.604 (0.60402 unrounded), the line KEY of the first output in the attached notes.
+
+Data in the drawing: height 10.00 m, crest 3.50 m, vertical part 2.50 m, face 0.95:1, base 10.625 m; levels 8.80, 9.30 and 9.70 m; no sediment; gallery 0.80 m by 1.80 m, floor 0.80 m above the base, drains 2.20 m from the heel; altitude 1760 m, 60 days with a mean of 3.5 degrees below zero; concrete 23.5 kN/m3.
+
+Directive, Part C1 (2017): water 10 kN/m3 (4.4.2); ice 0.035 sqrt(TL tw) = 0.507 m, at least 0.3 m at 500 m and 0.8 m at 2300 m, so 0.65 m at 1760 m, times 200 kN/m2 (4.4.9); drains reduce the uplift by at most 50 % (4.4.3) of the difference to the higher one of the pressures at the downstream and gallery levels, pi = pj - k (pj - pm), with pj on the straight line from heel to toe (Appendix 3); factors on friction 1.5, 1.3, 1.1 (Table 4-5).
+
+By hand, ice case: W = 23.5(35 + 0.475 x 56.25 - 1.44) = 1416.6 kN/m; pj = 88(1 - 2.2/10.625) = 69.78, pi = 69.78 - 0.5(69.78 - 8) = 38.89 kN/m2; U = (88 + 38.89)/2 x 2.2 + 38.89/2 x 8.425 = 303.4; N = 1113.2; T = 387.2 + 130 = 517.2 kN/m; tan phi = 1.3 x 517.2/1113.2 = 0.604. The other cases need 0.522 (full), 0.512 (design flood) and 0.477 (flood safety level).
+
+The most tempting wrong answers are 0.571 (ice from the formula without the least thickness), 0.592 (American rule for the drains) and 0.522 (ice left out).
+
+Check: pj=88*(1-2.2/10.625); pi=pj-0.5*(pj-8); N=23.5*(35+0.475*56.25-1.44)-(88+pi)/2*2.2-pi/2*8.425; print(1.3*(387.2+200*(0.3+0.5*1260/1800))/N)
+
+Source: pubdb.bfe.admin.ch/en/publication/download/8547
