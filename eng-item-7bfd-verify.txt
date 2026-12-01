@@ -1,0 +1,11 @@
+Key: 12.3 kN (12.28). Kuhn, NASA Memo 1-16-59L (1959), p. 20: CL = CL0 + (F/T) CT' sin(theta + alpha) + k (F/T) CT' sin(theta + alpha)/sqrt(1 + CT' S/(N Sp)), Eq. (14a); CX = (F/T) CT' cos(theta + alpha) - CD0 - k (F/T) CT' [1 - cos(theta + alpha)]/sqrt(1 + CT' S/(N Sp)), Eq. (16a); k = 1.6, p. 19, also for the drag. q = 288.42 Pa, S/(N Sp) = 0.7554, theta + alpha = 53 deg. CX = 0 gives CT' = 1.1927 and a thrust of 5951 N in all. Lift 4890 + 3422 + 3971 = 12283 N. Without the constant the result is 8.10, with the constant on the lift alone 8.97, on the drag alone 10.8, with no augmentation 5.68. Turning only the added mass flow gives 7.68, the momentum form with the drag of the undiminished slipstream 13.5, power-off forces scaled by the mass flow through the discs 5.98, the mean slipstream velocity in the added term 11.3, the whole slipstream turned 23.0. The recovery factor left out gives 13.7, the incidence left out of the angle 8.74. The notes repeat the key from the mass flows of the stream tubes.
+
+from math import *
+q=.5*1.225*21.7**2; S=17.3; A=pi*2.7**2; a=radians(53)
+X=lambda C:.72*C*(cos(a)-1.6*(1-cos(a))/sqrt(1+C*S/A))-.12
+x,y=.3,60
+for _ in range(90):
+    m=(x+y)/2
+    if X(m)<0: x=m
+    else: y=m
+print(q*S*(.98+.72*x*sin(a)*(1+1.6/sqrt(1+x*S/A)))/1e3)  # 12.28
