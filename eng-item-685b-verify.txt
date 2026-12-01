@@ -1,0 +1,10 @@
+Key: 44.3 kPa. From the figure: section 5.00 x 1.80 m, pushed along 5.00 m, depth 5.80 m; push 2850 kN; 2800 + 1300 kN vertical, 0.72 m off the centre at the base; friction 45 kPa, creep pressure 500 kPa; marl c' = 50 kPa, phi' = 30 degrees. Fascicule 62 Titre V, annex D, page 104: rigid-plastic base friction V tan(phi')/1.2 + c'A'/1.5 with the whole base compressed (0.72 < 5.00/6): 1972.6 + 300.0 = 2272.6 kN. Rest 577.4 kN. Page 106 refers to annex C.5 for the frontal reaction and for the friction along the movement, the latter from 1.5 B = 2.70 m (page 105). Annex C.5, page 93: equal moduli, so with one displacement over the depth the rest is shared by the depth integrals of the ratio 0.5 (1 + z/zc), zc = 4 B = 7.20 m in sand (page 95): 4.0681 m for the front, 2.4649 m for the sides. K delta = 577.4/6.5330 = 88.38 kN/m, below the plateaus 288 and 900 kN/m. At 5.80 m: 0.9028 x 88.38/1.80 = 44.3 kPa. The most tempting wrong answers are 35.6 kPa (side friction from the surface) and 71.2 kPa (no side friction). These lines check the key.
+
+from math import tan, radians
+L, B, D = 5.0, 1.8, 5.8
+rest = 2850 - 4100 * tan(radians(30)) / 1.2 - 50 * B * L / 1.5
+zc, d = 4 * B, 1.5 * B
+F = 0.5 * D + D ** 2 / (4 * zc)
+S = 0.5 * (D - d) + (D ** 2 - d ** 2) / (4 * zc)
+print(round(rest / (F + S) * 0.5 * (1 + D / zc) / B, 2))  # 44.33
+
