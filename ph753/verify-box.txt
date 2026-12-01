@@ -1,0 +1,6 @@
+Key: 61. The drawing gives 5 cm asphaltic concrete, 13 cm crushed gravel, 3 cm asphaltic concrete and a 23 cm slab, with k = 40 MPa/m. The overlay is 21 cm, under 25 cm and under the slab, so the pavement is rigid (section 5.4). Figure 6, top chart: t = 8 + 0.67 x 13 = 16.71 cm, F = 0.915 between 0.94 (30) and 0.89 (50), h_d = (0.6 x 16.71 + 23)/0.915 = 36.09 cm, below t + h = 39.71 cm. Figure 4 at 40 MPa/m: PLR = 10.472. Table 8, category C: PCN = 60.8. The most tempting wrong answer takes 1 cm of slab for 2.5 cm of asphalt, the gravel at one half and no factor F: h = 23 + 0.4 x 14.5 = 28.8 cm, which is a PCN of about 37 by these equations and 38 by the ICAO single-wheel definition. Rounding the load rating up to 11 gives 72. These lines check the key.
+
+t = 5 + 3 + 0.67*13
+h = (0.6*t + 23)/0.915
+p = -4.8057 + 0.7460*h - 0.0116*h**2 + 7.3659e-5*h**3
+print(round(h, 2), round(p, 3), round(-40.9244 + 21.9479*p - 3.1986*p**2 + 0.1939*p**3, 1))  # 36.09 10.472 60.8
