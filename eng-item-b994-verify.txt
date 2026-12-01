@@ -1,0 +1,9 @@
+Key: 116 kN/m2. The attached notes hold a closed form, a bisection and the other routes. Figure data: block 3.90 t, 1.50 m3 (r 0.7101 m), 22.0 m/s vertical; scree with 400 mm stones, M_E 4000 kN/m2, 36 deg; studs over the whole impact zone. ASTRA 12 006 (2008, v2.03): art. 6.7 gives F = 2692.2/sqrt(e) kN and t = 0.7011 sqrt(e) m. Art. 6.4 needs e >= 0.5 m, e >= t + 3 Omax and e >= 2t; the second governs, e = 2.252 m, t = 1.052 m, F = 1793.9 kN. Section 7 gives C = 0.4 for elements reinforced against punching, A_d = 717.6 kN. Art. 6.2, Fig. 6.3: d = 2r + 2(e - t) tan 30 = 2.806 m, area 6.183 m2, q_d = 116 kN/m2. The most tempting wrong answers are 150 (only e >= 2t, C = 0.4) and 449 (the same with C = 1.2). These lines check it.
+
+import math
+m, V, v = 3.9, 1.5, 22.0; r = (3 * V / 4 / math.pi) ** (1 / 3)
+K = 2.8 * r ** 0.7 * 4000 ** 0.4 * math.tan(math.radians(36)) * (m * v ** 2 / 2) ** 0.6
+t1 = m * v ** 2 / K; e = max(0.5, ((t1 + (t1 ** 2 + 12 * 0.4) ** 0.5) / 2) ** 2, 4 * t1 ** 2)
+d = 2 * r + 2 * (e - t1 * e ** 0.5) * math.tan(math.pi / 6)
+print(round(0.4 * K / e ** 0.5 / (math.pi * d * d / 4)))  # 116
+
