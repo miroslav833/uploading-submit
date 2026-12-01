@@ -1,0 +1,10 @@
+Key: 1440 mm2 (1439). From the figure: pad 160 mm long, 200 mm from the column face and 60 mm from the nose, so a = 280 mm; depth at the face 1400 mm, top bars 50 mm down, d = 1350 mm; width 500 mm; reaction 1300 kN; fc28 = 40 MPa, fe = 500 MPa. BAEL 91 annex E.6: delta = 4.82; tau_u = 1.300/(0.50 x min(1.35, 4 x 0.28)) = 2.32 MPa (page 188), below 4 MPa (page 189); z = min(0.7 d (1 + 0.1 delta), 2.4 a (0.4 + 0.1 x 4)) = min(1.401, 0.538) = 0.538 m; A = 0.364/(0.538 x 434.8) = 1557 mm2 (page 189); lambda = (4 + 12 x 2.32/40 - 1)/4 = 0.924; Sum Ar = 0.924 x 1557 = 1439 mm2 (page 189). The most tempting wrong answers are 1393 mm2 (full d in tau_u) and 1529 mm2 (fcj capped at 30 MPa in lambda). These lines check the key.
+
+a, d, V, b = 0.28, 1.35, 1.3, 0.5
+delta = d / a
+tau = V / (b * min(d, 4 * a))
+z = min(0.7 * d * (1 + 0.1 * delta), 2.4 * a * (0.4 + 0.1 * min(delta, 4)))
+A = V * a / (z * 500 / 1.15) * 1e6
+lam = max(0.1, (min(delta, 4) + 12 * tau / 40 - 1) / 4)
+print(round(lam * A))  # 1439
+
