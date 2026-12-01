@@ -1,0 +1,9 @@
+The figure gives a 1200 mm belt, two 480 mm spans, 8 mm pitch, 3.05 mm tooth height, 182 kN rigidity, 157 N initial tension, and band forces of 300 N and 74 N on a 225 mm drum. The motor drives the left pulley.
+
+There are 15 teeth in mesh on each pulley, R = 38.20 mm and A = B = 600 mm. Eq. 35 gives 0.5340 and Eq. 34 gives 0.500, so the torque at the jump is 35.64 N m. Less the present 25.425 N m, the increase is 10.2 N m.
+
+The same layout was tested in the paper at 157 N (Fig. 22, ratio 1) and jumped at a gross torque of about 37 N m, read by eye.
+
+Full tooth height lift gives 36.1 N m.
+
+Check in Python: from math import pi, exp; print(0.5*(314+0.673*(1-exp(-15/9.51))*182000*3.05*pi/600)*0.12/pi-226*0.1125)
