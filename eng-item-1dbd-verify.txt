@@ -1,0 +1,7 @@
+Readings from the drawing: decks 12.50 m and 8.00 m wide, gap 1.40 m, not connected, each on its own row of piers; overall depth 2.80 m including solid barriers. Stem: spans of 36.0 m, peak velocity pressure 1.05 kN/m², no traffic.
+
+CNR-DT 207/2008, G.11.2 (pp. 138-139): 1.40/12.50 = 0.112 < 1/4; independent decks, case b. D = 21.9 m, DG = 11.65 m. In units of q_p: f_Y1 = 7.886, m_Z1 = 12.80 (deck alone); f_Y2 = 26.28, m_Z2 = 95.92 (one deck of width D). Eq. (G.26b): max(7.886; 13.14 + (95.92 - 12.80)/11.65) = 20.275; F = 1.05 x 36 x 20.275 = 766.4 kN.
+
+Competing routes: deck taken as isolated 298; half of the single deck 497; shared by width 388; whole single deck 993; torque not reduced by m_Z1 808; both deck torques taken off 665; gap left out 728; wider deck 707; EN 1991-1-4 272 (deck alone) or 723 (one deck, eccentricity D/4). The depth enters only through the two ranges of D/htot, so the result does not depend on it within these ranges.
+
+print(1.05 * 36 * (0.6 * 21.9 + 0.2 * (21.9 ** 2 - 8 ** 2) / 11.65))  # 766.4
