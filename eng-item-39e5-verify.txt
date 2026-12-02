@@ -1,0 +1,8 @@
+Readings from the drawing: hanger 100 x 12.0 mm (1200 mm²); post-cured mixed laminate, glass mass fraction 0.50; X_k = 140.0 MPa from tests, CoV 0.08; indoor dry, normal temperature; G_k = 22.90 kN; office imposed load Q_k; 1.35 G_k + 1.5 Q_k; no significant cyclic loading.
+
+JRC EUR 27666: gamma_M = 1.15 x 1.35 = 1.5525; eta_ct = 0.9; eta_cm = 1.0; eta_cv,20 = 1/(2 - 0.5) = 0.667 (Table 10.1) -> column 0.67 of Table 2.8; office = medium-term (Table 2.7). Permanent level: R_d = 1200 x 0.9 x 0.65 x 140/1.5525 = 63.30 kN >= 30.92 kN. Medium-term level (permanent + medium): R_d = 1200 x 0.9 x 0.74 x 140/1.5525 = 72.07 kN; Q_k = (72.07 - 30.92)/1.5 = 27.44 kN (Figure 2.1, eta_cv about 0.732: 26.9 kN), so 27 kN to two significant figures.
+
+Competing routes: permanent-level factor 0.65 for G + Q 21.6; eta_cv,20 = 0.667 for G + Q 22.7; eta_cf = 0.9 added 22.6; no creep factor 44.3; long-term level 0.69 24.2; short-term level 0.80 31.3; eta_ct omitted 32.8; gamma_M2 x 1.2 (non-post-cured) 19.4; gamma_M1 = 1.35 20.3; gamma_M1 = 1.0 34.6.
+
+R = 1200*0.9*1.0*0.74*140/(1.15*1.35)/1000
+print((R - 1.35*22.90)/1.5)  # 27.44
