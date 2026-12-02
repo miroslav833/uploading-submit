@@ -1,0 +1,8 @@
+Readings from the drawing: two-layer ETFE cushion, regulated inflation; top-foil design membrane forces 1.25 kN/m (inflation only, permanent), 3.92 kN/m (snow, 0 °C), 2.75 kN/m (winter wind, 23 °C), 2.35 kN/m (summer wind, 50 °C); no tests.
+
+JRC132615, Eurocode Outlook No. 44: f_PM,d = 21/(1.1 x 1.05 x 1.8) = 10.10; f_LTL,d = 21/(1.1 x 1.05 x 1.2 x 0.7) = 21.65; f_ST,d = 21/(1.1 x 1.05) = 18.18; f_STH,d = 21/(1.1 x 1.05 x 1.2) = 15.15 N/mm². Required t: 123.8, 181.1, 151.3, 155.1 um; snow governs: 181 um.
+
+Competing routes: snow at room temperature (k_temp0 omitted) 259; snow as a short-term load 216; k_perm = 3.5 (unregulated single layer) 241; summer wind case alone 155; winter wind case alone 151; permanent case alone 124.
+
+f = 21/(1.1*1.05*1.2*0.7)
+print(3.92/f*1000)  # 181.1 um
