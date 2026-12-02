@@ -1,0 +1,6 @@
+Key: 5.81 MN. From the figure: one parallel-wire cable, metallic area 7800 mm2, wires sigma_r = 1570 N/mm2; saddle radius 1660 mm to the cable axis; cable on an aluminium liner (indirect contact); inclinations 22 and 28 degrees; backstay tension 5.60 MN. Fascicule 61 Titre V 1978, annex II, page 151: stress limit 0.60 x 1570 x 7800 = 7.348 MN (II.2); line load T/R <= 3500 N/mm for indirect contact, T <= 3500 x 1660 = 5.810 MN (II.4); slip with friction 0.15 over 0.8727 rad, T <= 5.60 x e^0.1309 = 6.383 MN (II.6). The least is 5.81 MN. The most tempting wrong answer is 6.11 MN, from the slip check alone with a friction of 0.10; slip with the code's 0.15 alone gives 6.38 MN, with 0.20 6.67 MN, and the direct-contact limit of 1300 N/mm would give 2.16 MN. These lines check the key.
+
+import math
+caps = [0.60 * 1570 * 7800, 3500 * 1660, 5.60e6 * math.exp(0.15 * math.radians(50))]
+print(round(min(caps) / 1e6, 3))  # 5.81
+
