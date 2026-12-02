@@ -1,0 +1,9 @@
+Key: 53.6 years (53.64). From the figure: bins at 650, 560, 480, 410, 340 and 260 microstrain with 1200, 6000, 25000, 120000, 420000 and 1500000 cycles a year; Fe E500, Es = 200 000 MPa, bars joined by threaded couplers, maximum stress 210 MPa. BPEL 91 annex 11 (pages 256 to 258): delta sigma_s0 = 0.6 x 0.30 x 500 = 90 MPa, N0 = 10^7, k = 9 above the knee and 11 below. Stress ranges 130, 112, 96 MPa (k = 9): damage 0.003285 + 0.004295 + 0.004469; 82, 68, 52 MPa (k = 11): 0.004310 + 0.001924 + 0.000359. Total 0.018641 a year, life 1/0.018641 = 53.6 years. The most tempting wrong answer is 0.637 years, from the Eurocode 2 curve for splicing devices (35 MPa at 10^7, slopes 3 and 5, divided by 1.15); a 50 MPa coupler curve of the same shape gives 1.86 years, one slope of 9 throughout gives 46.1 years and leaving out the factor 0.6 gives about 10 900 years. These lines check the key.
+
+bins = [(650, 1200), (560, 6000), (480, 25000), (410, 120000), (340, 420000), (260, 1500000)]
+d = 0.0
+for eps, n in bins:
+    ds = 0.2 * eps
+    d += n / (1e7 * (90 / ds) ** (9 if ds >= 90 else 11))
+print(round(1 / d, 2))  # 53.64
+
