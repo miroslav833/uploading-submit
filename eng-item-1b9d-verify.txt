@@ -1,0 +1,6 @@
+Key: 791 kN (791.3). From the figure: type II micropile, tube 139.7 x 10 mm, E 36 steel sigma_e = 355 N/mm2, bare steel, tube filled with grout, non-aggressive water table over the whole tube, load test on a trial micropile Q_L = 1.04 MN, buckling not governing. Guide 'Les micropieux': ground 0.8 Q_L = 832 kN (page 19); corrosion 0.03 x 100 = 3.0 mm on the outer face only (page 21), A = pi/4 (133.7^2 - 119.7^2) = 2786 mm2; steel 0.8 x 355 x 2786 = 791 kN (page 20). The smaller is 791 kN. The most tempting wrong answer is 743 kN, from Q_L/1.4 for the ground with the steel assumed not to govern; 832 kN follows whenever the corrosion allowance or the 0.8 sigma_e cap is understated and the ground limit 0.8 Q_L governs, and 0.7 Q_L would give 728 kN and corroding the inner face too would give 463 kN. These lines check the key.
+
+import math
+A = math.pi / 4 * ((139.7 - 2 * 3.0) ** 2 - 119.7 ** 2)
+print(round(min(0.8 * 355 * A, 0.8 * 1.04e6) / 1e3, 1))  # 791.3
+
