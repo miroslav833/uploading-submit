@@ -1,0 +1,7 @@
+Key: 612 kN (611.8). From the figure: type IV micropiles drilled with a 180 mm bit (exhumed bulb about 250 mm), fill 3.0 m sleeved, sealed in 4.0 m of sand (qs 0.20 MPa) and 5.0 m of marl (qs 0.35 MPa); tension in the most loaded micropile T (quasi-permanent), 1.50 T (rare), 1.55 T (fundamental), 1.70 T (accidental). Fascicule 62 Titre V (1993) annex C.6: friction on the nominal borehole diameter (3.1), Qsu = pi x 0.180 x (0.80 + 1.75) = 1442 kN = Qtu, Qtc = 0.7 Qsu = 1009 kN (annex C.2); micropile table of 5.1 (replacing C.4.1,12 and C.4.1,13): T <= 1009/1.40 = 721, 1442/1.40/1.55 = 665, 1442/1.20/1.70 = 707, 1009/1.10/1.50 = 611.8 kN, so the rare combinations govern. The most tempting wrong answer is 481 kN, the ordinary-pile rare limit Qtc/1.40 with the quasi-permanent check set aside (the ordinary table forbids permanent tension outright); friction on the 250 mm bulb gives 850 kN and leaving out the rare check 665 kN. These lines check the key.
+
+import math
+qsu = math.pi * 0.180 * (4.0 * 0.20 + 5.0 * 0.35) * 1000
+t = min(0.7 * qsu / 1.40, qsu / 1.40 / 1.55, qsu / 1.20 / 1.70, 0.7 * qsu / 1.10 / 1.50)
+print(round(t, 1))  # 611.8
+
