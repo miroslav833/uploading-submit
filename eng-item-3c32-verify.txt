@@ -1,0 +1,13 @@
+Key: 29.8 kN (29.839 unrounded), the line KEY C_max of the first output in the attached notes.
+
+Figure: rods 900 mm apart, riser axis 240 mm from rod 1; certificate H 21.0, HZ 31.5, HS 35.7 kN; riser weight 10.2 kN, not contained in the component loads; steam hammer is a level C component load, downward.
+
+KTA 3205.2 (2018-10): Table 4-1 C -> HS1, design category A2; Table 4-2 combination 3: 1.35 on permanent loads, 1.17 on component loads C, psi 1.0; 4.2.4.2 Eq. (4-6) F_Rd = 1.7 F_H for ratio 1 : 1.5 : 1.7.
+
+By hand: rod 1 share 660/900 = 0.7333; F_Rd = 35.7 kN; 35.7/0.7333 = 48.682 kN; 1.35 x 10.2 = 13.77 kN; (48.682 - 13.77)/1.17 = 29.84 kN.
+
+The most tempting wrong answer is 32.8 kN (level C read as HZ, unfactored loads: 31.5/0.7333 - 10.2). Others: 38.5 kN (accidental factors 1.0 against the HS value: 48.682 - 10.2), 34.9 kN (1.35 on the weight, 1.0 on the hammer), 32.9 kN (1.0 and 1.17), 31.4 kN (1.17 on weight and hammer), 24.9 kN (HZ value as resistance), 49.3 kN (equal split).
+
+Check: print((1.7*21.0/(660/900)-1.35*10.2)/1.17)
+
+Source: kta-gs.de/fileadmin/regelprogramm/3200/3205_2_engl_2018_10.pdf
