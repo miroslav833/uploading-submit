@@ -1,0 +1,6 @@
+Key: 2.76 m (2.763). From the figure: Q = 640 m3/s, flow area at the bridge, piers deducted, S = 318 m2; blocks 2650 kg/m3, water 1000 kg/m3; plain riprap on a gravel filter. Guide on bridge foundations in water (SETRA-LCPC 1980), annex IV page 96: V_max = Q/S = 2.013 m/s, V_c = 2 V_max = 4.025 m/s; Isbash as printed, Delta = V_c^2/(1.44 x 2 x 9.81 x 1650/2650) = 0.921 m; thickness 3 Delta = 2.76 m (section 3.2.3). The most tempting wrong answer is 2.13 m, from the textbook Isbash form with (gamma_s - gamma)/gamma and a coefficient 0.84 at twice the mean velocity; the textbook form with 1.2 gives 1.04 m, leaving out the doubling of V_max gives 0.691 m and Isbash's 0.86 in the textbook form gives 2.03 m. These lines check the key.
+
+vc = 2 * 640 / 318
+d = vc ** 2 / (1.2 ** 2 * 2 * 9.81 * 1650 / 2650)
+print(round(3 * d, 3))  # 2.763
+
