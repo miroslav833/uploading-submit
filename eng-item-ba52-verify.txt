@@ -1,0 +1,6 @@
+Key: 892 kN (891.6). From the figure: four M27 HR 10.9 bolts (screw elastic limit 900 N/mm2, tightened to it), grit-blasted faces, gusset 10 mm between two 120 x 120 x 10 angles (two friction planes), steel E 36 (355 N/mm2), force between +F and -0.80 F. Fascicule 61 Titre V (1978) chapter VIII: slip, Omega = 459.4 mm2, N_v = 0.8 x 900 x 459.4 = 330.8 kN, 4 x 2 x 0.45 x 330.8 = 1191 kN (art. 28, 29.112); bearing on a bridge with reversal (art. 29.12), 4 x 355/(1 + 0.9 x 0.80) = 825.6 N/mm2, 825.6 x 27 x 10 = 222.9 kN per bolt, 4 bolts 891.6 kN, which governs. The most tempting wrong answer is 1150 kN, bearing at 3 sigma_e with no reversal term (2.5 sigma_e gives 959 kN); with the plain 4 sigma_e slip governs at 1190 kN, Eurocode 3 slip gives about 1030 kN and a reversal ratio taken as 1 gives 807 kN. These lines check the key.
+
+slip = 4 * 2 * 0.45 * 0.8 * 900 * 459.4 / 1000
+bear = 4 * 4 * 355 / (1 + 0.9 * 0.80) * 27 * 10 / 1000
+print(round(min(slip, bear), 1))  # 891.6
+
