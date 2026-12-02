@@ -1,0 +1,6 @@
+Key: 1360 mm2 (1359.9). From the figure: interior column C, panels 7.20 m wide on both sides of the X frame line, X spans 9.00 m, columns 0.50 x 0.50 m, square capitals 0.45 m high with 30 degree flanks (drawn top 2.06 m), slab 0.25 m, Fe E500, X-frame ULS shear at the capital edge V = 825 kN for the whole strip. BAEL 91 annex E.4: useful capital inside the 45 degree planes, b' = 0.50 + 2 x 0.45 = 1.40 m (E.4.0,3, Fig. 3); E.4.3 (pages 163 to 164): V_IIo = 825 x (7.20 + 1.40)/(2 x 7.20) = 492.7 kN; top bars crossing the capital edge over b' + 2h = 1.90 m carry 1.2 V_IIo = 591.3 kN at fe/gamma_s = 434.8 MPa, giving 1360 mm2. The most tempting wrong answer is about 1900 mm2, the strip shear 825 kN alone at 434.8 MPa; the drawn 2.06 m top gives 1460 mm2 and the concentrated shear without the 1.2 gives 1130 mm2. These lines check the key.
+
+V, ly, b = 825.0, 7.20, 0.50 + 2 * 0.45
+t = 1.2 * V * (ly + b) / (2 * ly)
+print(round(t * 1000 / (500 / 1.15)))  # 1360
+
