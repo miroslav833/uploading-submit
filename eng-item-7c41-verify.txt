@@ -1,0 +1,13 @@
+Key: 52.6 kN (52.609 unrounded), the line KEY V_res of the first output in the attached notes.
+
+Figure: welded steel skid, 4650 kg, lowest significant eigenfrequency 9.0 Hz, modes coupled in X, Y and Z; 4 % spectra with X plateau 4.0 m/s2 (6 to 12 Hz), Y peak 9.0 (3 to 6 Hz) and plateau 3.5 (8 to 15 Hz), Z plateau 8.0 (16 to 22 Hz); 2 % and 7 % curves are 1.25 and 0.80 times the 4 % curves.
+
+KTA 2201.4 (2012-11): Table 4-1 column A, welded steel and welded components 4 %; 4.4.4 (4) reading value = largest value at f >= f1; 4.4.4 (5) spatially coupled systems: all three reading values = the largest one; 4.4.4 (8) support reaction e = 1.0 (Table 4-2 would give 1.5 for spatial systems); a_E = e S_a (Eq. 4-9). KTA 2201.1 4.3.1 (3): SRSS of directions.
+
+By hand: readings X 4.0, Y 3.5, Z 8.0 m/s2; all set to 8.0; a_X = a_Y = 8.0 m/s2; 4650 x 8.0 = 37.20 kN per direction; 37.20 x sqrt(2) = 52.61 kN.
+
+The most tempting wrong answer is 37.1 kN (directions read separately, e = 1.5: 1.5 x 4650 x sqrt(4.0^2 + 3.5^2)). Others: 24.7 kN (separate, e = 1.0), 78.9 kN (coupled, e = 1.5), 59.2 kN (9.0 Hz limit ignored), 42.1 and 65.8 kN (7 % and 2 % curves).
+
+Check: import math; print(4650*8.0*math.sqrt(2)/1000)
+
+Source: kta-gs.de/fileadmin/regelprogramm/2200/2201_4_engl_2012_11.pdf
