@@ -1,0 +1,13 @@
+Key: 1.84 (1.8435 unrounded), the line KEY factor of the first output in the attached notes.
+
+Figure: DBE horizontal (0.2, 0.30), (2.5, 4.5), (10, 4.5), (33, 1.8); resultant 1.2 times and vertical 2/3 of that; recorded H1 peaks 1.15 at 6 Hz and 1.29 at 20 Hz, H2 1.17 at 9 Hz, resultant 1.60 at 9 Hz, V 0.90 at 13 Hz (all m/s2, straight lines).
+
+KTA 2201.6 (2015-11): 3.3 (3) inspection level 0.4 DBE; 3.3 (4) and (2), Appendix A: decisively exceeded above f 0.4 DBE, f = 1.5 without plant-specific verification; 3.3 (5) exceedances only above 16 Hz: engineering evaluation, operation may continue; 3.6.2: shutdown only after a decisive exceedance.
+
+By hand: ratios up to 16 Hz: H1 1.15/4.50 = 0.2556, H2 1.17/4.50 = 0.2600, resultant 1.60/5.40 = 0.2963, V 0.90/2.765 = 0.3255 (DBE V at 13 Hz = 3.00 - 1.80 x 3/23); factor 0.6/0.3255 = 1.843.
+
+The most tempting wrong answer is 1.23 (inspection level taken as the shutdown level). Others: 1.55 (20 Hz peak of H1 allowed to decide), 1.69 (resultant against the component spectrum), 2.03 (2 to 10 Hz window, or horizontal records only), 2.15 (f = 1.75).
+
+Check: print(0.6/(0.90/(3.0-1.8*3/23)))
+
+Source: kta-gs.de/fileadmin/regelprogramm/2200/2201_6_engl_2015_11.pdf
