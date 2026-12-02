@@ -1,0 +1,9 @@
+Readings from the image: ground El. 4,212.0 ft; top of sand El. 4,200.0 ft; phreatic surface in the clay El. 4,207.0 ft; piezometric level in the sand El. 4,218.0 ft; clay 110 lb/ft³ above and 126 lb/ft³ below the phreatic surface; berm fill 127 lb/ft³ above water; water 62.4 lb/ft³; new dam.
+
+h_p = 18.0 ft; uplift 1123.2 lb/ft²; clay 550 + 882 = 1432 lb/ft²; FS without berm 1.275; required 2.0 x 1123.2 = 2246.4 lb/ft²; berm (2246.4 - 1432)/127 = 6.413 ft. With 62.5 lb/ft³ water: 6.441 ft.
+
+Competing routes (ft): buoyant form FS 2.0 2.973, 1.5 0.271, 1.6 0.811, 2.5 5.676, 3.0 8.378; total form FS 1.5 1.991, 1.6 2.875, 3.0 15.257; clay saturated to the surface 5.783; clay moist throughout 7.294; heave FS 4.0 in the buoyant form with saturated clay 5.783; berm taken as submerged 12.607.
+
+hp = 4218.0 - 4200.0
+w = 110*5.0 + 126*7.0
+print((2.0*62.4*hp - w)/127)  # 6.41 ft
