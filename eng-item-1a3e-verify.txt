@@ -1,0 +1,13 @@
+Key: 348 V (347.68 unrounded), the line KEY U_L of the first output in the attached notes.
+
+Figure: duct 2 m x 2 m single channel, 180 m; joints at 0, 22, 44, ... 154 m, 8 bridgings each; leaving the diesel building: the duct, pipelines of 0.61 m and 0.32 m, an earth wire rope; soil 360 ohm m.
+
+KTA 2206 (2022-11): I_ab = 2/3 I_B (Eq. 5-2); p_K duct 3, pipes 0.1-1 m 2, earth wire 1 (Table 5-2); I_B 200/100/50 kA (Table 3-1); l_f = K sqrt(rho) with K 3/1/0.5 (Eq. 5-4, Table 5-3); l = l_f + sum l_DF for joints within l_f, l_DF 10/20/30 m for 8 bridgings (Eq. 5-7, Table 5-6); U_L = Z'M I_K l with Z'M 0.08/0.30/0.50 V/(kA m) (Eq. 5-6, Table 5-5).
+
+By hand: I_K = 2/3 x 3/8 x I_B = I_B/4 = 50.0/25.0/12.5 kA; l_f = 56.92/18.97/9.49 m; joints within l_f 3/1/1; l = 86.92/38.97/39.49 m; U_L = 347.7/292.3/246.8 V. Positive initial strike governs: 347.7 V.
+
+The most tempting wrong answer is 292 V (negative initial strike only). Others: 308 V (joint at the building face left out), 288 V (16-bridging column), 228 V (no joint allowance), 522 V (no share to the foundation earth).
+
+Check: import math; print(0.08*200/4*(3*math.sqrt(360)+3*10))
+
+Source: kta-gs.de/fileadmin/regelprogramm/2200/2206_engl_2022_11.pdf
