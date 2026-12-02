@@ -6,7 +6,7 @@ KTA 2201.6 (2015-11): 3.3 (3) inspection level 0.4 DBE; 3.3 (4) and (2), Appendi
 
 By hand: ratios up to 16 Hz: H1 1.15/4.50 = 0.2556, H2 1.17/4.50 = 0.2600, resultant 1.60/5.40 = 0.2963, V 0.90/2.765 = 0.3255 (DBE V at 13 Hz = 3.00 - 1.80 x 3/23); factor 0.6/0.3255 = 1.843.
 
-The most tempting wrong answer is 1.23 (inspection level taken as the shutdown level). Others: 1.55 (20 Hz peak of H1 allowed to decide), 1.69 (resultant against the component spectrum), 2.03 (2 to 10 Hz window, or horizontal records only), 2.15 (f = 1.75).
+The most tempting wrong answer is 1.03 (inspection level 0.4 taken as the shutdown level and the 20 Hz peak of H1 allowed to decide: 0.4/0.388). Others: 1.23 (inspection level up to 16 Hz), 1.55 (20 Hz peak with f = 1.5), 1.69 (resultant against the component spectrum), 2.03 (2 to 10 Hz window, or horizontal records only), 2.15 (f = 1.75).
 
 Check: print(0.6/(0.90/(3.0-1.8*3/23)))
 
