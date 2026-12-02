@@ -1,0 +1,5 @@
+Key: 372 kN m (371.9). From the figure: transverse span 7.20 m between line A (facade) and line B, slab 1.10 m beyond the facade column axes, facade columns 0.45 m along the facade and 0.60 m across, slab h = 0.24 m, G = 7.6 and Q = 2.5 kN/m2, strip moment Mu = -760 kN m at C2. BPEL 91 annex 9: d = 3.60 + 1.10 = 4.70 m (page 224); d_a = 0.60 + 3 x 0.24 = 1.32 m; alpha = (1.32/4.70)(7.6 + 10.0)/(7.6 + 2.5) = 0.4894 (page 229); M'u = alpha Mu = 0.4894 x 760 = 372 kN m (page 230). The most tempting wrong answer is 570 kN m, from a column strip taking 75 % of the moment as in ACI or Eurocode 2 practice; a band of width b + 3h taking twice the average moment of the strip gives 427 kN m and 1.5 times that average gives 320 kN m, leaving the balcony out of d gives 486 kN m and taking b = 0.45 m gives 330 kN m. These lines check the key.
+
+d, da, G, Q, Mu = 7.20 / 2 + 1.10, 0.60 + 3 * 0.24, 7.6, 2.5, 760.0
+print(round(da / d * (G + 4 * Q) / (G + Q) * Mu, 2))  # 371.95
+
