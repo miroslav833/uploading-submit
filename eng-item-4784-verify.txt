@@ -1,0 +1,11 @@
+Key: 129 MN/m (129.2). From the figure: bored pile B = 0.60 m, D = 18.0 m; firm clay to 5.25 m over sandy gravel; p*l (MPa) at 0, 1.5, ..., 22.5 m: 0.62, 0.66, 0.71, 0.74, 1.30, 1.40, 1.52, 1.64, 1.75, 1.86, 1.97, 2.08, 2.20, 2.32, 2.42, 2.52; Ev = 10 800 MPa; Q_c = 2.15 MN; long-duration loads. Fascicule 62 Titre V: a = b = 0.50 m, p*le = mean over 17.5 to 19.5 m = 2.240 MPa (annex E.2, page 122); integral of p*l over 0 to 18 m = 25.56 MPa m, De = 11.41 m (page 124); D_L = 6.59 m; e_lv = 2.15 x 6.589/(10 800 x 0.2827) = 4.64 mm; s_cv = 2 x 6 mm + 4.64 mm = 16.64 mm; R_v = 2.15/0.01664 = 129 MN/m (annex G.4, pages 163 and 164). The most tempting wrong answer is 597 MN/m, from a settlement of 0.006 B at the creep load with no shortening term; B/100 alone gives 358 MN/m, B/100 plus the long-term shortening of the whole length gives 115 MN/m, the free column Ev S/D gives 170 MN/m, and taking the free length as the clay thickness gives 137 MN/m. These lines check the key.
+
+import math
+Z = [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12, 13.5, 15, 16.5, 18, 19.5, 21, 22.5]
+P = [0.62, 0.66, 0.71, 0.74, 1.30, 1.40, 1.52, 1.64, 1.75, 1.86, 1.97, 2.08, 2.20, 2.32, 2.42, 2.52]
+pl = lambda z: next(p0 + (p1 - p0) * (z - z0) / (z1 - z0) for z0, z1, p0, p1 in zip(Z, Z[1:], P, P[1:]) if z0 <= z <= z1)
+I = lambda a, b, n=4000: sum(pl(a + (i + 0.5) * (b - a) / n) for i in range(n)) * (b - a) / n
+De = I(0, 18) / (I(17.5, 19.5) / 2.0)
+s = 2 * 0.006 + 2.15 * (18 - De) / (10800 * math.pi * 0.09)
+print(round(2.15 / s, 1))  # 129.2
+
