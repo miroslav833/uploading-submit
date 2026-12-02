@@ -1,0 +1,7 @@
+Key: 18.7 MN (18.74). From the figure: 3 x 3 bored piles, B = 0.60 m, spacing d = 1.44 m, D = 14.0 m in a homogeneous stiff clay; one pile alone Q_u = 2.45 MN; for the block, q_s = 45 kPa on its faces and 0.95 MPa under its base. Fascicule 62 Titre V annex G.1 (pages 143 to 145): cohesive soil, Ce = min(block, (1 + d/B)/4); d/B = 2.40 gives 0.850; block 3.48 x 3.48 x 14.0 m: 8.77 + 11.50 = 20.27 MN, Ce = 20.27/22.05 = 0.919; group limit load 0.850 x 22.05 = 18.7 MN. The most tempting wrong answer is 14.7 MN, from the Converse-Labarre formula (Ce = 0.665), which the code keeps for frictional soils; the block alone gives 20.3 MN and no group effect gives 22.1 MN. These lines check the key.
+
+B, d, D, Qu = 0.60, 1.44, 14.0, 2.45
+side = 2 * d + B
+block = 4 * side * D * 0.045 + side ** 2 * 0.95
+print(round(min(0.25 * (1 + d / B) * 9 * Qu, block), 2))  # 18.74
+
