@@ -1,0 +1,10 @@
+Readings from the image: radii (mi) at the top of the active conservation pool, point A 1.62 1.95 2.31 2.58 2.74 2.66 2.40 2.07 1.71 (mean 2.2267), point B 1.71 2.12 2.58 2.94 3.12 3.05 2.71 2.27 1.83 (mean 2.4811); slope 2.5H:1V; Gs 2.65; wind 60 mi/h; zero damage.
+
+F = 2.4811 mi; Hs = 3.3039 ft (Eq. 4); H10 = 4.1960 ft (Eq. 5); gamma_r = 165.36 lb/ft³; W50 = 407.7 lb (Eq. 7); D50 = 17.8 in (Eq. 8).
+
+Competing routes (lb): Hs as design wave 199; tolerable damage Eq. 6 249; point A 347; mean of A and B 377; Hudson KD 2.5 with H10 435, KD 3.0 363, KD 2.2 494; longest single radius 575; SPM 1977 deep-water hindcast wave used directly 522; the chapter's pre-2013 wave equation (Appendix D, Eq. 2, 0.0177 F^0.6 V^1.23 = 4.70 ft) used directly 572; wave taken as Hs/0.75 472, or as 1.25 Hs 389; KD 2.2 in the zero damage form with Hs 328.
+
+import math
+F = (1.71+2.12+2.58+2.94+3.12+3.05+2.71+2.27+1.83)/9
+H10 = 1.27*0.0245*math.sqrt(F)*60*math.sqrt(1.1+0.0156*60)
+print(2.65*62.4*H10**3/(3.62*1.65**3*2.5**0.667))  # 408 lb
