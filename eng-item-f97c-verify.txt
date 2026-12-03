@@ -1,0 +1,5 @@
+Key: 50.1 mm (50.098). From the figure: single span 36.0 m between bearings, chord centroids 3.60 m apart, top chord gross area 12 000 mm2, bottom chord 6 000 mm2, E = 210 000 N/mm2 for the steel, 19.0 kN/m on each truss for the deflection check. Fascicule 61 Titre V (1978): article 20.2 asks for the influence of shear in trussed members, and its commentary 20.2 (page 70) allows for it in a single-span truss through a reduced modulus of 160 000 N/mm2. Chord inertia 12 000 x 6 000/18 000 x 3600^2 = 5.184 x 10^10 mm4; deflection 5 x 19.0 x 36 000^4/(384 x 160 000 x 5.184 x 10^10) = 50.1 mm. The most tempting wrong answer is 42.0 mm, a flat 10 per cent added to the deflection with the full modulus (38.2 mm, itself the answer when shear is left out); splitting the chord areas equally about mid-depth gives 44.5 mm. These lines check the key.
+
+I = 12000 * 6000 / 18000 * 3600 ** 2
+print(round(5 * 19.0 * 36000 ** 4 / (384 * 160000 * I), 3))  # 50.098
+
