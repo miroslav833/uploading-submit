@@ -1,0 +1,5 @@
+Key: 460 kN (464.7 simplified form, 458.4 general form). From the figure: slab 20.0 m by 10.0 m, 12 identical tension piles sharing the net uplift; water head 4.90 m above the underside of the slab, gamma_w 10 kN/m3, so Gw = 49 kPa x 200 m2 = 9800 kN (unfavourable); self-weight G = 6000 kN (favourable); no variable action. Fascicule 62 Titre V (1993), A.5.2,1: gamma_Gw = 1.05 for unfavourable water pressure, inside the 1.125 multiplier; simplified form: (1.125 x 1.05 x 9800 - 1.0 x 6000)/12 = 464.7 kN; general form: 1.125 (1.05 x 9800 - 0.9 x 6000)/12 = 458.4 kN; both round to 460 kN. The most tempting wrong answer is 410 kN (412.5), from taking gamma_Gw = 1.00 in the general form; 1.00 in the simplified form gives 419 kN, and the water pressure treated as an ordinary permanent load at 1.35 gives 600 kN. These lines check the key.
+
+U = 10 * 4.90 * 20.0 * 10.0
+print(round((1.125 * 1.05 * U - 6000) / 12, 1), round(1.125 * (1.05 * U - 0.9 * 6000) / 12, 1))  # 464.7 458.4
+
