@@ -1,0 +1,7 @@
+Key: 12.3 m (12.34). From the figure: column 10.00 m above the fixed base of a pocket foundation, free at the top in the plane drawn; P1 = 170 kN at the top, P2 = 1200 kN on the corbel 5.00 m above the foundation, so P = 1370 kN. BAEL 91 revised 99, annex E.7.2,2 (page 194): l_fictive = h sqrt(sum P_i [1 - sin(pi/2 (1 - x_i/h))] / P) = 10 sqrt((170 + 1200 x 0.29289)/1370) = 10 x 0.61696 = 6.170 m; E.7.1,32: the pin-ended column is twice as long, 12.34 m. The most tempting wrong answer is 10.6 m, from an energy balance on the same sine shape (corbel load weighted by x/h - sin(pi x/h)/pi = 0.182, equivalent top load 388 kN); Dunkerley's sum gives 11.7 m and an exact elastic stability analysis 11.3 m, neither being the code rule. These lines check the key.
+
+from math import sin, pi, sqrt
+h, loads = 10.0, [(170, 10.0), (1200, 5.0)]
+P = sum(p for p, x in loads)
+print(round(2 * h * sqrt(sum(p * (1 - sin(pi / 2 * (1 - x / h))) for p, x in loads) / P), 2))  # 12.34
+
