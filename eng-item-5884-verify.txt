@@ -1,0 +1,7 @@
+Readings from the image: upstream toe Sta. 0+00, downstream toe Sta. 1+44; pipe laid in a trench under the fill, slope 1 %, outlet 10 ft beyond the downstream toe (pipe end Sta. 1+54); four equal collars at Sta. 0+52, 0+72, 0+92, 1+12 (spacing 20 ft); normal pool El. 100.0; original ground El. 88.0; upstream slope 3:1, downstream 2.5:1; settled top El. 112.0; conditions for collars in lieu of a filter diaphragm met.
+
+Path within the fill 144.0 ft; 15 % = 21.6 ft; 2 x 4 x P >= 21.6 -> P >= 2.70 ft. Spacing 20 <= 14P needs P >= 1.43 ft. Key 2.7 ft.
+
+Competing values (ft): saturated zone Ls = 13 x 7 x (1 + 0.01/0.24) = 94.8 with 4 collars 1.78, with 3 collars 2.37; 4:1 line meets the invert at Sta. 0+91.7, 2 collars inside, 3.44; whole pipe 154 ft, 2.89; one projection per collar, 5.40.
+
+print(max(0.15*144/(2*4), 20/14))  # 2.70 ft
