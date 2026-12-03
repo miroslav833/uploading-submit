@@ -1,0 +1,9 @@
+Readings from the image: steps under the core contact S1 0.8 ft vertical, S2 2.0 ft vertical, S3 3.0 ft at 0.25H:1V, S4 1.5 ft at 0.6H:1V; under the shells S5 2.0 ft vertical (upstream), S6 9.0 ft at 0.35H:1V and S7 1.5 ft vertical (downstream); no overhangs; each step 40 ft long; lower benches wide and level.
+
+Treated: S1, S2, S3 (core, higher than 0.5 ft, steeper than 0.5H:1V) and S6 (shell, higher than 5 ft). Fillet area 0.5 h (0.5 h - s h): 0.16 + 1.00 + 1.125 + 6.075 = 8.36 ft² per ft; x 40 ft = 334.4 ft³ = 12.39 yd³.
+
+Competing volumes (yd³): 0.5 ft limit in both zones, 14.70; 5 ft limit in both zones, 9.00; shell steps untreated, 3.39; resultant 1H:1V, 48.10; resultant 0.25H:1V, 0.86.
+
+S=[('c',.8,0),('c',2,0),('c',3,.25),('c',1.5,.6),('s',2,0),('s',9,.35),('s',1.5,0)]
+a=sum(.5*h*(.5*h-b*h) for z,h,b in S if b<.5 and h>(.5 if z=='c' else 5))
+print(a*40/27)  # 12.39 yd3
