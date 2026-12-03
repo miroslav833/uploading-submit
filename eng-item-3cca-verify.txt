@@ -1,0 +1,9 @@
+Readings from the image: 64.0 ft of shell fill (128.0 lb/ft³) above original ground at A; lean clay 8.0 ft (118.0 lb/ft³ saturated); loose silty sand 12.0 ft (122.0 lb/ft³), fines 45 %, PI 4; A at mid-depth of the sand, 14.0 ft below original ground; piezometric level in the sand 20.0 ft above original ground with the reservoir at the top of active conservation, 28.0 ft at the PMF maximum water surface; (N1)60 from four borings (upper, middle, lower third): 13, 20, 12; 18, 13, 9; 11, 27, 13; 22, 13, 24; the sand liquefies, the other materials do not.
+
+33rd percentile (N1)60 = 13 (ranks 4 to 7 all 13). Table F1 at 45 % fines: 3.6; (N1)60cs-Sr = 16.6. Ratio (void redistribution) exp(16.6/16 + (0.6/21.2)^3 - 3) = 0.1405. sigma_v = 9868, u = 2122, sigma'vc = 7746 lb/ft². Sur = 1088 lb/ft², about 1100.
+
+Competing values (lb/ft²): Olson and Stark on 13, 988; PMF piezometric level, 1018; triggering fines adjustment, 1236; no fines adjustment, 867; no-void-redistribution curve, 2582; mean count 16.25, 1342; minimum count 9, 844; Olson and Stark on the mean, 1176; total stress, 1387.
+
+import math
+n=13+2+2*(45-25)/25; s=64*128+8*118+6*122-34*62.4
+print(math.exp(n/16+((n-16)/21.2)**3-3)*s)  # 1088 lb/ft2
