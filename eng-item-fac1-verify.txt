@@ -1,0 +1,7 @@
+Key: 210 kN/m (210.4 simplified form, 207.8 general form). From the figure: water 5.00 m deep above the floor slab at the top water level (weir crest), gamma_w 10 kN/m3, thrust on the wall 125 kN/m toward the backfill (Q1, the only variable action); backfill earth pressure (a lateral earth pressure Gsp in the fascicule), characteristic 100 kN/m toward the basin; base on sandy gravel phi' = 30 degrees, c' = 0, no groundwater; the floor slab props the footing toward the basin only. Fascicule 62 Titre V (1993): B.2.3 base friction only; B.3.4 Hd <= Vd tan(phi')/1.2. A.5.2,1: Gsp favourable with gamma_sp = 0.6 inside the 1.125 bracket (0.675); basin water a narrowly bounded load, 1.35 (simplified) or 1.20 (general); V favourable 1.0 (or 0.9 x 1.125). Hd = 1.35 x 125 - 0.675 x 100 = 101.25 kN/m; V >= 101.25/(tan 30/1.2) = 101.25/0.4811 = 210.4 kN/m; general form (1.20 x 125 - 0.6 x 100)/(0.9 x 0.4811) = 207.8 kN/m. The most tempting wrong answer is 140 kN/m (142.9), from treating the earth pressure as an ordinary favourable permanent load at 1.0. Giving the water the general factor 1.5 gives 249 kN/m, 0.6 on the earth pressure without the 1.125 and 1.5 on the water 265 kN/m, both slips together 182 kN/m, and leaving the earth pressure out 351 kN/m. These lines check the key.
+
+import math
+t = math.tan(math.radians(30)) / 1.2
+w = 0.5 * 10 * 5.0 ** 2
+print(round((1.35 * w - 0.675 * 100) / t, 1), round((1.2 * w - 0.6 * 100) / (0.9 * t), 1))  # 210.4 207.8
+
