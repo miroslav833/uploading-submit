@@ -1,0 +1,8 @@
+Readings from the image: crest El. 2450.0 (top of parapet wall); face slab top El. 2434.0 (parapet base); lowest plinth point El. 2200.0; upstream face 1.4H:1V; slab outline in its own plane a trapezoid, 80 ft along the plinth and 890 ft along the top edge, straight abutment edges.
+
+Slope factor sqrt(2.96) = 1.72047; slab length 234 x 1.72047 = 402.59 ft; area 195,256 ft². Centroid 149.57 ft of rise above the plinth, h = 100.43 ft; t = 1 + 0.003 h = 1.3013 ft. V = 254,086 ft³ = 9410.6 yd³.
+
+Competing volumes (yd³): 1 + 0.002h, 8684; same from slab top, 8453; 0.003 from slab top, 9064; 1 + 0.0067h, 12,098 (from slab top 11,323); 0.3 m + 0.002H, 8570; uniform 1 ft, 7232.
+
+k=2.96**0.5; H=234; yc=H*(2*890+80)/(3*970)
+print(k*H*(80+890)/2*(1+0.003*(250-yc))/27)  # 9410.6 yd3
