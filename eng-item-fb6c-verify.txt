@@ -1,0 +1,8 @@
+Key: 5.43 MN (5.431). From the figure: bored piles 0.80 m across, two preliminary piles identical to the working piles, no instruments, uniform site; P1 settles 72 mm at 6.00 MN and 112 mm at 6.75 MN, P2 settles 71 mm at 7.50 MN and 103 mm at 8.25 MN; linear interpolation between steps. Fascicule 62 Titre V (1993) annex C.1: limit load at B/10 = 80 mm (commentary 3.1), Qu1 = 6.00 + 0.75 x 8/40 = 6.150 MN, Qu2 = 7.50 + 0.75 x 9/32 = 7.711 MN; spread 22.5 per cent. Several simple tests (4.1 and its commentary): Q = Qmin (Qmin/Qmax)^0.55 for two tests = 6.150 x 0.7976^0.55 = 5.431 MN. The most tempting wrong answer is 5.78 MN, the mean of the two tests divided by 1.2. The plain mean gives 6.93 MN, the lower test 6.15 MN, the single-test rule Qm/1.2 on the lower test and the EN 1997-1 factors for two tests 5.13 MN, and the exponent for three tests (0.20) 5.88 MN. These lines check the key.
+
+p1 = [(6.00, 72), (6.75, 112)]
+p2 = [(7.50, 71), (8.25, 103)]
+qu = lambda p: p[0][0] + (p[1][0] - p[0][0]) * (80 - p[0][1]) / (p[1][1] - p[0][1])
+a, b = qu(p1), qu(p2)
+print(round(min(a, b) * (min(a, b) / max(a, b)) ** 0.55, 4))  # 5.4306
+
