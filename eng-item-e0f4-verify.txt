@@ -1,0 +1,10 @@
+Readings from the image: homogeneous earthfill dam on rock, height 240.0 ft at the maximum section, eight 30.0 ft analysis layers; oedometer points (lb/in², %): 0 0.0, 20 0.6, 40 1.4, 60 2.3, 80 3.3, 100 4.3, 150 6.3, 200 7.7, 300 9.6, linear between them; placement dry unit weight 112.0 lb/ft³, moisture content 16.5 %, degree of saturation 88.3 %; moist unit weight 130.5 lb/ft³; water 62.4 lb/ft³; foundation settlement negligible.
+
+Eq. A.3: 112.0 x 0.165 / 62.4 x (1/0.883 - 1) x 100 = 3.924 %, 1.177 ft per layer. Mid-layer stresses 13.59 to 203.91 lb/in²; strains 0.408, 1.435, 2.698, 4.058, 5.194, 6.281, 7.048, 7.774 %; total compression 10.469 ft; compression during construction (capped per layer) 7.249 ft; post-construction 3.220 ft.
+
+Competing routes (ft): Hilf pore-pressure model with 14.7 lb/in² and h = 0.02, 4.07; saturation strain subtracted once over the full height, 1.05; 1 percent rule, 2.40; stresses at layer bottoms, 3.87; at layer tops, 2.64; dry unit weight for stresses, 2.28; all compression counted, 10.47; compression to saturation only, 7.25.
+
+c=[(0,0),(20,.6),(40,1.4),(60,2.3),(80,3.3),(100,4.3),(150,6.3),(200,7.7),(300,9.6)]
+f=lambda s:next(e0+(e1-e0)*(s-s0)/(s1-s0) for (s0,e0),(s1,e1) in zip(c,c[1:]) if s0<=s<=s1)
+ea=112*0.165/62.4*(1/0.883-1)*100
+print(sum(max(0,f(130.5*(30*i+15)/144)-ea)*0.3 for i in range(8)))  # 3.22 ft
