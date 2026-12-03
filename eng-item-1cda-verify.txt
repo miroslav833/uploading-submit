@@ -1,0 +1,11 @@
+Key: 20.6 W/(m2 K) (20.5855), the line KEY h of the first output in the attached notes.
+
+Chart: pin fin, D 6.00 mm, L 80.0 mm, k 16.0 W/(m K), base 150 C, air 25 C; the profile passes exactly through the grid crossing (55 mm, 55 C).
+
+Method: theta/theta_b = [cosh m(L - x) + (h/mk) sinh m(L - x)]/[cosh mL + (h/mk) sinh mL], m = sqrt(4h/(kD)); at 55 mm theta/theta_b = 30/125 = 0.240; iteration gives h = 20.59, m = 29.29 1/m, mL = 2.343.
+
+The most tempting wrong answer is 20.5 (temperatures read by eye along the curve instead of the exact crossing; the exact value 20.59 lies near the rounding boundary). Others: 20.9 (adiabatic end at the true length), 20.4 or 20.7 (crossing read 0.1 C off), 16.2 (infinite fin), 41.2 (perimeter-to-area ratio 2/D).
+
+Check: the second script solves the fin by finite differences with h = 20.5855 and prints 55.00 C at 55 mm.
+
+Source: Gardner, Trans. ASME 67 (1945) 621-628
