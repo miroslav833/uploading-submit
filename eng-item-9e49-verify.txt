@@ -1,0 +1,10 @@
+Key: 896 kN/m (896.4). From the figure: strip footing B = 2.00 m, base 1.00 m below the platform, at the crest of a 3:2 sand slope; horizontal distance from its downstream edge to the slope face at base level 2.00 m; medium-dense homogeneous sand, 19.0 kN/m3, no water, p*l = 1.20 MPa uniform; resultant centred, leaning 5 degrees from the vertical with its horizontal part pointing into the embankment, away from the slope. Fascicule 62 Titre V (1993): kp = 1 + 0.50 x 0.6 x 0.5 = 1.15 (B.1, sands and gravels B, De = D), so q'u - q'0 = 1380 kPa and q'0 = 19.0 kPa. Annex F.1: Corte-Garnier 1 - 0.9 x (2/3) x (4/3) x (1 - 2/16)^2 = 0.3875 (3.1); beta' = 45 (1 - sqrt 0.3875) = 16.99 degrees (3.2); load leaning toward the inside of the slope (4.2): min(Phi2(5) = 0.830, Phi2(11.99) = 0.622) = 0.622 with De/B = 0.5. B.3.1,1: q'ref <= 1380 x 0.6221/2 + 19.0 = 448.2 kPa, V = 2.00 x 448.2 = 896.4 kN/m. The most tempting wrong answer is 573 kN/m, from taking the Corte-Garnier value 0.3875 itself as the coefficient, skipping beta' and Phi2. Defining beta' with the embedment term inside Phi2 (21.8 degrees) gives 726 kN/m, the rule for a load leaning toward the slope, Phi2(delta + beta') = 0.398, gives 567 kN/m, the slope coefficient alone, Phi2(beta'), 720 kN/m, and the slope ignored 1180 kN/m. These lines check the key.
+
+import math
+e = math.exp(-0.5)
+phi2 = lambda t: (1 - t / 90) ** 2 * (1 - e) + max(1 - t / 45, 0) ** 2 * e
+psi = 1 - 0.9 * (2 / 3) * (4 / 3) * (1 - 2 / 16) ** 2
+bp = 45 * (1 - math.sqrt(psi))
+i = min(phi2(5), phi2(abs(bp - 5)))
+print(round(2.0 * (1.15 * 1200 * i / 2 + 19.0), 1))  # 896.4
+
