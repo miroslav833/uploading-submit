@@ -1,0 +1,8 @@
+Key: 375 kN (375.0). From the figure: pad 3.20 m (x) by 2.40 m (y) by 0.80 m, concrete 25 kN/m3, so 153.6 kN at the centre; permanent column 750 kN at x = -0.25 m, y = 0; strut foot at x = 1.15 m, y = 0.85 m, strut at 45 degrees, force Q downward and Q along +x at the top face (0.80 m above the base); one variable action, the water held in a process tank, frequent value 0.7 of it, quasi-permanent 0.3; plane reaction, no tension; marl phi' = 24 degrees, c' = 0, bearing not critical. Fascicule 62 Titre V (1993), B.3.3, frequent combination fully compressed: V = 903.6 + 0.7Q, V ex = 1.365Q - 187.5, V ey = 0.595Q, and 6 ex/3.20 + 6 ey/2.40 <= 1 gives 3.347Q <= 1255.2, Q <= 375.0 kN. B.3.4 sliding, water in a tank taken as a narrowly bounded load (A.5.2,1: 1.35; annex A names tank water as the example), same factor on both parts: 1.35Q <= (903.6 + 1.35Q) tan 24/1.2, Q <= 394.8 kN. Rare combination at the key: 94.8 % compressed (75 % needed, binding only at 633 kN); ultimate 84.7 % (10 % needed). The most tempting wrong answer is 361 kN, from giving the water the general factor 1.33 in the 1.125 form, which makes sliding govern; 1.5 in the simplified form gives 355 kN. Full compression applied to the quasi-permanent value instead gives 395 kN, the vertical part left unfactored in Vd 342 kN, and the pad weight left out 329 kN. These lines check the key.
+
+import math
+a = 6 / 3.20 * 1.365 + 6 / 2.40 * 0.595 - 0.7
+q = (903.6 + 6 / 3.20 * 187.5) / a
+t = math.tan(math.radians(24)) / 1.2
+print(round(q, 1), round(903.6 * t / (1.35 * (1 - t)), 1))  # 375.0 394.8
+
