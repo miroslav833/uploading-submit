@@ -1,0 +1,11 @@
+Key: 44.4 MN (44.3945), the line KEY EA of the first output in the attached notes.
+
+Figure: pins A (0, 0) and B (110 m, 9 m); cut length 110.830 m; 42.0 N per unstretched metre; the profile passes exactly through the grid crossing (70 m, 1.5 m).
+
+Method: elastic catenary (Irvine) with three conditions, x(L0) = 110, y(L0) = 9, y = 1.5 at x = 70; solution H = 14 002.3 N, V_A = 1171.4 N, EA = 44.39 MN. Same value from a plain catenary through the three points: length 110.86523 m, strain 3.179e-4, mean tension / strain = 44.39 MN.
+
+The most tempting wrong answer is 44.2 MN (a curve fitted to by-eye readings near the low point instead of the exact crossing; the low point alone read at -1.167 m gives 43.8). Others: 44.0 (H in place of the mean tension), 42.7 (parabola), 35.8 (small-slope arc), 46.4 to 46.5 (fits to other by-eye readings).
+
+Check: the second script integrates the cable equations with EA = 44.3945 MN and prints a height of 1.50000 m at x = 70 m.
+
+Source: Irvine and Sinclair, Int. J. Solids Struct. 12 (1976) 309-317
