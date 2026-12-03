@@ -1,0 +1,8 @@
+Readings from the image: existing embankment dam; vertical hole drilled from the crest El. 5,120.0 ft, sealed casing through the embankment; top of rock at the hole El. 5,040.0 ft; packer El. 5,005.0 ft, stage 5,005.0 to 4,985.0 ft, upstaged; first two 10 ft stages below the embankment downstaged earlier; maximum water surface El. 5,112.0 ft (design flood); normal water surface El. 5,098.0 ft; manifold gauge at the collar; no artesian flow or back pressure; core-protection limit: injection pressure not above the reservoir water pressure at the top of rock.
+
+(1) 0.4333 x (5112.0 - 5040.0) = 31.20 lb/in²; (2) 0.5 x 80.0 + 1.0 x 35.0 = 75.0 lb/in²; lower value 31.20 lb/in². With 0.433 lb/in²/ft for water: 31.18.
+
+Competing routes (lb/in²): normal water surface 25.13; criterion (2) alone 75.0; rock depth only 35.0; (2) less a water column to the packer 25.17; water column crest to rock 34.67; embankment at 0.5 only 40.0; reservoir head to the packer 46.37 (normal 40.30); downstage caps 10 and 20; new-dam rule over the full depth 115.0.
+
+g = 62.4/144
+print(min(g*(5112.0 - 5040.0), 0.5*80.0 + 1.0*35.0))  # 31.2 lb/in²
