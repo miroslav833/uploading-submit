@@ -1,0 +1,8 @@
+Readings from the image: storage above the principal spillway crest at the end of each day 0-14: 0, 960, 1490, 1350, 1205, 1070, 948, 838, 740, 652, 573, 503, 435, 386, 338 ac-ft; maximum water surface on day 1.5 with 1535 ac-ft; stage-storage: 1030.0 0, 1034.0 255, 1038.0 610, 1042.0 1080, 1045.0 1535, 1047.0 1875, 1049.0 2240, 1051.0 2630 ac-ft (linear interpolation); routing starts at the principal spillway crest; single-purpose floodwater-retarding dam.
+
+Initial retarding storage 1535 ac-ft (crest El. 1045.0). Day 11.5 storage (503 + 435)/2 = 469 ac-ft = 30.6 % > 15 % (230). New retarding storage 1535 + 469 = 2004 ac-ft. El. = 1047.0 + 2 x 129/365 = 1047.71, 1047.7 ft.
+
+Competing elevations: excess over 15 % only, 1046.40; 10 days from the start (573), 1048.28; both, 1047.02; no raise, 1045.0; day 11, 1047.89; day 12, 1047.52.
+
+rem=(503+435)/2; v=1535+rem
+print(1047+2*(v-1875)/(2240-1875))  # 1047.71
