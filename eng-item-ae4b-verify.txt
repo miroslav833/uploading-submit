@@ -1,0 +1,9 @@
+Readings from the image: reinforced concrete pressure pipe, outside diameter 66 in (5.5 ft), on compacted bedding, no trench; downstream slope 5.0 ft above the conduit top at the diaphragm; auxiliary spillway crest El. 1131.0, conduit top El. 1100.0; settlement ratio 0.5; shale 30 ft below the conduit; earth dam 62 ft high, high hazard, no chimney filter; single-stage diaphragm.
+
+Sideways 3 Do = 16.5 ft, width 38.5 ft. Upward min(16.5, 31, 5.0 - 2.0) = 3.0 ft. Downward 1.5 Do = 8.25 ft (ratio below 0.7). Height 16.75 ft. Face 644.875 - 23.758 = 621.12 ft². Thickness 3 ft. Volume 1863.4 ft³ = 69.01 yd³.
+
+Competing volumes (yd³): no 2 ft cover, 77.6; 2 ft below the conduit, 42.3; flexible 2 Do, 48.5; 2 ft thick, 46.0; 3 Do below, 104.3.
+
+import math
+Do=5.5; w=Do+6*Do; h=1.5*Do+Do+min(3*Do,31,5.0-2.0)
+print((w*h-math.pi*Do**2/4)*3/27)  # 69.01 yd3
