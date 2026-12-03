@@ -1,0 +1,7 @@
+Readings from the image (percent passing, sieves 3/4 in, 3/8 in, No. 4, 8, 16, 30, 50, 100, 200): TP-1 100 98 89 87 80 64 47 36 31; TP-2 100 92 88 76 70 55 36 25 17; TP-3 100 96 90 85 81 61 45 34 23; TP-4 100 94 86 83 72 52 38 27 18; TP-5 100 95 87 81 71 58 42 30 21. New dam, core from this one borrow area, all samples nondispersive, borrow mixed on excavation.
+
+Regraded fines: 34.83, 19.32, 25.56, 20.93, 24.14 % (all category 3). Average: No. 4 88.0, No. 16 74.8, No. 200 22.0; regraded No. 16 85.00 %, No. 200 25.00 %; D85B = 1.180 mm. D15F max = (15/25)(4 x 1.18 - 0.7) + 0.7 = 3.112 mm (regrade-then-average 3.130).
+
+Competing choices (mm): TP-1 or fine-side envelope 1.37; TP-3 2.64; TP-4 4.03; TP-5 3.93; TP-2 or coarse side 6.92; mean of sample D85B and A 3.53; no regrading 9.60; category 4 rule 4.72.
+
+print((40 - 22.0/0.88)/25*(4*1.18 - 0.7) + 0.7)  # 3.112 mm
