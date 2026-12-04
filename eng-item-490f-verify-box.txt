@@ -1,0 +1,1 @@
+Key 1.28 MW (accept 1.18-1.38). Constructed scan: Jensen top-hat wake, r_w = 50 + k x with k 0.05, Ct 0.80, U 10.0 m/s, smoothed 20 m, noise 0.15 m/s. At 1000 m r_w = 100 m, u = 10 [1 - 0.553 (0.5)^2] = 8.62 m/s; P2 = 2.00 (0.862)^3 = 1.28 MW. Wrong: default onshore k 0.075 1.51 MW; k read as 0.04 1.14 MW; linear power 1.72 MW.
