@@ -1,0 +1,11 @@
+Key: 33.6 MN/m2 (33.6475), the line KEY k of the first output in the attached notes.
+
+Plot: rail EI 6.42 MN m2, wheel load 80.0 kN; the deflection line passes exactly through the grid crossing (0.70 m, 0.85 mm).
+
+Method: w(x) = P/(8 EI beta^3) exp(-beta x)(cos beta x + sin beta x), k = 4 EI beta^4; w(0.70) = 0.85 mm gives beta = 1.06989 1/m (beta x 0.74892, exp 0.47288, cos + sin 1.41327, P/(8 EI beta^3) 1.27188 mm), so k = 33.6475 MN/m2, just below the 33.65 rounding boundary.
+
+The most tempting wrong answer is 33.7 (deflection under the wheel read as 1.270 mm instead of 1.2719, giving 33.71; the exact value lies near the rounding boundary). Others: 33.8 (zero crossing read as 2.20 m instead of 2.2023), 33.9 or 33.4 (crossing read 0.005 mm off), 8.41 (factor 4 dropped in beta).
+
+Check: the second script solves EI w'''' + k w = 0 by finite differences with k = 33.6475 MN/m2 and prints 1.2720 mm under the load and 0.8501 mm at 0.70 m.
+
+Source: Timoshenko and Langer, Trans. ASME 54 (1932) 277-293
