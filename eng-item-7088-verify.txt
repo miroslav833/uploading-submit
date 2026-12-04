@@ -1,0 +1,5 @@
+Key: 84.4 MPa (84.44). From the figure: stressed from one end to sigma_p0 = 1450 MPa; path lengths 9.5 + 8.0 + 7.5 + 5.0 = 30.0 m to mid-span; deviations 0.22 + 0.18 + 0.20 = 0.60 rad; 19 T15S sheathed greased strands in an HDPE duct, grouted before stressing (question). BPEL 91 revised 99, annex 3, section 3.2 (page 151): such a tendon returns to the general formula of 3.3,11 with f = 0.05 and phi = 0.001 /m; loss = 1450 (1 - exp(-(0.05 x 0.60 + 0.001 x 30.0))) = 1450 x 0.05824 = 84.4 MPa. The most tempting wrong answer is 42.9 MPa, from keeping the external-tendon rule phi = 0 of section 3.1 with f = 0.05; the HDPE values f = 0.12, phi = 0 give 101 MPa. These lines check the key.
+
+from math import exp
+print(round(1450 * (1 - exp(-(0.05 * (0.22 + 0.18 + 0.20) + 0.001 * (9.5 + 8.0 + 7.5 + 5.0)))), 2))  # 84.44
+
