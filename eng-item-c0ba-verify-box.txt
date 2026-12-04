@@ -1,0 +1,1 @@
+Key 1.0 % (accept 0.85-1.15). Constructed survey: D 6.0 m, axis 15.0 m, Gaussian trough i 5.75 m (K 0.38), S_max 19.62 mm, cumulative-normal development along the drive with 50 % at the face. V_s = sqrt(2 pi) x 5.75 x 0.01962 = 0.283 m3/m; V_L = 0.283/28.27 = 1.00 %. Wrong: i = 0.5 z0 1.30 %; half-width at half max as i 1.18 %; S_max at the face 0.5 %.
