@@ -1,0 +1,1 @@
+Key 6.0 mm/m (accept 5.4-6.6). Constructed survey: panel 1200 m x 600 m at H 300 m, S_max 1200 mm, Knothe edge profiles S = (S_max/2)[1 + erf(sqrt(pi) u/r)] with r = H/tan beta = 300/1.5 = 200 m, inflection over the panel outline. Steepest tilt S_max/r = 1200/200 = 6.0 mm/m. Wrong: default tan beta 2 (r 150 m) 8.0 mm/m; fixed ratio 2.75 S/h 11 mm/m.
