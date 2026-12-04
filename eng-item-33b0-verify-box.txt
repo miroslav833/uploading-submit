@@ -1,0 +1,1 @@
+From the figure: brick wall 1.15 m on one side, close-boarded fence 1.25 m on the other; pedestrians only; width not restricted (desirable minimum, 2.6 m as stated). CD 143 v2.0.1 England annex Table E/1.2: features on both sides add per side 0.25 m (< 1.2 m high) or 0.5 m (>= 1.2 m). 2.6 + 0.25 + 0.5 = 3.35 m. Wrong: both +0.5 3.60; wall ignored 3.10; absolute 2.75.
