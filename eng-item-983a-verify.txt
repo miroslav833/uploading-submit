@@ -1,0 +1,6 @@
+Key: 2.68 MPa (2.680). From the figure: point A at the centroid of the net section of a web, rare service combination, sigma_x = 7.0 MPa compression, sigma_t = 0, fc28 = 35 MPa, all stresses from Pm only. BPEL 91 revised 99: ftj = 0.6 + 0.06 x 35 = 2.70 MPa; article 7.2,2, tau_lim^2 = 0.4 x 2.70 x (2.70 + 2/3 x 7.0) = 7.956, tau_lim = 2.821 MPa (the second condition gives 3.99 MPa); article 4.10,1, with Pm only |tau| <= k' tau_lim and k' = 0.95 because the contract prescribes the precautions on Pm listed in the question (0.90 otherwise): 0.95 x 2.821 = 2.680 MPa. The most tempting wrong answer is 2.54 MPa, from keeping the current-case k' = 0.90; leaving k' out gives 2.82 MPa. These lines check the key.
+
+from math import sqrt
+ft, sx = 0.6 + 0.06 * 35, 7.0
+print(round(0.95 * sqrt(0.4 * ft * (ft + 2 / 3 * sx)), 3))  # 2.68
+
