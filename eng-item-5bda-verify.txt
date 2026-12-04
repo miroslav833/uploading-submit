@@ -1,0 +1,5 @@
+Readings from the image: fill retained by the stem 4.00 m; unit weight 19 kN/m3, angle of shearing resistance 36 degrees, no cohesion, level surface, no surcharge, no water pressure; vibratory roller of 12 kN dead weight, 20 kN centrifugal force and 1.20 m roll width working up to the wall.
+
+Structural design of the stem: at-rest plus compaction-induced pressure. K0 = 1 - sin 36 = 0.412. Ql = 32/1.20 = 26.7 kN/m. p'hm = (2 x 26.7 x 19/pi)^0.5 = 17.96 kPa; zc = 0.412 x 0.945 = 0.39 m; hc = 0.945/0.412 = 2.29 m. Force = 3.5 + 34.2 + 42.1 = 79.7 kN/m, key 80 kN/m (81.0 with zc from Ka, same rounded value).
+
+Competing values: active coefficient in the diagram 70; at-rest without compaction 62.7 (65); active without compaction 39.5 (40); dead weight of the roller only 69 (70).
