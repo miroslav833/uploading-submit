@@ -1,0 +1,5 @@
+Map: descending line-of-sight velocity, ground-to-satellite vector (0.619, -0.109, 0.777), fault striking N30W, planar orbital ramp left in. Dextral: NE block moves toward azimuth 150, unit (0.5, -0.866); projection 0.5 x 0.619 + 0.866 x 0.109 = 0.404. Pairs at equal distance either side of the trace (SW minus NE) on the fault-normal line through the centre: 3.7, 5.7, 6.0, 4.3, 1.8 mm/yr at 11, 22, 44, 66, 88 km = 0.404 (2s/pi) arctan(x/D) - 2gx with g = 0.077 mm/yr/km, s = 45 mm/yr, D = 22 km. Full least-squares fit of the map: s 45.0, D 22.0.
+
+mu D s = 30e9 x 22.0e3 x 0.045 x 1e3 = 2.97e16 N m/yr per km (window 2.38e16 to 3.56e16).
+
+Competing values: LOS step read as fault-parallel 1.20e16; divided by the horizontal LOS magnitude 1.91e16; s/2 used 1.49e16; D doubled 5.94e16.
