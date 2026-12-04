@@ -1,0 +1,5 @@
+Readings from the image: bored pile 1.2 m diameter, toe 34.0 m; fill 0-6 m (19.0 kN/m3, beta 0.4), marine clay 6-14 m (6.5 submerged, beta 0.2), saprolite 14-34 m (9.0 submerged, beta 0.3); groundwater 2.0 m; end bearing 3.0 MPa; neutral plane 14.0 m; ground-surface settlement 50 mm; failure mode plunging; capacity by calculation only, no preliminary loading tests.
+
+sigma'v 38.0 / 74.76 / 126.76 / 306.76 kPa at 2 / 6 / 14 / 34 m. Shaft: fill 397, clay 608, saprolite 4903 kN (average 65 kPa); base 3393 kN; ultimate 9301 kN over the whole length, dragload not deducted (GEO 1/2006 6.8.2). Global factor 3.0 (Table 6.1, no loading tests): 9301/3.0 = 3100 kN; mobilisation check (Table 6.2) at least 4617 kN (3947 with the shaft below the neutral plane only). Key 3100 kN.
+
+Competing values: dragload deducted from (4903 + 3393)/3.0 gives 1760; resistance below the neutral plane only, nothing deducted, 2770; (8296 - 1005)/3.0 = 2430; whole length less the dragload after the factor 2100.
