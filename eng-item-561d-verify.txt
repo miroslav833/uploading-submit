@@ -1,0 +1,11 @@
+Key: 23.2 W/(m2 K) (23.1751), the line KEY film coefficient of the first output in the attached notes.
+
+Figure: aluminium rod, k 180 W/(m K), D 10.0 mm, L 150 mm, base 100.0 C, air 20.0 C; the curve passes exactly through the grid crossing (136 mm, 68.5 C).
+
+Method: theta/theta_b = [cosh m(L-x) + (h/mk) sinh m(L-x)] / [cosh mL + (h/mk) sinh mL], m^2 = 4h/(kD) = h/0.45; theta/theta_b = 48.5/80 = 0.60625 at x = 136 mm gives h = 23.1751 (m 7.17637 1/m, mL 1.07645, h/mk 0.017941, numerator 1.006857, denominator 1.660795), 0.025 above the 23.15 rounding boundary.
+
+The most tempting wrong answer is 23.1 (tip temperature 68.170 C taken on the 68.2 C mark gives 23.14). Others: 23.0 and 23.3 (temperatures read by eye), 23.9 (insulated end over the actual length), 46.4 (m^2 = 2h/(kD)), 6.09 (infinitely long rod), 11.6 (radius used for diameter).
+
+Check: the second script solves the same boundary-value problem by finite differences with h = 23.1751 and prints 68.5000 C at 136 mm.
+
+Source: Gardner, Trans. ASME 67 (1945) 621-631
