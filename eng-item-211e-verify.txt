@@ -1,0 +1,5 @@
+Readings from the image: maximum reservoir water surface El. 4738.0 at 168 h; normal El. 4714.0; stage crosses El. 4736.0 at 96 h and 216 h (120 h) and El. 4734.0 at 72 h and 264 h (192 h); wind curve straight on the log axis through 22 mi/h at 0.1, 42 at 0.01, 62 at 0.001; runup plus setup about 3.2 ft at 22 mi/h, 6.3 ft at 43.6, 6.9 ft at 47.7, 15.5 ft at 100.
+
+Trial crest max(4741.0, 4741.2) = 4741.2. Normal water surface 4714.0 + 15.5 = 4729.5, passes. 2 ft line: P = 1/120, 43.6 mi/h, 6.29 ft > 5 ft, crest >= 4736.0 + 6.29 = 4742.29. 4 ft line: P = 1/192, 47.7 mi/h, 6.91 ft < 7 ft, 4740.9. Required 4742.29, rounded up to the half foot: El. 4742.5.
+
+Competing values: waves on the maximum water surface 4744.5 (2 ft duration) and 4745.0 (4 ft); envelope of level plus 1/duration wind over all levels 4743.0 -> 4743.5; trial crest only 4741.5; 3 ft only 4741.0; fixed 50 mi/h at the maximum 4745.5.
