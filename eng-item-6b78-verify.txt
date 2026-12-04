@@ -1,0 +1,13 @@
+Key: 1.1 x 10^3 kN m (1087), the line KEY of the first output in the attached notes.
+
+Figure: welded steel stack 32.5 m high, outer diameter 1.8 m, shell 10 mm, I = 0.0225 m4, E = 2.0 x 10^5 N/mm2, fixed at the base; shell with fittings 490 kg/m, refractory lining 800 kg/m; design wind velocity 33 m/s.
+
+IS 6533 (Part 2):1989: 8.4.1, check for resonance when V_cr is 0.5 to 0.8 of the design velocity (lined) or 0.33 to 0.8 (unlined); 8.4.2, lined chimneys checked with and without lining; A-3, V_cr = 5 D f; A-4, force intensity 0.25 q_cr d at the free end times the mode ordinate, q_cr = V_cr^2/16 kgf/m2; A-5, M_res = (pi/delta) M_st, delta 0.1 lined, 0.05 unlined.
+
+By hand: EI = 4.5e9 N m2; f = 0.5596 x sqrt(EI/(m H^4)): lined (1290 kg/m) 0.990 Hz, V_cr 8.90 m/s = 0.27 x 33, no check; unlined (490 kg/m) 1.606 Hz, V_cr 14.45 m/s = 0.44 x 33, check. q_cr = 14.45^2/16 x 9.81 = 128.0 N/m2; M_st = 0.25 x 128.0 x 1.8 x 32.5^2 x 0.2844 = 17.31 kN m; M_res = (pi/0.05) x 17.31 = 1087 kN m, 1.1 x 10^3 to 2 significant figures.
+
+The most tempting wrong answer is about 1250 kN m (force spread linearly from the free end instead of along the mode). Others: 210 kN m (lined stack only, delta 0.1), 540 kN m (unlined shell with delta 0.1), 1900 kN m (uniform force).
+
+Check: import math; f = 1.8751**2/(2*math.pi)*math.sqrt(2e11*0.0225/(490*32.5**4)); v = 9*f; print(math.pi/0.05*0.25*v*v/16*9.81*1.8*32.5**2*0.28441/1e3)
+
+Source: IS 6533 (Part 2):1989, Bureau of Indian Standards
