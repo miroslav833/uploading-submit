@@ -1,0 +1,13 @@
+Key: 205 kN/m2 (204.98), the line KEY of the first output in the attached notes.
+
+Figure: drum 7.0 m long, 3.2 m diameter; mill without ball charge and material 70 t, ball charge 30 t, material 4 t; each support block plain concrete 24 kN/m3, 3.0 m across the drum axis, 3.0 m along it, 3.0 m deep; drum axis 2.0 m above the top of the block.
+
+IS 2974 (Part IV):1979, 6.2.1.2 b: tube mills need no dynamic analysis; soil stresses under the dead mass of the foundation, the mass of the machinery and a horizontal force normal to the drum axis, 10 percent of the mass of the mill (excluding the ball charge and the material) for short drums and 20 percent for long drums; mill mass divided equally over the two supports; a drum longer than twice its diameter is long.
+
+By hand: L/D = 2.19, long drum; Pn = 0.20 x 70 x 9.81 = 137.34 kN, 68.67 kN per support at 5.0 m above the base, M = 343.35 kN m; V = 648.0 + 0.5 x 104 x 9.81 = 1158.12 kN; e = 0.297 m < B/6 = 0.50 m; p max = 1158.12/9.0 + 343.35/4.50 = 128.68 + 76.30 = 204.98 kN/m2, 205 to 3 significant figures.
+
+The most tempting wrong answer is 242 kN/m2 (20 percent of the mill with its ball charge and material). Others: 167 kN/m2 (drum taken as short, 10 percent), 185 kN/m2 (10 percent of the mill with its charge and material).
+
+Check: V = 648 + 0.5*104*9.81; M = 0.5*0.20*70*9.81*5.0; print(V/9.0 + M/4.5)
+
+Source: IS 2974 (Part IV):1979, Bureau of Indian Standards
