@@ -1,0 +1,11 @@
+Key: 3.4 % (window 2.9 to 3.9 %), the line KEY of the first output in the attached notes.
+
+Figure: PPV map around the hammer, no data within 6 m, log colour scale 0.3 to 30 mm/s; box: hammer 25 Hz, Rayleigh-wave velocity 175 m/s. The field was made with PPV = 16 (6/r)^0.5 exp(-0.0305 (r - 6)) mm/s times log-normal patches; a fit of every plotted pixel gives 3.6 %, ring medians 3.0 to 3.5 % (second output).
+
+By hand: ring readings 11.9 mm/s at 8 m and 1.41 mm/s at 48 m; ln(11.9/1.41) = 2.133, 0.5 ln 6 = 0.896, alpha = (2.133 - 0.896)/40 = 0.031 per m; D = alpha V_R/(2 pi f) = 0.031 x 175/157.1 = 0.034.
+
+The most tempting wrong answer is about 4 %: reading the far rings too bright. Others: 1.4 % (spreading as 1/r), 5.4 % (no spreading), 6.8 % (alpha = omega D/(2V)).
+
+Check: import math; a=(math.log(11.9/1.41)-0.5*math.log(48/8))/40; print(100*a*175/(2*math.pi*25))
+
+Source: Kim and Lee (2000), Soil Dynamics and Earthquake Engineering 19, 115-126
