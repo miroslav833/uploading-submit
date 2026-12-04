@@ -1,0 +1,13 @@
+Key: 1410 N/m2 (1411.35), the line KEY of the first output in the attached notes.
+
+Figure: wind from a city (terrain category 4 for many kilometres) to open land (category 2); stack 60 m high, 0.5 km from the edge of the built-up area; platform at 20 m; basic wind speed 50 m/s, design life 50 years, level ground, far inland.
+
+IS 875 (Part 3):2015: Table 3, developed height of category 2 at 0.5 km fetch = 30 m; 6.3.2.4 b, a structure taller than that may take the less rough terrain throughout or the method of Annex B; Annex B-2, rougher to less rough: above h_x the rougher terrain, below h_x the lesser of the less rough terrain's velocity and the rougher terrain's velocity at h_x; Table 2, k2 = 1.07 (category 2, 20 m) and 0.97 (category 4, 30 m).
+
+By hand: lesser of 1.07 and 0.97 is 0.97; Vz = 50 x 1.0 x 0.97 x 1.0 x 1.0 = 48.5 m/s; pz = 0.6 x 48.5^2 = 1411 N/m2, 1410 N/m2 to 3 significant figures. The other permitted profile (category 2 throughout) gives 1717 N/m2, so Annex B is the more favourable one.
+
+The most tempting wrong answer is 1720 N/m2 (category 2 profile below the developed height, without the cap). Others: 960 N/m2 (category 4 at 20 m), 1880 N/m2 (k2 = 1.12).
+
+Check: print(0.6*(50*min(1.07, 0.97))**2)
+
+Source: IS 875 (Part 3):2015, Bureau of Indian Standards
