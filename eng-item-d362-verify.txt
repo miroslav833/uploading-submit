@@ -1,0 +1,11 @@
+Key: 2.06 % of critical (0.0205536), the line KEY damping ratio of the first output in the attached notes.
+
+Figure: fn 2.30 Hz, released from rest at 10.0 mm; the trace passes exactly through the grid crossing (2.80 s, -4.0 mm).
+
+Method: x(t) = x0 exp(-z wn t)[cos wd t + z/sqrt(1 - z^2) sin wd t], wd = wn sqrt(1 - z^2), wn = 14.4513 rad/s; x(2.80) = -4.0 mm gives z = 0.0205536 (wd t 40.45517 rad, exp 0.43532, bracket -0.91886), just above the 2.055 % rounding boundary.
+
+The most tempting wrong answer is 2.05 (late peak heights read 0.02 mm high give a logarithmic decrement a little too small and a ratio of 2.044 %). Others: 2.07, 2.08 and neighbours (single peaks read by eye), 2.26 (envelope passed through the crossing, oscillating factor ignored), 12.9 (logarithmic decrement taken as the ratio).
+
+Check: the second script integrates x'' + 2 z wn x' + wn^2 x = 0 from rest with z = 0.0205536 and prints -4.0000 mm at 2.80 s.
+
+Source: Kareem and Gurley, J. Wind Eng. Ind. Aerodyn. 59 (1996) 131-157
