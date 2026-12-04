@@ -1,0 +1,13 @@
+Key: 220 kN·m/m (219.8 before rounding). It is the line 'KEY' of the attached notes.
+
+Readings from the drawing: stem 6.00 m, fill dry and cohesionless with angle of friction 34 degrees and a level surface flush with the top of the stem; mat 1.50 m by 1.50 m, near edge 1.50 m behind the back face of the stem, uniform pressure 120 kPa; printed remark: the MUR 73 limited-area method uses linear pressure diagrams in section and in plan.
+
+MUR 73, section 1.6 (method of Krey): z1 = 1.50 tan 34 = 1.012 m; z2 = 3.00 tan 62 = 5.642 m; P = 120 x 1.50 x 1.50 x tan 28 = 143.56 kN; plan length (2 x 1.50 + 1.50)/2 = 2.25 m; thrust per metre 63.81 kN/m; triangle with its maximum at z1, resultant at 1.012 + 4.630/3 = 2.555 m; lever arm 3.445 m; M = 63.81 x 3.445 = 219.8 kN·m/m.
+
+Most tempting wrong answer: the same thrust spread uniformly over the band, as in the endless-strip rule of section 1.5, gives 63.81 x (6.000 - 3.327) = 170.6, so 170. The triangle the other way up gives 121.
+
+Check program (Python):
+from math import tan, radians, pi
+f = radians(34); z1 = 1.5*tan(f); z2 = 3.0*tan(pi/4 + f/2)
+F = 120*1.5*1.5*tan(pi/4 - f/2)/2.25
+print(F*(6.0 - (z1 + (z2 - z1)/3)))   # 219.8
