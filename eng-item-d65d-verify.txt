@@ -1,0 +1,5 @@
+Readings from the image: two continuous spans of 30.00 m (pinned at abutment A, sliding at the pier and abutment B); two glulam beams 240 x 1440 mm, E0,mean 13 500 MPa; mass of the finished bridge 703 kg/m; clear walkway 3.50 m between kerbs (4.10 m overall); footbridge class II (Sétra/AFGC 2006). Damping 1.5 %, psi and the inclusion of the pedestrians in the vibrating mass from the stem.
+
+I = 0.11944 m4, EI = 1.6124e9 N m2; first mode antisymmetric, f = (pi/2L^2) sqrt(EI/mu). Empty 703 kg/m: 2.643 Hz (range 3). With 70 kg/m2 x 3.50 m: 948 kg/m, 2.276 Hz (range 2), so case 1 applies for class II. Case 1: d 0.8, N = 0.8 x 3.50 x 60.00 = 168, mu = 899 kg/m, f = 2.337 Hz, psi = 0.525, load 12.00 N/m2, p = 42.0 N/m, a = (4/pi) p/(2 xi mu) = 1.98 m/s2. Case 3 at 2.643 Hz: 0.07 m/s2. Key 2.0 m/s2.
+
+Competing values: case 1 at the 70 kg/m2 mass and frequency 2.3; pedestrians on one span 2.8; crowd mass left out of the response 2.5; overall width 4.10 m 2.4; empty-frequency classification only 0.1.
