@@ -1,0 +1,5 @@
+Map: I = 120 nA (x/1 um)^(-3/2) exp(-(x - 1 um)/L) beyond the 1 um depletion edge, L 18 um, 15 % correlated multiplicative noise, 0.004 nA floor, log colour scale. Values: 8.6 nA at 5 um, 2.30 at 10, 0.47 at 20, 0.146 at 30, 0.0345 at 45, 0.0097 at 60 um.
+
+ln(I x^1.5) slope between 10 and 45 um: (2.34 - 4.29)/35 = -0.0556 /um, L = 18 um. D = 1150 x 0.02585 = 29.7 cm2/s. tau = (18e-4)^2 / 29.7 = 109 ns (window 87 to 131 ns). Fit of the averaged profile, four noise seeds: alpha -1.495 to -1.512, tau 107-111 ns.
+
+Competing values: plain exponential 5-60 um 27 ns; alpha -1/2 39 ns; mobility used as D 2.8 ns.
