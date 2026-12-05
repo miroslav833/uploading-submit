@@ -1,0 +1,11 @@
+Key: T90 = 6.7 h (window 6.25 to 7.15 h), the line KEY of the first output in the attached notes.
+
+Figure: E. coli map around an outfall in a 4.0 m deep, depth-mixed lake bay, load 0.040 m3/s x 5.0e5 per 100 mL, no data within 20 m. The field was made with C = W K0(r/L)/(2 pi h D), D = 0.50 m2/s, k = ln10/(6.7 h), L = 72.4 m, with correlated patches of about 30 % in count. A fit of every plotted pixel gives 6.75 h, ring pairs 6.67 to 6.75 h, and the whole-bay balance on the plotted counts 6.85 h (second output).
+
+By hand: ring medians 1096 per 100 mL at 50 m and 14.3 at 300 m; K0(50/L)/K0(300/L) = 76.6 gives L = 70.7 m; A = 1096/0.653 = 1678; k = W/(2 pi h A L^2) = 2.0e4/(4.0 x 5.273e7) = 9.48e-5 1/s; T90 = ln10/k = 6.75 h.
+
+The most tempting wrong answers are 9 to 10 h, from reading the counts about a third too high (three blind runs gave 9.0, 9.3 and 9.7). Leaving the depth out gives 1.7 h; the half-life gives 2.0 h; 1/k gives 2.9 h.
+
+Check: import math; A,L=1678,70.7; k=2.0e4/(4.0*2*math.pi*A*L*L); print(math.log(10)/k/3600)
+
+Sources: Okubo (1971), Deep-Sea Res. 18, 789-802; Mancini (1978), J. Water Pollut. Control Fed. 50, 2477-2484
