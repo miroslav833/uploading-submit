@@ -1,0 +1,11 @@
+Key: 4.7 air changes per hour (window 4.25 to 5.15), the line KEY of the first output in the attached notes.
+
+Figure: vapour map over the floor around a puddle evaporating 150 mg/min, no data within 0.5 m. The field was made with C = G exp(-r/L)/(2 pi D r), G = 9000 mg/h, D = 36 m2/h, L = sqrt(D/4.7) = 2.77 m, with correlated patches of about 30 % in concentration. A fit of every plotted pixel gives 4.62 per hour, ring medians 4.71 to 4.99 (second output).
+
+By hand: ring medians 21.7 mg/m3 at 1 m and 0.76 mg/m3 at 6 m; kappa = ln(21.7/(6 x 0.76))/5 = 0.312 per m; D = 9000 exp(-0.312)/(2 pi x 21.7) = 48 m2/h; lambda = D kappa^2 = 4.7 per hour. The patches raise D and lower kappa together, so D differs from 36 while lambda stays near 4.7.
+
+The most tempting wrong answer is 2.35: the point source taken in open air, 4 pi D r, which halves D. Fitting ln C against r without the 1/r factor gives 9 or more.
+
+Check: import math; k=math.log(21.7/(6*0.76))/5; D=9000*math.exp(-k)/(2*math.pi*21.7); print(D*k*k)
+
+Sources: Drivas et al. (1996), Indoor Air 6, 271-277; Shao et al. (2017), J. Occup. Environ. Hyg. 14, 195-206
