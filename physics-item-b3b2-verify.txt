@@ -1,0 +1,5 @@
+Graded junction, a = 3.4e20 cm^-4, eps 11.7 eps0 = 1.036e-12 F/cm, ni 9.65e9, 300 K: self-consistent V_bi 0.712 V, W 0.546 um. Map potential phi = V[1/2 + (3u - u^3)/4], u = 2x/W, plus 30 nm blur and 15 mV correlated noise; colour zero at the p-side noise minimum (p level about 0.05 V).
+
+a = 12 eps V/(q W^3) = 12 x 1.036e-12 x 0.712 / (1.602e-19 x (0.546e-4)^3) = 3.4e20 cm^-4 (window 2.7e20 to 4.1e20). 25 % / 75 % levels at u = 0.347, x = +-0.095 um. Fit of the averaged profile over four noise seeds: W 0.551-0.566 um, a 3.0e20-3.3e20.
+
+Competing values: visible ramp 0.42-0.45 um as W 6.1e20-7.5e20; W 10 % short 4.7e20; 8 eps in place of 12 eps 2.3e20; abrupt symmetric 9.1e20. Step-only route with ni: 3.4e20 at 0.712 V, but 2.5e20 / 4.5e20 at 0.700 / 0.720 V (ni 1e10).
