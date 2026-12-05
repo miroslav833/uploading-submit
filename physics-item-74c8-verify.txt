@@ -1,0 +1,5 @@
+Image: 87Rb, trap 120 Hz radial and 12 Hz axial, 25 ms flight, T = 230 nK at T/Tc = 0.65 (ideal gas), thermal column g2(exp(-x^2/2sx^2 - z^2/2sz^2)) with sx = 117.4 um and sz = 132.8 um, condensate Thomas-Fermi radii 129.0 um (x) and 85.9 um (z), condensate peak OD 2.4, halo peak OD 0.18, noise 0.04 rms. Halo OD along x: 0.069 at 130 um, 0.048 at 160, 0.027 at 200, 0.011 at 250 um.
+
+T = m sx^2 / (k (1/wr^2 + t^2)) = 1.443e-25 x (117.4e-6)^2 / (1.381e-23 x 6.268e-4) = 230 nK; the axial width with 1/wz^2 = 1.76e-4 s^2 gives the same. Fit of the image: Bose-enhanced bimodal 238 / 242 nK (other noise seeds 230 to 238), Gaussian halo 203 to 209 nK, all inside 184 to 276 nK.
+
+Competing values: axial width without the in-trap term 295 nK; single Gaussian over the whole cloud 21 to 57 nK; condensate radius / 2 as sigma 69 nK; 1/e radius as sigma 460 nK; FWHM as sigma 1275 nK.
