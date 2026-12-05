@@ -1,0 +1,11 @@
+Key: 0.13 (window 0.115 to 0.145), the line KEY of the first output in the attached notes.
+
+Figure: 1 kHz octave-band level map over the floor of a 30 m by 24 m hall, 12 m high, machine at (10, 13) m, no data within 1.5 m. The field was made with Lp = 98 + 10 log10(2/(4 pi r^2) + 4/R), R = 2736 x 0.13/0.87 = 408.8 m2, with patches of about 1 dB on the reverberant part; a fit of every plotted pixel gives 0.133, ring medians 0.122 to 0.128 (second output).
+
+By hand: plateau 77.9 dB (median beyond 15 m), 84.9 dB at 2 m, difference 7.0 dB; R = 8 pi x 4 x (10^0.70 - 1) = 403 m2; S = 2736 m2; alpha = R/(S + R) = 403/3139 = 0.128, so 0.13.
+
+The most tempting wrong answer is 0.15: reading the orange ring at the edge of the blank disc as 88 dB, 1 dB above the level there (2 dB gives 0.20); alpha = R/S also gives 0.15. Others: 0.23 (Q = 1), 0.17 (floor left out of S).
+
+Check: import math; R=8*math.pi*4*(10**(7.0/10)-1); print(R/(2736+R))
+
+Source: Hopkins and Stryker (1948), Proceedings of the IRE 36, 315-335
