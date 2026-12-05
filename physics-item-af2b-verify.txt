@@ -1,0 +1,5 @@
+Map: storm centre (-35, 25) km, pc 948 hPa, large-scale field 1008 hPa at the centre with a plane of 0.23 hPa per 100 km. Isobar radii (storm part): 960 hPa 16.4 km, 970 hPa 20.0 km, 980 hPa 24.3 km, 990 hPa 30.7 km, 1000 hPa 45.0 km. Holland fit: B = [ln(-ln 0.2) - ln(-ln 0.7)]/ln(30.7/16.4) = 2.40, Rm 20 km. Full least-squares fit of the map over four noise seeds: B 2.39-2.42, Rm 19.97-20.03 km, 34-kt radius 82.2-83.2 km.
+
+Gradient wind v = sqrt[(r/rho) dp/dr + (rf/2)^2] - rf/2 with rho 1.15, f = 6.39e-5 at 26 N: v(80 km) 18.4, v(82.9 km) 17.5, v(90 km) 15.5 m/s. Key 83 km (window 74.6 to 91.2 km).
+
+Competing values: B 2.0 98 km; Holland empirical B 1.77 110 km; B 1.5 129 km; B 1 183 km; cyclostrophic (no f) 93 km.
