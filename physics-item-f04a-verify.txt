@@ -1,0 +1,5 @@
+Frame: Tₑ(y) = 7.5 eV (1 - 0.65 (y/20 mm)^2), ne(y) = 1 - 0.55 (y/20 mm)^2, signal ne/w x exp(-(dl/w)^2) with w = 752.3 nm sqrt(Te / 255.5 keV), axis peak 350 counts, stray line 900 counts (1/e half-width 0.12 nm), notch |dl| < 0.8 nm, Poisson plus 6-count read noise, 0.04 nm pixels.
+
+Axis row: 330 counts at 1 nm, 275 at 2, 204 at 3, 134 at 4, 78 at 5, 40 at 6, 7 at 8 nm. 1/e half-width 4.076 nm, HWHM 3.394 nm. Te = 255.5 keV x (4.076/752.3)^2 = 7.50 eV. Gaussian fit of rows |y| <= 1 mm outside the notch, three noise seeds: 4.076 to 4.078 nm, 7.50 to 7.51 eV.
+
+Competing values: HWHM as 1/e half-width 5.2 eV; rms width as 1/e half-width 3.75 eV; FWHM 20.8 eV; chord average 5.9 eV.
