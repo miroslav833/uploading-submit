@@ -1,0 +1,5 @@
+Emissivity eps(r) = (c + s) exp(-s), s = (r/w)^2, w 4.5 mm, c 0.08; side-on projection I(y) = sqrt(pi) w (c + 1/2 + y^2/w^2) exp(-y^2/w^2): peak at 2.92 mm, centre/peak 0.883, half-max 6.52 mm. Background 320 counts, axis at x = 0.4 mm, 2.5 % correlated noise.
+
+Share within rho: [c(1 - e^-s) + 1 - (1 + s) e^-s]/(c + 1); rho 2.0 mm, s 0.1975: 0.03146/1.080 = 0.0291 (window 2.33 % to 3.50 %). Fit of the frame over four noise seeds: c 0.076-0.080, w 4.497-4.500, share 2.85-2.91 %. Fine-grid numerical Abel inversion of the noise-free projection: 3.00 %.
+
+Competing values: image strip |y| < 2 mm 28 %; flat-topped emissivity 9.8 %; empty centre (c = 0) 1.7 %; c 0.15 3.8 %.
