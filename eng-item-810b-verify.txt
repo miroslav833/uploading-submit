@@ -1,0 +1,11 @@
+Key: 0.0335 W/(m K) (window 0.0315 to 0.0355), the line KEY of the first output in the attached notes.
+
+Figure: steady soil rise around a pipe (steel 114.3 mm, foam to 200 mm, water 80 C) with its axis 1.10 m below an isothermal 6 C surface in sand of 1.10 W/(m K). The field was made with rise = A ln(r'/r), A = q/(2 pi k_s) = 3.448 K, q = 23.83 W/m, with correlated patches of about 15 % in rise. Rings of the plotted field give 0.0316 to 0.0338, a fit of every pixel 0.0322 (second output).
+
+By hand: A = 6.9 K / 2.00 at 0.3 m = 3.45 K; q = 2 pi x 1.10 x 3.45 = 23.8 W/m; jacket rise 3.089 x 3.45 = 10.66 K; lambda = 23.8 x 0.5595 / (2 pi x 63.34) = 0.0335 W/(m K).
+
+Tempting wrong answers: 0.0287 if the jacket is taken at the ground temperature; 0.030 or 0.031 from reading the patchy colours low and 0.036 to 0.037 from reading them high (blind runs gave 0.030, 0.031 and 0.037).
+
+Check: import math; A=3.448; q=2*math.pi*1.1*A; print(q*math.log(200/114.3)/(2*math.pi*(74-A*math.acosh(11))))
+
+Sources: Bøhm (2000), Int. J. Energy Res. 24, 1311-1334; Bøhm (2001), Heat Transfer Eng. 22(3), 41-51; Vega, Yarahmadi and Jakubowicz (2018), Polym. Degrad. Stab. 153, 15-22
