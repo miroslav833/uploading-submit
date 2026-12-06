@@ -1,0 +1,5 @@
+Frame: each 2 MHz channel (301-499 MHz) is a Gaussian pulse (FWHM 6 ms, centre 60 ms) convolved with exp(-t/τ)/τ, τ(ν) = 95 ms (ν/300 MHz)^-4.4, fluence 900 mJy ms (ν/400 MHz)^-1.6, 1 ms bins; noise 5.25 mJy rms at 400 MHz scaled with Tsys = 40 K + 60 K (ν/408 MHz)^-2.55 (8.7 mJy at 301 MHz, 3.9 mJy at 499 MHz); 7 channels flagged.
+
+τ = 70.5 ms at 321 MHz, 42.1 at 361, 26.5 at 401, 17.4 at 441, 11.9 at 481 MHz; key τ(1.5 GHz) = 95 x (1500/300)^-4.4 = 0.0798 ms = 80 µs. Fit of all channels of the rendered frame (Gaussian convolved with exponential, weighted power law): α = 4.40 ± 0.08, τ(1.5 GHz) = 79.5 µs; other noise seeds 84 and 93 µs; with α fixed at 4.4, 79 to 80 µs.
+
+Competing values: ν^-4 from 400 MHz 0.136 ms, from 300 MHz 0.152 ms, from 500 MHz 0.124 ms; α = 3.9 0.155 ms; half-decay time 55 µs; ν^-11/3 0.21 ms; value at 1.0 GHz 0.475 ms.
