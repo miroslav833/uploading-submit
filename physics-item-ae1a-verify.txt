@@ -1,0 +1,69 @@
+Verification notes: spin-orbit energy from the Ru L3/L2 white-line areas
+
+1. What is here
+
+The script computes the key from the areas built into the spectra, from point sums and from a fit of the plotted points, and the competing values.
+
+Environment: Python 3.12.3; numpy 2.5.5, SciPy 1.18.1, SymPy 1.14.0, matplotlib 3.11.2, Pillow 13.0.0. Every program below is complete as printed and was run exactly as shown.
+
+2. Key, area ratio and competing values
+=======================================
+
+Command (run inside verification/): python3 key.py
+
+----- key.py -----
+"""Key and competing values for the Ru L2,3 branching-ratio task."""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import numpy as np
+from scipy.optimize import least_squares
+from scipy.special import voigt_profile
+import image_source as g
+
+NH = 6
+def ls(br): return NH * (br - 2) / (br + 1)
+
+key = ls(g.BR)
+print(f"built-in area ratio L3/L2 = {g.BR:.4f};  r = {(g.BR-2)/(g.BR+1):.4f};  <L.S> = {key:.4f} hbar^2")
+ZETA = 0.15
+inv = lambda v: (2 + v / NH) / (1 - v / NH)
+print(f"spin-orbit energy zeta <sum l.s> = {ZETA*key:.4f} eV, two significant digits {ZETA*key:.2f} eV; 0.115 to 0.125 eV round to it: <sum l.s> {0.115/ZETA:.3f} to {0.125/ZETA:.3f}, area ratios {inv(0.115/ZETA):.3f} to {inv(0.125/ZETA):.3f}")
+amp = 3 * g.BR / ((g.BR - 2) * (g.BR + 1))
+print(f"amplification d ln<LS> / d ln BR = {amp:.2f}; ratio 3 % low/high -> {ls(0.97*g.BR):.3f} / {ls(1.03*g.BR):.3f}")
+
+e3, y3, e2, y2 = g.spectra()
+tr = lambda e, y: float(np.sum((y[1:] + y[:-1]) / 2 * np.diff(e)))
+a3, a2 = tr(e3, y3), tr(e2, y2)
+print(f"trapezoid areas over the plotted ranges: L3 {a3:.3f}, L2 {a2:.3f}, ratio {a3/a2:.4f}, <L.S> = {ls(a3/a2):.4f}, energy {ZETA*ls(a3/a2):.4f} eV")
+
+def model(p, e, e0):
+    area, ft, gam, st, se, split, sh = p
+    return area * (ft * voigt_profile(e - e0 - sh, st, gam / 2) + (1 - ft) * voigt_profile(e - e0 - sh - split, se, gam / 2))
+fit = []
+for e, y, e0 in ((e3, y3, g.E3), (e2, y2, g.E2)):
+    r = least_squares(lambda p: model(p, e, e0) - y, [20, 0.4, 2.0, 0.6, 1.0, 2.9, 0.0])
+    fit.append(r.x[0])
+print(f"least-squares fit of the plotted points (two Voigt components per edge): areas {fit[0]:.3f}, {fit[1]:.3f}, ratio {fit[0]/fit[1]:.4f}, <L.S> = {ls(fit[0]/fit[1]):.4f}, energy {ZETA*ls(fit[0]/fit[1]):.4f} eV")
+
+h3, h2 = y3.max(), y2.max()
+print(f"peak maxima: L3 {h3:.3f}, L2 {h2:.3f}, ratio {h3/h2:.3f} -> <L.S> = {ls(h3/h2):.3f} (heights instead of areas)")
+t3 = g.BR * g.A2 * g.F3; t2 = g.A2 * g.F2
+print(f"t2g components only: ratio {t3/t2:.3f} -> {ls(t3/t2):.3f};  eg only: ratio {(g.BR*g.A2-t3)/(g.A2-t2):.3f} -> {ls((g.BR*g.A2-t3)/(g.A2-t2)):.3f}")
+print(f"r not multiplied by the hole number: {(g.BR-2)/(g.BR+1):.3f};  4 holes (electron count): {4*(g.BR-2)/(g.BR+1):.3f};  5 holes: {5*(g.BR-2)/(g.BR+1):.3f}")
+print(f"ratio inverted in the sum-rule fraction, B = I2/(I3+I2): {abs(NH*3*(1/(1+g.BR)-2/3)):.3f}")
+print(f"energies of the competing values: heights {ZETA*ls(h3/h2):.3f} eV; 4 holes {ZETA*4*(g.BR-2)/(g.BR+1):.3f} eV; no hole number {ZETA*(g.BR-2)/(g.BR+1):.3f} eV; area ratio 2 % low {ZETA*ls(0.98*g.BR):.3f}, 2 % high {ZETA*ls(1.02*g.BR):.3f} eV")
+----- end of key.py -----
+
+----- output -----
+built-in area ratio L3/L2 = 2.4615;  r = 0.1333;  <L.S> = 0.7999 hbar^2
+spin-orbit energy zeta <sum l.s> = 0.1200 eV, two significant digits 0.12 eV; 0.115 to 0.125 eV round to it: <sum l.s> 0.767 to 0.833, area ratios 2.439 to 2.484
+amplification d ln<LS> / d ln BR = 4.62; ratio 3 % low/high -> 0.687 / 0.909
+trapezoid areas over the plotted ranges: L3 23.785, L2 9.650, ratio 2.4648, <L.S> = 0.8049, energy 0.1207 eV
+least-squares fit of the plotted points (two Voigt components per edge): areas 24.621, 10.030, ratio 2.4546, <L.S> = 0.7896, energy 0.1184 eV
+peak maxima: L3 3.570, L2 1.389, ratio 2.571 -> <L.S> = 0.959 (heights instead of areas)
+t2g components only: ratio 3.647 -> 2.126;  eg only: ratio 2.023 -> 0.046
+r not multiplied by the hole number: 0.133;  4 holes (electron count): 0.533;  5 holes: 0.667
+ratio inverted in the sum-rule fraction, B = I2/(I3+I2): 6.800
+energies of the competing values: heights 0.144 eV; 4 holes 0.080 eV; no hole number 0.020 eV; area ratio 2 % low 0.109, 2 % high 0.131 eV
+----- end of output -----
+
