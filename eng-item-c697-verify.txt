@@ -1,0 +1,11 @@
+Key: 22.5 K mm2/W (window 20.7 to 24.3), the line KEY of the first output in the attached notes.
+
+Figure: infrared map of the top face of a 0.50 mm copper spreader (k = 390 W/(m K)) on a pad over an isothermal cold plate, 8.0 W in a small central resistor, resistor area masked within 1.5 mm. The field was made with rise = P K0(r/L)/(2 pi k t), L = sqrt(k t R'') = 2.095 mm, with correlated patches of about 40 % in rise. A fit of every plotted pixel gives 22.1, the heat balance on the plotted rise 22.8, single rings 21.0 to 23.8 (second output).
+
+By hand: k t = 0.195 W/K, P/(2 pi k t) = 6.529 K; ring median 1.53 K at 3 mm; K0(3/L) = 0.2343 gives L = 2.098 mm; R'' = 2.098^2/0.195 = 22.6 K mm2/W.
+
+Tempting wrong answers: 18 to 20.5 from reading the rise low (blind runs gave 18 and 20.5); about 15 from a plain exponential fit; about 25 from the large-distance form of K0 used at r/L of 1 to 3.
+
+Check: print(8.0/(2*3.14159*0.195), 2.098**2/0.195)
+
+Sources: Yovanovich, Culham and Teertstra (1998), IEEE Trans. CPMT A 21, 168-176; Prasher (2006), Proc. IEEE 94, 1571-1586
