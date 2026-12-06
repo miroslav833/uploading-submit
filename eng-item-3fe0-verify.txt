@@ -1,0 +1,11 @@
+Key: 0.055 W/(m K) (0.053 to 0.057 accepted), the line KEY of the script output in the attached notes.
+
+The key is what the plotted map gives: the logarithmic mean of rise / ln(r'/r) over all 280419 plotted points is A = 5.139 K (circles at 0.2, 0.3, 0.5 and 0.8 m give 4.98, 4.89, 5.11 and 5.30 K).
+
+By hand: q = 2π × 1.11 × 5.139 = 35.84 W/m; jacket rise 3.089 × 5.139 = 15.87 K; foam difference 74 − 15.87 = 58.13 K; λ = 35.84 × 0.5595 / (2π × 58.13) = 0.0550 W/(m K).
+
+Most tempting wrong answer: jacket taken at the ground temperature, 35.84 × 0.5595 / (2π × 74) = 0.0431 W/(m K).
+
+Check: import math; A=5.139; q=2*math.pi*1.11*A; print(round(q*math.log(200/114.3)/(2*math.pi*(74-A*math.acosh(11))),4))  # 0.055
+
+Sources: Bøhm (2000), Int. J. Energy Res. 24, 1311-1334; Bøhm (2001), Heat Transfer Eng. 22(3), 41-51.
