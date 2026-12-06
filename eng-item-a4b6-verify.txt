@@ -1,0 +1,109 @@
+Verification notes: horizontal shear at the support of a timber beam with the IS 883 load deductions
+
+1. What is here
+
+The script computes the reaction with the deductions of IS 883:1994 clause 7.5.7.3 and Table 6, the shear stress, the competing values and a half-last-digit check.
+
+Environment: Python 3.12.3; numpy 2.5.5, SciPy 1.18.1, SymPy 1.14.0, matplotlib 3.11.2, Pillow 13.0.0. Every program below is complete as printed and was run exactly as shown.
+
+2. Key and competing values
+===========================
+
+Command (run inside verification/): python3 key.py
+
+----- key.py -----
+"""Key and competing values: horizontal shear stress at the left support of a timber beam.
+IS 883:1994, 7.5.7.1(b) H = 3V/(2bD); 7.5.7.3 deductions in the vertical reaction V: (a) no load sharing here,
+(b) uniformly distributed load within a distance D of the nearest support neglected, (c) concentrated loads near the
+support reduced by the factor of Table 6 (1.5D or less 0.60, 2D 0.40, 2.5D 0.20, 3D or more no reduction; NOTE:
+linear interpolation). Reactions are taken at the inner faces of the bearings, so the span is the clear span."""
+l, b, D, w = 3.90, 0.150, 0.300, 6.0          # m, m, m, kN/m (self weight included)
+LOADS = [(0.63, 14.0), (1.80, 10.0)]          # distance from the inner face of the left bearing (m), load (kN)
+
+
+def red(x, d=None):
+    """Table 6 reduction factor for a load x from the nearest support (0 means no reduction)."""
+    r = x / D if d is None else min(x, d) / D
+    pts = [(1.5, .60), (2.0, .40), (2.5, .20), (3.0, 0.0)]
+    if r <= 1.5:
+        return .60
+    if r >= 3.0:
+        return 0.0
+    for (a, fa), (c, fc) in zip(pts, pts[1:]):
+        if a <= r <= c:
+            return fa + (fc - fa) * (r - a) / (c - a)
+
+
+def V(udl="skip", mode="table", show=False, side="left"):
+    Vw = {"skip": w * (l - 2 * D) / 2, "full": w * l / 2, "skipnear": w * (l - D) ** 2 / (2 * l)}[udl]
+    Vp = 0.0
+    for x, P in LOADS:
+        xs = x if side == "left" else l - x
+        if mode == "formula":
+            Vp += 10 * P * (l - xs) * (xs / D) ** 2 / (9 * l * (2 + (xs / D) ** 2))
+            continue
+        f = {"table": 1 - red(min(xs, l - xs)), "mult": (red(min(xs, l - xs)) or 1.0), "none": 1.0}[mode]
+        Vp += f * P * (l - xs) / l
+        if show:
+            print(f"  load {P} kN, {xs} m from the {side} support: x/D = {xs/D:.3f}, Table 6 reduction "
+                  f"{red(min(xs, l - xs)):.3f}, load kept {f*P:.3f} kN, share of the reaction {f*P*(l-xs)/l:.4f} kN")
+    if show:
+        print(f"  uniform load beyond D of both supports: share {Vw:.4f} kN")
+    return Vw + Vp
+
+
+H = lambda v: 1.5 * v * 1e3 / (b * D * 1e6)
+print("Left support (key):")
+v = V(show=True)
+k = H(v)
+print(f"Key: V = {v:.4f} kN, H = 3V/(2bD) = {k:.4f} N/mm2 -> {k:.2f} N/mm2")
+print("Right support, same deductions:")
+vr = V(side="right", show=True)
+print(f"  V = {vr:.4f} kN, H = {H(vr):.4f} N/mm2 (smaller)")
+print("Competing values at the left support (N/mm2):")
+for n, a in {"no deductions": ("full", "none"), "uniform load within D neglected only": ("skip", "none"),
+             "Table 6 value used as the multiplier on the load": ("skip", "mult"),
+             "7.5.7.2 closed-form expressions for V (both loads)": ("skip", "formula"),
+             "Table 6 deduction, uniform load taken in full": ("full", "table"),
+             "Table 6 deduction, uniform load dropped near the left support only": ("skipnear", "table")}.items():
+    c = H(V(*a)); print(f"  {n}: {c:.4f} -> {c:.2f}  ({(c/k-1)*100:+.1f} %)")
+print("Half-last-digit check (each given moved by half its last digit):")
+import itertools
+base = dict(l=l, w=w, x1=LOADS[0][0], x2=LOADS[1][0])
+for name, dlt in [("l", 0.005), ("w", 0.05), ("x1", 0.005), ("x2", 0.005)]:
+    for s in (-1, 1):
+        g = dict(base); g[name] += s * dlt
+        l, w = g["l"], g["w"]; LOADS = [(g["x1"], 14.0), (g["x2"], 10.0)]
+        print(f"  {name} {s*dlt:+}: H = {H(V()):.4f}")
+        l, w = base["l"], base["w"]; LOADS = [(base["x1"], 14.0), (base["x2"], 10.0)]
+----- end of key.py -----
+
+----- output -----
+Left support (key):
+  load 14.0 kN, 0.63 m from the left support: x/D = 2.100, Table 6 reduction 0.360, load kept 8.960 kN, share of the reaction 7.5126 kN
+  load 10.0 kN, 1.8 m from the left support: x/D = 6.000, Table 6 reduction 0.000, load kept 10.000 kN, share of the reaction 5.3846 kN
+  uniform load beyond D of both supports: share 9.9000 kN
+Key: V = 22.7972 kN, H = 3V/(2bD) = 0.7599 N/mm2 -> 0.76 N/mm2
+Right support, same deductions:
+  load 14.0 kN, 3.27 m from the right support: x/D = 10.900, Table 6 reduction 0.360, load kept 8.960 kN, share of the reaction 1.4474 kN
+  load 10.0 kN, 2.0999999999999996 m from the right support: x/D = 7.000, Table 6 reduction 0.000, load kept 10.000 kN, share of the reaction 4.6154 kN
+  uniform load beyond D of both supports: share 9.9000 kN
+  V = 15.9628 kN, H = 0.5321 N/mm2 (smaller)
+Competing values at the left support (N/mm2):
+  no deductions: 0.9608 -> 0.96  (+26.4 %)
+  uniform load within D neglected only: 0.9008 -> 0.90  (+18.5 %)
+  Table 6 value used as the multiplier on the load: 0.6503 -> 0.65  (-14.4 %)
+  7.5.7.2 closed-form expressions for V (both loads): 0.8180 -> 0.82  (+7.7 %)
+  Table 6 deduction, uniform load taken in full: 0.8199 -> 0.82  (+7.9 %)
+  Table 6 deduction, uniform load dropped near the left support only: 0.7622 -> 0.76  (+0.3 %)
+Half-last-digit check (each given moved by half its last digit):
+  l -0.005: H = 0.7591
+  l +0.005: H = 0.7607
+  w -0.05: H = 0.7572
+  w +0.05: H = 0.7627
+  x1 -0.005: H = 0.7577
+  x1 +0.005: H = 0.7621
+  x2 -0.005: H = 0.7603
+  x2 +0.005: H = 0.7595
+----- end of output -----
+
