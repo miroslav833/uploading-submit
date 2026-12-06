@@ -1,0 +1,75 @@
+Verification notes: crystal temperature from the satellite areas of a spin-3/2 NMR spectrum
+
+1. What is here
+
+The script computes the level populations, the line areas built into the spectrum, the temperature from the satellite ratio, a fit of the plotted points, and the competing values.
+
+Environment: Python 3.12.3; numpy 2.5.5, SciPy 1.18.1, SymPy 1.14.0, matplotlib 3.11.2, Pillow 13.0.0. Every program below is complete as printed and was run exactly as shown.
+
+2. Key, area ratio and competing values
+=======================================
+
+Command (run inside verification/): python3 key.py
+
+----- key.py -----
+"""Key and competing values for the spin-3/2 satellite-asymmetry temperature task."""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import numpy as np
+from scipy.optimize import brentq, least_squares
+import image_source as g
+
+a1, ac, a2 = g.areas()
+R = a1 / a2
+KEY = round(g.TEMP, 1)
+print(f"h/k = {g.HK:.5f} mK per MHz; gaps {g.NUL-g.NUQ:.2f}, {g.NUL:.2f}, {g.NUL+g.NUQ:.2f} MHz from the bottom")
+print(f"built-in temperature {g.TEMP:.3f} mK: areas low satellite : central : high satellite = 1 : {ac/a1:.4f} : {a2/a1:.4f}; satellite ratio R = {R:.4f}")
+ratio = lambda t: g.areas(t)[0] / g.areas(t)[2]
+solve = lambda r: brentq(lambda t: ratio(t) - r, 1.0, 500.0)
+print(f"temperature from R: {solve(R):.3f} mK -> two significant digits {float(f'{solve(R):.2g}'):g} mK")
+print(f"R at {KEY-0.05:.2f} mK {ratio(KEY-0.05):.4f}, at {KEY+0.05:.2f} mK {ratio(KEY+0.05):.4f}  (values rounding to {KEY} mK)")
+for d in (-0.05, -0.03, 0.03, 0.05):
+    print(f"   R {100*d:+.0f} %: {solve(R*(1+d)):.2f} mK")
+
+f, y = g.spectrum()
+def model(p):
+    k1, kc, k2, w1, wc, w2, c1, cc, c2 = p
+    return k1 * g.lor(f, c1, w1) + kc * g.lor(f, cc, wc) + k2 * g.lor(f, c2, w2)
+r = least_squares(lambda p: model(p) - y, [0.1, 0.1, 0.05, 0.05, 0.05, 0.05, g.NUL - g.NUQ, g.NUL, g.NUL + g.NUQ])
+x = r.x
+print(f"least-squares fit of three Lorentzians to the plotted points: centres {x[6]:.4f}, {x[7]:.4f}, {x[8]:.4f} MHz; widths {x[3]:.4f}, {x[4]:.4f}, {x[5]:.4f} MHz; areas {x[0]:.4f}, {x[1]:.4f}, {x[2]:.4f}; satellite ratio {x[0]/x[2]:.4f} -> {solve(x[0]/x[2]):.2f} mK")
+tc = brentq(lambda t: g.areas(t)[1] / g.areas(t)[0] - x[1] / x[0], 1, 500)
+print(f"   central/low-satellite ratio of the fit {x[1]/x[0]:.4f} (built in {ac/a1:.4f}) -> {tc:.2f} mK")
+k = g.SCALE / a1
+tot = lambda fr: k * (a1 * g.lor(fr, g.NUL - g.NUQ, g.W1) + ac * g.lor(fr, g.NUL, g.WC) + a2 * g.lor(fr, g.NUL + g.NUQ, g.W2))
+own = [k * a1 * g.lor(0, 0, g.W1), k * ac * g.lor(0, 0, g.WC), k * a2 * g.lor(0, 0, g.W2)]
+vis = [tot(g.NUL - g.NUQ), tot(g.NUL), tot(g.NUL + g.NUQ)]
+print(f"noise-free peak values: visible {vis[0]:.3f}, {vis[1]:.3f}, {vis[2]:.3f}; own heights {own[0]:.3f}, {own[1]:.3f}, {own[2]:.3f}; neighbours add {vis[0]-own[0]:.3f}, {vis[1]-own[1]:.3f}, {vis[2]-own[2]:.3f}")
+print("competing values:")
+hv = vis[0] / vis[2]
+print(f"   visible satellite heights in place of areas: ratio {hv:.3f} -> {solve(hv):.2f} mK")
+hw = vis[0] * g.W1 / (vis[2] * g.W2)
+print(f"   visible heights times widths, neighbours' wings not removed: ratio {hw:.3f} -> {solve(hw):.2f} mK")
+print(f"   own heights in place of areas: ratio {own[0]/own[2]:.3f} -> {solve(own[0]/own[2]):.2f} mK")
+print(f"   R = exp(h nu / kT): {g.HK*g.NUL/np.log(R):.2f} mK;  R = exp(3 h nu / kT): {3*g.HK*g.NUL/np.log(R):.2f} mK")
+----- end of key.py -----
+
+----- output -----
+h/k = 0.04799 mK per MHz; gaps 67.68, 67.80, 67.92 MHz from the bottom
+built-in temperature 8.500 mK: areas low satellite : central : high satellite = 1 : 0.9112 : 0.4668; satellite ratio R = 2.1424
+temperature from R: 8.500 mK -> two significant digits 8.5 mK
+R at 8.45 mK 2.1522, at 8.55 mK 2.1329  (values rounding to 8.5 mK)
+   R -5 %: 9.11 mK
+   R -3 %: 8.85 mK
+   R +3 %: 8.18 mK
+   R +5 %: 7.99 mK
+least-squares fit of three Lorentzians to the plotted points: centres 67.6770, 67.8000, 67.9230 MHz; widths 0.0574, 0.0343, 0.0937 MHz; areas 0.1150, 0.1048, 0.0537; satellite ratio 2.1426 -> 8.50 mK
+   central/low-satellite ratio of the fit 0.9113 (built in 0.9112) -> 8.50 mK
+noise-free peak values: visible 1.325, 2.057, 0.419; own heights 1.275, 1.945, 0.365; neighbours add 0.050, 0.112, 0.054
+competing values:
+   visible satellite heights in place of areas: ratio 3.164 -> 5.63 mK
+   visible heights times widths, neighbours' wings not removed: ratio 1.938 -> 9.78 mK
+   own heights in place of areas: ratio 3.497 -> 5.18 mK
+   R = exp(h nu / kT): 4.27 mK;  R = exp(3 h nu / kT): 12.81 mK
+----- end of output -----
+
