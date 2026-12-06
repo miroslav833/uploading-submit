@@ -1,0 +1,67 @@
+Verification notes: vacancy content of magnetite from Mössbauer sextet areas
+
+1. What is here
+
+The script computes the key from the sextet areas built into the spectrum and the competing values.
+
+Environment: Python 3.12.3; numpy 2.5.5, SciPy 1.18.1, SymPy 1.14.0, matplotlib 3.11.2, Pillow 13.0.0. Every program below is complete as printed and was run exactly as shown.
+
+2. Key, area ratio and competing values
+=======================================
+
+Command (run inside verification/): python3 key.py
+
+----- key.py -----
+import os, sys
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import image_source as s
+aa, ab = s.site_areas()
+R = ab / aa
+f = s.FRAT
+dfull = lambda R_, f_: (2 * f_ - R_) / (6 * f_ + 5 * f_ * R_)   # R = f(2-6d)/(1+5fd)
+d = lambda r: (2 - r) / (6 + 5 * r)      # (2-6d)/(1+5d) = r, all outer-sextet iron weighted alike
+dk = dfull(R, f)
+print("key delta = %.4f (window %.4f-%.4f); area ratio B/A = %.4f" % (dk, 0.85 * dk, 1.15 * dk, R))
+print("outer sextet all weighted with f_A: %.4f (%+.1f %%)" % (d(R / f), 100 * (d(R / f) / dk - 1)))
+print("rival no f correction: %.4f (%+.0f %%)" % (d(R), 100 * (d(R) / dk - 1)))
+print("rival f inverted (R*f): %.4f (%+.0f %%)" % (d(R * f), 100 * (d(R * f) / dk - 1)))
+# B = 2-6d Fe2.5+, A = 1 + 2d? (vacancy charge balance with 2 Fe3+ per vacancy, wrong): solve (2-6d)/(1+2d)=r
+d2 = lambda r: (2 - r) / (6 + 2 * r)
+print("rival A = 1+2d: %.4f (%+.0f %%)" % (d2(R / f), 100 * (d2(R / f) / dk - 1)))
+# B/A = (2-3d)/1 (only B loses, no trapped Fe3+)
+d3 = lambda r: (2 - r) / 3.0
+print("rival B=2-3d, A=1: %.4f; B=2-6d,A=1: %.4f" % (d3(R / f), (2 - R / f) / 6))
+for e in (-0.10, -0.05, -0.03, 0.03, 0.05, 0.10):
+    print("area ratio %+.0f %% -> delta %.4f (%+.0f %%)" % (100 * e, dfull(R * (1 + e), f), 100 * (dfull(R * (1 + e), f) / dk - 1)))
+v = np.linspace(-s.VMAX, s.VMAX, s.NCH); a = s.absorption(v)
+print("max dip %.3f; depth ratio line1 B/A ~ %.3f" % (a.max(), a[np.argmin(abs(v - (s.ISB + s.K[0] * s.BB)))] / a[np.argmin(abs(v - (s.ISA + s.K[0] * s.BA)))]))
+
+vv = np.linspace(-9, -6, 3001); aa2 = s.absorption(vv)
+for c in (s.ISA + s.K[0] * s.BA, s.ISB + s.K[0] * s.BB):
+    print("visible dip at %.2f mm/s: %.4f" % (c, aa2[np.argmin(abs(vv - c))]))
+a_, b_ = s.site_areas()
+print("single-line depths: outer %.4f inner %.4f" % (a_ * 0.25 * 2 / np.pi / s.WA, b_ * 0.25 * 2 / np.pi / s.WB))
+print("tail of inner line under outer dip %.4f, of outer under inner %.4f" % (b_*0.25*s.lor(s.ISA+s.K[0]*s.BA, s.ISB+s.K[0]*s.BB, s.WB), a_*0.25*s.lor(s.ISB+s.K[0]*s.BB, s.ISA+s.K[0]*s.BA, s.WA)))
+----- end of key.py -----
+
+----- output -----
+key delta = 0.0265 (window 0.0225-0.0305); area ratio B/A = 1.5389
+outer sextet all weighted with f_A: 0.0256 (-3.5 %)
+rival no f correction: 0.0337 (+27 %)
+rival f inverted (R*f): 0.0418 (+58 %)
+rival A = 1+2d: 0.0391 (+48 %)
+rival B=2-3d, A=1: 0.1210; B=2-6d,A=1: 0.0605
+area ratio -10 % -> delta 0.0407 (+54 %)
+area ratio -5 % -> delta 0.0334 (+26 %)
+area ratio -3 % -> delta 0.0306 (+15 %)
+area ratio +3 % -> delta 0.0225 (-15 %)
+area ratio +5 % -> delta 0.0200 (-25 %)
+area ratio +10 % -> delta 0.0138 (-48 %)
+max dip 0.119; depth ratio line1 B/A ~ 1.135
+visible dip at -7.61 mm/s: 0.0629
+visible dip at -6.74 mm/s: 0.0713
+single-line depths: outer 0.0588 inner 0.0689
+tail of inner line under outer dip 0.0039, of outer under inner 0.0020
+----- end of output -----
+
