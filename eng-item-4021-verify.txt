@@ -1,0 +1,83 @@
+Verification notes: soil pressure under a ball-mill pedestal
+
+1. What is here
+
+The script computes the loads on one pedestal, the eccentricity, the contact width, the greatest soil pressure and the competing values.
+
+Environment: Python 3.12.3; numpy 2.5.5, SciPy 1.18.1, SymPy 1.14.0, matplotlib 3.11.2, Pillow 13.0.0. Every program below is complete as printed and was run exactly as shown.
+
+2. Key and competing values
+===========================
+
+Command (run inside verification/): python3 key.py
+
+----- key.py -----
+"""Key and competing values: soil pressure under one pedestal of a ball (tube) mill.
+IS 2974 (Part 4):1979, 6.2.1.2 (b): no dynamic analysis; dead mass of the foundation, mass of the machinery, and a
+horizontal centrifugal force normal to the drum axis of 10 % (short drum, L <= 2D) or 20 % (long drum) of the mill
+mass excluding the ball charge and the material, the mill mass divided equally over the two supports."""
+G = 9.81
+D, LD = 3.20, 7.00                      # drum internal diameter and length (m): L/D = 2.19, long drum
+M_MILL, M_BALL, M_MAT = 150.0, 45.0, 6.0  # t
+B, LP = 2.20, 3.20                      # pedestal base: width normal to the drum axis, length along it (m)
+HAX = 5.50                              # drum axis above the underside of the base (m)
+W_PED = 350.0                           # pedestal and base slab weight (kN)
+
+
+def q(h_force, show=False, v_mach=None):
+    vm = (M_MILL + M_BALL + M_MAT) * G / 2 if v_mach is None else v_mach
+    V = vm + W_PED
+    M = h_force * HAX
+    e = M / V
+    if e <= B / 6:
+        qq = V / (B * LP) * (1 + 6 * e / B)
+        mode = "full contact"
+    else:
+        x = B / 2 - e
+        qq = 2 * V / (3 * x * LP)
+        mode = f"partial contact, {3*x:.3f} m in contact"
+    if show:
+        print(f"  V = {vm:.1f} + {W_PED:.0f} = {V:.1f} kN; H = {h_force:.2f} kN at {HAX} m; M = {M:.1f} kN m; e = {e:.4f} m (B/6 = {B/6:.3f}); {mode}")
+    return qq
+
+
+H = 0.20 * M_MILL * G / 2
+print(f"L/D = {LD/D:.3f} > 2: long drum, 20 % of the mill mass without balls and material, half to each support")
+k = q(H, show=True)
+print(f"  greatest soil pressure {k:.2f} kPa -> key {round(k)} kPa")
+print("Half-last-digit checks:", ", ".join(f"{v:.2f}" for v in (q(H * 1.002), q(H * 0.998))))
+print("Competing values (kPa):")
+rv = {
+    "short-drum 10 %": q(0.10 * M_MILL * G / 2),
+    "15 % of the mill mass, half to each support": q(0.15 * M_MILL * G / 2),
+    "20 % with the ball charge and material": q(0.20 * (M_MILL + M_BALL + M_MAT) * G / 2),
+    "20 % with the ball charge only": q(0.20 * (M_MILL + M_BALL) * G / 2),
+    "20 % of the whole mill mass to one support": q(0.20 * M_MILL * G),
+    "10 % with balls and material": q(0.10 * (M_MILL + M_BALL + M_MAT) * G / 2),
+    "no horizontal force": q(0.0),
+    "straight-line formula with tension kept": None,
+}
+x = 0.0
+for n, v in rv.items():
+    if v is None:
+        V = (M_MILL + M_BALL + M_MAT) * G / 2 + W_PED; e = H * HAX / V
+        v = V / (B * LP) * (1 + 6 * e / B)
+    print(f"  {n}: {v:.1f} -> {round(v)}  ({(v/k-1)*100:+.1f} %)")
+----- end of key.py -----
+
+----- output -----
+L/D = 2.188 > 2: long drum, 20 % of the mill mass without balls and material, half to each support
+  V = 985.9 + 350 = 1335.9 kN; H = 147.15 kN at 5.5 m; M = 809.3 kN m; e = 0.6058 m (B/6 = 0.367); partial contact, 1.483 m in contact
+  greatest soil pressure 563.19 kPa -> key 563 kPa
+Half-last-digit checks: 564.57, 561.81
+Competing values (kPa):
+  short-drum 10 %: 346.5 -> 347  (-38.5 %)
+  15 % of the mill mass, half to each support: 431.1 -> 431  (-23.5 %)
+  20 % with the ball charge and material: 965.7 -> 966  (+71.5 %)
+  20 % with the ball charge only: 890.8 -> 891  (+58.2 %)
+  20 % of the whole mill mass to one support: -2492.7 -> -2493  (-542.6 %)
+  10 % with balls and material: 401.0 -> 401  (-28.8 %)
+  no horizontal force: 189.8 -> 190  (-66.3 %)
+  straight-line formula with tension kept: 503.3 -> 503  (-10.6 %)
+----- end of output -----
+
