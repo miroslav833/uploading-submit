@@ -1,0 +1,5 @@
+Frame: bed depth H(x) = 1200 + 1800 (x/40 km)^1.1 + 180 sin(2 pi x/13 km) + 90 sin(2 pi x/4.7 km + 1) m, t = 2H/168.4 m/us; bed power P = -10 dB - 20 log10[2(500 m + H/1.78)] - 2 x 4.5 dB/km x H + R(x), R smooth with 0.5 dB rms; pixel speckle exponential, receiver noise -148 dB; viridis -133 to -80 dB.
+
+Bed powers: -89.0 dB at 1.28 km (15.2 us), -92.7 at 1.50 km, -97.0 at 1.87 km, -98.6 at 2.03 km, -101.3 at 2.20 km, -104.2 at 2.51 km, -105.4 at 2.66 km, -109.3 at 3.01 km (35.7 us). Spreading term 67.7 dB at 1.28 km, 72.8 dB at 3.01 km. Fit of corrected power on the whole bed: slope -9.00 dB/km, one-way 4.50 dB/km; random 8-point samples 4.17 to 4.82 (5 to 95 %).
+
+Competing values: no spreading correction 6.0 dB/km; two-way rate 9.0; 40 log10 point-target spreading 3.0; aircraft height ignored in the spreading term 3.8; 10 log10 spreading 5.2; refraction ignored 4.3 (inside the window).
