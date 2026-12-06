@@ -1,0 +1,100 @@
+Verification notes: bearing pressure under a wharf wall with a crane mat on the backfill
+
+1. What is here
+
+The script computes the thrusts, the position of the base resultant, the greatest bearing pressure and the competing values.
+
+Environment: Python 3.12.3; numpy 2.5.5, SciPy 1.18.1, SymPy 1.14.0, matplotlib 3.11.2, Pillow 13.0.0. Every program below is complete as printed and was run exactly as shown.
+
+2. Key and competing values
+===========================
+
+Command (run inside verification/): python3 key.py
+
+----- key.py -----
+"""Key and competing values: mass-concrete wharf wall with a crane mat on the backfill.
+IS 4651 (Part 2):1989, 7.6.1 with Fig. 3; statics of the base with no tension."""
+import math
+
+H, B, GC = 6.0, 3.6, 24.0          # wall height, base width (m), concrete unit weight (kN/m3)
+GS, KA = 18.0, 0.30                # backfill unit weight (kN/m3), active coefficient
+WP, L, X, A = 900.0, 2.0, 1.5, 1.2 # mat load (kN), length along the wall, clear distance, width normal to the wall (m)
+
+
+def toe(th_per_m, arm, no_tension=True, show=False):
+    V = GC * H * B
+    Ps = 0.5 * KA * GS * H * H
+    Mo = Ps * H / 3 + th_per_m * arm
+    xb = (V * B / 2 - Mo) / V
+    e = B / 2 - xb
+    if e <= B / 6 or not no_tension:
+        q = V / B * (1 + 6 * e / B)
+    else:
+        q = 2 * V / (3 * xb)
+    if show:
+        print(f"  V = {V:.1f} kN/m, soil thrust {Ps:.2f} kN/m at {H/3:.2f} m, mat thrust {th_per_m:.2f} kN/m at {arm:.3f} m")
+        print(f"  overturning moment {Mo:.1f} kN m/m, resultant {xb:.4f} m from the toe, e = {e:.4f} m, B/6 = {B/6:.3f} m")
+    return q
+
+
+def arm40(x0, deg=40.0):
+    return H - x0 * math.tan(math.radians(deg))
+
+
+th = KA * WP / (L + X)
+arm = arm40(X + A / 2)
+print("Key route: thrust KA Wp / (L + X), 40 degree line from the centre of the mat")
+q = toe(th, arm, show=True)
+print(f"  greatest bearing pressure {q:.2f} kPa -> key {round(q)} kPa")
+print("Half-last-digit check on the givens:")
+for name, dq in [("tan 40 as 0.84", toe(th, H - (X + A / 2) * 0.84)), ("tan 40 as 0.839", toe(th, H - (X + A / 2) * 0.839)),
+                 ("arm 4.24", toe(th, 4.24)), ("thrust 77.1", toe(77.1, arm))]:
+    print(f"  {name}: {dq:.2f}")
+print("Competing values (kPa):")
+rv = {
+    "mat ignored": toe(0, 0),
+    "straight-line formula with tension kept": toe(th, arm, no_tension=False),
+    "45 degree line from the centre": toe(th, arm40(X + A / 2, 45)),
+    "40 degree line from the near edge": toe(th, arm40(X)),
+    "40 degree line from the far edge": toe(th, arm40(X + A)),
+    "40 degrees from the vertical": toe(th, H - (X + A / 2) / math.tan(math.radians(40))),
+    "thrust spread over L + 2X": toe(KA * WP / (L + 2 * X), arm),
+    "thrust spread over L only": toe(KA * WP / L, arm) if (GC*H*B*B/2 - (0.5*KA*GS*H*H*H/3 + KA*WP/L*arm)) > 0 else float('nan'),
+    "thrust spread over L + X + A": toe(KA * WP / (L + X + A), arm),
+    "thrust spread over L + 2(X + A/2)": toe(KA * WP / (L + 2 * (X + A / 2)), arm),
+    "mat as a uniform surcharge Wp/(L A) over the whole backfill": toe(KA * WP / (L * A) * H, H / 2),
+    "mat thrust at mid-height": toe(th, H / 2),
+    "mat thrust at the top": toe(th, H),
+    "mat thrust at one third height": toe(th, H / 3),
+}
+for k, v in rv.items():
+    print(f"  {k}: {v:.1f} -> {round(v) if v == v else 'overturns'}  ({(v/q-1)*100:+.1f} %)")
+----- end of key.py -----
+
+----- output -----
+Key route: thrust KA Wp / (L + X), 40 degree line from the centre of the mat
+  V = 518.4 kN/m, soil thrust 97.20 kN/m at 2.00 m, mat thrust 77.14 kN/m at 4.238 m
+  overturning moment 521.3 kN m/m, resultant 0.7944 m from the toe, e = 1.0056 m, B/6 = 0.600 m
+  greatest bearing pressure 435.07 kPa -> key 435 kPa
+Half-last-digit check on the givens:
+  tan 40 as 0.84: 434.91
+  tan 40 as 0.839: 435.08
+  arm 4.24: 435.24
+  thrust 77.1: 434.87
+Competing values (kPa):
+  mat ignored: 234.0 -> 234  (-46.2 %)
+  straight-line formula with tension kept: 385.4 -> 385  (-11.4 %)
+  45 degree line from the centre: 409.2 -> 409  (-6.0 %)
+  40 degree line from the near edge: 480.4 -> 480  (+10.4 %)
+  40 degree line from the far edge: 397.6 -> 398  (-8.6 %)
+  40 degrees from the vertical: 382.1 -> 382  (-12.2 %)
+  thrust spread over L + 2X: 351.4 -> 351  (-19.2 %)
+  thrust spread over L only: 1075.4 -> 1075  (+147.2 %)
+  thrust spread over L + X + A: 361.7 -> 362  (-16.9 %)
+  thrust spread over L + 2(X + A/2): 323.3 -> 323  (-25.7 %)
+  mat as a uniform surcharge Wp/(L A) over the whole backfill: -139.3 -> -139  (-132.0 %)
+  mat thrust at mid-height: 353.2 -> 353  (-18.8 %)
+  mat thrust at the top: 649.4 -> 649  (+49.3 %)
+  mat thrust at one third height: 306.6 -> 307  (-29.5 %)
+----- end of output -----
+
