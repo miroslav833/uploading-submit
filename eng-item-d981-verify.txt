@@ -1,0 +1,71 @@
+Verification notes: groundwater inflow to a gaining reach from a streambed temperature map
+
+1. What is here
+
+The script rebuilds the plotted readings, inverts each for the vertical flux with the semi-infinite advection-conduction solution, sums over the bed and lists the competing values.
+
+Environment: Python 3.12.3; numpy 2.5.5, SciPy 1.18.1, SymPy 1.14.0, matplotlib 3.11.2, Pillow 13.0.0. Every program below is complete as printed and was run exactly as shown.
+
+2. Key and competing values
+===========================
+
+Command (run inside verification/): python3 key.py
+
+----- key.py -----
+"""Groundwater inflow through the streambed from the mapped temperature at z = 0.20 m.
+Steady 1D vertical advection-conduction in a semi-infinite bed (Bredehoeft & Papadopulos 1965; Schmidt et al. 2006):
+T(z) = Tg + (Ts - Tg) exp(-q rho_w c_w z / lambda), so q = lambda/(rho_w c_w z) ln((Ts - Tg)/(T(z) - Tg))."""
+import sys, numpy as np
+sys.path.insert(0, __file__.rsplit('/verification', 1)[0])
+from field import *
+x, y, qtrue, T = field_vals = flux_field()
+q = A * np.log((Ts - Tg) / (T - Tg))
+Q = q.sum() * dx * dx
+print(f"prefactor lambda/(rho c z) = {A:.4e} m/s; cells {T.size}; T range {T.min():.2f}-{T.max():.2f} C")
+print(f"KEY Q = {Q*1000:.4f} L/s  (true-field integral {qtrue.sum()*dx*dx*1000:.4f} L/s); mean q {q.mean()*86400:.4f} m/d")
+Tm = T.mean(); Qm = A*np.log((Ts-Tg)/(Tm-Tg))*L*W
+print("rivals (L/s):")
+print(f"  flux from the mean temperature {Qm*1000:.3f}")
+print(f"  pure conduction gradient lambda (Ts - T)/z / (rho c (T - Tg)) ... linearised q = A (Ts - T)/(T - Tg): {(A*((Ts-T)/(T-Tg))).sum()*dx*dx*1000:.3f}")
+print(f"  linear in temperature q = A (Ts - T)/(Ts - Tg): {(A*(Ts-T)/(Ts-Tg)).sum()*dx*dx*1000:.3f}")
+print(f"  log10 instead of ln: {Q/np.log(10)*1000:.3f}; z = 0.20 dropped as 1 m: {Q*0.2*1000:.3f}")
+print(f"  bulk sediment heat capacity 2.5e6 in place of water: {Q*4.19/2.5*1000:.3f}")
+for dT in (-0.2, -0.1, 0.1, 0.2):
+    qq = A*np.log((Ts-Tg)/np.clip(T+dT-Tg, 1e-3, None)); print(f"  uniform reading bias {dT:+.1f} C: {qq.sum()*dx*dx*1000:.3f}")
+----- end of key.py -----
+
+----- output -----
+prefactor lambda/(rho c z) = 1.9093e-06 m/s; cells 960; T range 10.15-15.59 C
+KEY Q = 0.2319 L/s  (true-field integral 0.2313 L/s); mean q 0.0835 m/d
+rivals (L/s):
+  flux from the mean temperature 0.209
+  pure conduction gradient lambda (Ts - T)/z / (rho c (T - Tg)) ... linearised q = A (Ts - T)/(T - Tg): 0.356
+  linear in temperature q = A (Ts - T)/(Ts - Tg): 0.168
+  log10 instead of ln: 0.101; z = 0.20 dropped as 1 m: 0.046
+  bulk sediment heat capacity 2.5e6 in place of water: 0.389
+  uniform reading bias -0.2 C: 0.253
+  uniform reading bias -0.1 C: 0.242
+  uniform reading bias +0.1 C: 0.222
+  uniform reading bias +0.2 C: 0.212
+----- end of output -----
+
+3. field.py
+===========
+
+"""Shared field definition: streambed temperature at depth z on a 0.50 m survey grid over a gaining reach."""
+import numpy as np
+L, W, dx = 30.0, 8.0, 0.5            # reach length, width (m), survey cell
+lam, rc, z = 1.60, 4.19e6, 0.20      # W/m/K, J/m3/K, m
+Ts, Tg = 17.0, 9.0                    # stream water, groundwater (deg C)
+A = lam / (rc * z)                    # m/s per unit ln
+def flux_field(seed=7):
+    x = np.arange(dx/2, L, dx); y = np.arange(dx/2, W, dx)
+    X, Y = np.meshgrid(x, y)
+    q = 0.035 / 86400 * np.ones_like(X)                      # background upwelling, m/s
+    for (x0, y0, a, s) in [(7.5, 5.2, 0.27, 1.6), (18.0, 2.6, 0.19, 2.3), (24.5, 6.0, 0.16, 1.2), (12.5, 1.6, 0.10, 1.0)]:
+        q += a / 86400 * np.exp(-((X-x0)**2 + (Y-y0)**2) / (2*s*s))
+    rng = np.random.default_rng(seed)
+    Tz = Tg + (Ts - Tg) * np.exp(-q / A)
+    Tz_obs = np.round(Tz + rng.normal(0, 0.05, Tz.shape), 2)
+    return x, y, q, Tz_obs
+
