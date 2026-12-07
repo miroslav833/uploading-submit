@@ -1,0 +1,5 @@
+Givens (figure): relaxation pipe bore 300 mm; loading line 200 mm bore, 10 m developed length; top-loading arm 150 mm bore, 7.0 m developed length to the tank roof; both metal and earthed; compartment 3.20 m long; kerosene, relative permittivity 2.0; conductivity 6.50, 7.48, 9.89, 13.09, 17.32 pS/m at -5, 0, 10, 20, 30 C. Stem: product -5 to 30 C, no second phase, plug flow, compartment-length allowance included.
+
+Key: coldest case 6.50 pS/m (> 5 pS/m, N = 0.5); arm 7.0 m < 10 m and 150/200 = 75 % >= 67 %, so the limit is set on the 200 mm line (clause 21.3.3): v = 0.5/0.200 x sqrt(1.6) = 3.162 m/s, Q = 0.09935 m3/s; arm 5.62 m/s; tau = 2.724 s, 3 tau = 8.173 s (clause 30.5); line and arm hold 10/3.162 + 7/5.622 = 4.407 s; the pipe needs 3.766 s at 1.4055 m/s: L = 5.29 m, key 5.3 m.
+
+Competing values: limit on the 150 mm arm 2.42 m; no credit for line and arm 11.5 m; arm limit and no credit 8.62 m; no compartment-length factor 2.89 m; N = 0.38 2.54 m; flat 30 s 36.0 m.
