@@ -1,5 +1,0 @@
-Givens (figure): needle spacing 0.60 cm, k = 2.5e-3 cm2/s, rings 0-1.5-3.0-4.5-6.0 cm below a cambium radius of 15.0 cm, core 9.43 g fresh, 4.39 g dry, 8.45 cm3; ratios N 1.95 1.62 1.30 1.12, E 2.31 1.83 1.41 1.15, S 2.52 1.97 1.47 1.17, W 2.18 1.76 1.35 1.13 (outer to inner). Stem: wound factor 1.73, c_w 1200, c_s 4186, rho_s 1000.
-
-Key: V_h = 15.0 ln(r) cm/h, V_c = 1.73 V_h, J_s = 0.7454 V_c; sum J_s x quarter-annulus area = 4336 cm3/h = 4.34 kg/h, key 4.3 kg/h.
-
-Competing values: no velocity-to-flux conversion 5.82; no wound correction 2.51; equal tile areas 4.03; (r - 1) in place of ln r 6.11; water content on fresh mass 2.48; rho_b only 3.02 kg/h. A uniform reading bias of -0.02/+0.02 in the ratio gives 4.23/4.45.
