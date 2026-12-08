@@ -1,0 +1,7 @@
+The answer is 34 ft.
+
+From the drawing: subplot (48 ft diameter) centred on a 12 ft stream; type-B bands 13 ft and 9 ft wide on the two banks, within broad type A; uniform along a 2,200 ft reach; abrupt edges; accessible forest land.
+
+FIA v9.5, section 2.5 rule 4 and Figure 2-16: for a stream narrower than 30 ft, type B is a separate riparian condition if the two bands plus the stream are 30 to 120 ft wide and over 1 acre: 13 + 12 + 9 = 34 ft; (13 + 9) x 2200 = 48,400 square ft > 43,560. The diameter (-24 to +24 ft about the stream centre) crosses the B condition, which holds the stream, from -19 to +15 ft: 34 ft.
+
+Rejecting B because each band is under 30 ft would leave the stream in type A: 48 ft; the stream as its own class: 12 ft.
