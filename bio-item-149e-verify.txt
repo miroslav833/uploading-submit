@@ -1,0 +1,5 @@
+The answer is 16.
+
+Tribolium spikelets usually disarticulate above the glumes (Strelitzia 36, genus description), so T. hispidum sheds florets and keeps its glumes: 0 glumes in the unit. T. pusillum has a dehiscence node below the flag leaf and its capitate head dehisces as a unit (key couplet 1; species description p. 715), so the lowest floret leaves inside the whole head: 8 spikelets x 2 glumes = 16. Difference 16 - 0 = 16.
+
+Genus rule for both: 0; whole T. pusillum spikelet falls: 2 - 0 = 2; both heads fall: 16 - 28 = -12.
