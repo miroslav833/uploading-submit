@@ -1,0 +1,5 @@
+The answer is 139.
+
+Coprotus albidus has 32-spored asci (Kimbrough, Luck-Allen & Cain 1972, Can. J. Bot. 50: 961; Kušan et al. 2017, MycoKeys 29, key couplet 14-15). Figure: 4 closed mature asci and 11 loose ascospores. 4 x 32 + 11 = 139.
+
+Eight-spored asci (genus default): 43; 16-spored (C. sexdecimsporus): 75.
