@@ -1,5 +1,0 @@
-The answer is 123 cm³ (123.0).
-
-NR600 Ch 4, Sec 4, [1.5.2] and Fig 5: frames of an open floor joined by struts take the span 0.7 l2 with l2 between the end supports. Here l2 = 4.00 m (centre girder to side girder), so l = 2.80 m. Then Ct = 1 - 0.50/5.60 = 0.9107 and Z = 1000 x 0.9107 x 62 x 0.50 x 2.80^2/(12 x 150) = 122.97 cm³.
-
-The other readings give different values: struts as supports 27.7 (1.40 m bay) or 23.5 (1.30 m bay); struts ignored 258; Ct taken as 1, 135.0.
