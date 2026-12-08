@@ -1,0 +1,5 @@
+The answer is 41 %.
+
+Core canopy gap rules (Monitoring Manual 2nd ed., Vol. I, pp. 41-42): annual and perennial plants stop a gap (step 3, rule 5.1); live or dead canopy counts (4.1, 4.2), dead bases too (4.4); canopy only where it covers 50 % of a 3 cm segment (4.1); litter never counts (4.5). Canopy: 0-45, 220-260 (annual), 440-560, 740-765 (dead base, rooted, rule 4.4), 1180-1400, 1780-1840, 2010-2060, 2290-2500. Not canopy: litter 1040-1090, jointfir 1490-1570 (1/4 of each 3 cm). Gaps: 175, 180, 180, 415, 380, 170, 230 cm. Longer than 200 cm: 415+380+230 = 1025 cm; 1025/2500 = 41.0 %.
+
+Annuals ignored: 57 %; dead plant ignored: 49 %; annuals ignored and jointfir stopping: 50 %; litter as canopy: 35 %; jointfir stopping: 34 %.
