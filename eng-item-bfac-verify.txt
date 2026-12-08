@@ -1,0 +1,1 @@
+The key is 48.3 cm3. h_p (onset) = 25 + 0.8 x 12.5 = 35 mm, t_ch = 84 min; k_2 = 1 - 0.018 x 12.5 = 0.775; d_ef = 0.775 x 0.80 x 16 + 7 = 16.92 mm; a = 100 - 33.84 = 66.16 mm; W = a^3/6 = 48.3 cm3. With the 50 % credit of types A/H the answer would be 25.0 cm3.
