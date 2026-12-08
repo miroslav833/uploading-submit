@@ -1,0 +1,1 @@
+The key is 73.6 kN (73.58 unrounded). Upstream of the baffle face the head is 5.00/2 = 2.50 m over 2.00 m of patch; from the face onward it is the full 5.00 m over 0.50 m; F = 9.81 x 1.00 x (2.00 x 2.50 + 0.50 x 5.00) = 73.58 kN. Using half the conjugate depth upstream gives 63.8 kN.
