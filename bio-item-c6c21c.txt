@@ -1,0 +1,5 @@
+The answer is 59.
+
+Sandokan truncatus bears a single tarsomere on all legs (Gainett et al. 2018, J. Morphol. 279: 1206-1223, abstract: 'an extreme case of tarsal reduction in harvestmen'), so each adult has 8 tarsomeres. Figure: 7 harvestmen with every leg tip under a litter fragment and 3 loose tarsomeres on the slide. 7 x 8 + 3 = 59.
+
+Divided tarsi give much larger totals: 3-3-4-4 gives 199, 4-4-4-4 gives 227, 4-5-5-5 gives 269.
