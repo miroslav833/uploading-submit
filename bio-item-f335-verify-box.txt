@@ -1,0 +1,7 @@
+The answer is 38 mm.
+
+From the drawing: 3.00 m between scour lines; the 45 % (1.35 m) and 55 % (1.65 m) points both fall on one submerged boulder, already recorded as 700 mm at 45 %; along the flow line through 55 % the boulder ends 0.39 m up- and downstream, with 12 mm pebbles just beyond the edges (about 0.42 m), 38 mm particles at 0.50 m and 90 mm cobbles farther out (about 0.63 m) on both sides.
+
+BLM TR 1735-2, section 7.5, additional rules (pp. 61 to 62): do not count the same particle twice; move up- or downstream 0.5 m or the distance needed to avoid it, whichever is greater. max(0.5, 0.39) = 0.5 m: 38 mm.
+
+Moving only past the boulder edge gives 12 mm; recording the boulder again gives 700 mm.
