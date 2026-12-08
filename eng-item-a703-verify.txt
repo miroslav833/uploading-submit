@@ -1,0 +1,7 @@
+The answer is 7.44 m.
+
+LTPP Distress Identification Manual (FHWA-HRT-13-092, 2014). ACP 1 note, p. 3: short, closely spaced (< 0.3 m) transverse cracks in a wheel path are recorded as fatigue cracking, so T7 to T12 (six 0.45 m cracks, 0.20 m apart, in the outer wheel path) are not transverse cracking. ACP 6, p. 12: each whole crack takes the highest severity present over at least 10 % of its length; length inside a fatigue area is not counted; cracks under 0.3 m are not recorded. Severity, p. 11: > 6 to 19 mm moderate, or up to 19 mm with adjacent low severity random cracking.
+
+T1 3.20 m (0.40 m at 8 mm, 12.5 %) moderate; T2 low (8.3 %); T3 moderate, 3.50 - 0.76 = 2.74 m; T4 1.50 m moderate (random cracking alongside); T5 0.25 m not recorded; T6 high (21 mm over 12.5 %). Moderate total 3.20 + 2.74 + 1.50 = 7.44 m.
+
+Counting T7 to T12 gives 10.14 m; splitting cracks by width gives 2.50 m.
