@@ -1,0 +1,5 @@
+The key is 1.36. The drawing is constructed: ten 250 mm courses of 500 mm deep units with the centroid 350 mm behind the front face, set back 75 mm per course, restraints at 0.50, 1.50 and 2.50 m below the crest and interface i at 1.75 m.
+
+Geoguide 6 Section 7.13.2 caps the normal load on any interface of a battered facing at the hinge height: H_h = 2(0.500 - 0.350)/0.300 = 1.00 m (four courses), N = 1.00 x 24.0 x 0.500 = 12.0 kN/m, capacity 0.850 x 12.0 = 10.2 kN/m. The continuous beam under 10.8z kPa gives -0.225 and -1.969 kN m/m at the upper two restraints and a shear of 7.481 kN/m at interface i. Ratio 10.2/7.481 = 1.363. Counting all seven courses above the interface gives 2.39.
+
+Geoguide 6 is free from the Civil Engineering and Development Department of Hong Kong.
