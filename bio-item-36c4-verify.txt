@@ -1,0 +1,5 @@
+The answer is 70 %.
+
+1987 Manual (Y-87-1) Part IV Sec. E: no trees and no woody vines, so two layers. Shrubs ranked by summed height-class midpoints (STEP 9b/10b): Rosa 36, Cornus 30, Lonicera 24, Cephalanthus 20, Viburnum 18, Rubus 16, Lindera 6. Herbs by cover class: Phalaris, Solidago, Impatiens, Carex, Onoclea, Poa. STEP 13: three dominants per layer, five if only one or two layers are present, so five per layer. Qualifying: Cornus FACW, Cephalanthus OBL, Viburnum FAC, Phalaris FACW, Impatiens FACW, Carex OBL, Onoclea FACW = 7 of 10 = 70 %.
+
+50/20 rule (later user notes): 40 %; three per layer: 50 %; shrubs by stem count: 60 %; all species: 62 %.
