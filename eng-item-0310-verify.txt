@@ -1,0 +1,1 @@
+The key is 1.65 kip/ft (1.649 unrounded). EL = 2 + 6 = 8 ft; apparent pipe-weight increase (32 - 2 - 6)(3.00)/8 = 9.00 kip/ft (M9 Eq. 10-15); T = 0.207 x (1.25 + 9.00) - 0.270 x 1.75 = 1.649 kip/ft. Spreading the shear over the 2 ft cradle instead gives 9.10 kip/ft.
