@@ -1,0 +1,1 @@
+The key is 1600 kN/mm. Double-sided joint, equal hogging moments: k_s,r = A_s,r/(h/2) (Table A.1); beam-to-beam: h = flange breadth of the primary beam = 300 mm (note to Table A.1); k_s,r = 1200/150 = 8.0 mm; E_s k_s,r = 200 x 8.0 = 1600 kN/mm. Using the 500 mm depth gives 960 kN/mm.
