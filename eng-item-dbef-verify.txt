@@ -1,0 +1,5 @@
+The key is 294.1 MN·m². The raft is constructed: slab 14.0 m long in the design direction, internal beam 300 mm wide and 700 mm deep overall under a 100 mm slab, beams at 4.5 m centres, uncracked section, N20 concrete.
+
+In sagging the slab is the beam's compression flange, but shear lag lets only a span-related width act, and an internal beam has slab on both sides. AS 2870-2011 Clause 4.4(e)(i) takes Bw + 0.2L = 0.3 + 2.8 = 3.1 m for an internal beam (Bw + 0.1L for an edge beam), within the 4.5 m halfway limit. The T-section then has I = 1.9608e10 mm^4, and with E = 15 000 MPa (Clause 4.4(f)) EI = 294.1 MN·m². The edge-beam width gives 243.8 and the full beam spacing 322.9 MN·m².
+
+Clauses 4.4(e) and 4.4(f) are on page 41 of AS 2870-2011.
