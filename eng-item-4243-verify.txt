@@ -1,0 +1,5 @@
+The key is 5.25 m². The culvert is constructed: existing single-cell box, clear opening 7.0 m wide and 1.5 m high, debris L10 4.0 m (length only), medium AEP-adjusted debris potential, no sediment blockage.
+
+Long debris normally bridges a culvert across its width, but a low, wide opening can also be bridged from bed to soffit. So for an existing structure with opening height below one third of the width (1.5 < 2.33 m), ARR 2019 Book 6 clause 6.4.4.8 uses the opening height and the vertical debris size, taken as not less than half of L10 = 2.0 m. That is more than 1.5 m, so the first row of Table 6.6.6 applies: 50 % for medium potential, and the unblocked area is 10.50 x 0.50 = 5.25 m². Keeping the clear width against L10 gives 10 % and 9.45 m².
+
+Clause 6.4.4.8 is on page 235 and Table 6.6.6 on page 234 of ARR 2019 Book 6 (Version 4.2).
