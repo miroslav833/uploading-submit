@@ -1,0 +1,9 @@
+Key: 2.94 m. The drawing is constructed: steel roof 15.00 m by 10.00 m in plan (150 m2 = 0.0150 ha) draining to one rock-filled soak pit 2.00 m by 2.00 m in plan with vertical sides; the depth is the unknown. C = 0.90, I = 45.0 mm/h, Sr = 400 mm/h and 38% voids are in the question.
+
+E1/VM1 9.0.5: Rc = 10CIA = 10 x 0.90 x 45.0 x 0.0150 = 6.075 m3; Vsoak = Asp Sr/1000 with Asp the area of the BASE of the pit = 4.00 x 400/1000 = 1.600 m3; Vstor = 4.475 m3. E1/VM1 9.0.6: hole volume = Vstor/0.38 = 11.78 m3; depth = 11.78/4.00 = 2.944 m.
+
+The tempting answer credits the walls as British practice does (BRE Digest 365, walls to half depth, no base): 1.52 d = 6.075 - 0.4 x 4d gives 1.95 m. E1/VM1 counts the base only. Base plus half the walls gives 1.43 m; base plus full walls 0.95 m.
+
+Check: Rc=10*0.9*45*150/1e4; print(round((Rc-4*0.4)/0.38/4,3))  # 2.944
+
+Source: E1 Surface Water, Amendment 12 PDF https://www.building.govt.nz/assets/Uploads/building-code-compliance/e-moisture/e1-surface-water/asvm/e1-surface-water-1st-edition-amendment-12.pdf (E1/VM1 9.0.5 and 9.0.6 on printed page 31; 9.0.2 to 9.0.4 on page 30); Amendment 11 has the same text.
