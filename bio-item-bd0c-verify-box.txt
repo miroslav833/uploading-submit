@@ -1,0 +1,7 @@
+The answer is 31.5 mm.
+
+From the sketch: blade with straight, entire margins; base 42.0 mm, margins 75.0 mm each, so the height along the midrib is 72.0 mm.
+
+Perez-Harguindeguy et al. (2013), section 3.2, special case (4): leaf width = maximum diameter of a circle fitted anywhere within the leaf. Triangle incircle: area 1512 mm^2, semi-perimeter 96.0 mm, r = 15.75 mm, diameter 31.5 mm (confirmed by a grid search).
+
+Widest span 42.0 mm; width at mid-length 21.0 mm; radius 15.75 mm.
