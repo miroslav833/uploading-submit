@@ -1,0 +1,9 @@
+Key: +1.60 kN, pushing panel P into the building. The plan is constructed: L-shaped block 10.0 m high, a 24.0 m wall parallel to the wind ending at a 4.0 m return that faces upstream; P is 1.0 m wide and 2.0 m high with its edges 1.0 m and 2.0 m from the inner corner. The pressure of 1.00 kN/m2 with all factors except c_e is given in the question.
+
+TCVN 2737:2023 Annex F, F.11.1, Figure F.13 and Table F.8 (building with a re-entrant corner) give c_e = 0.8 in zone M, which runs a = 4.0 m from the inner corner along the wall parallel to the wind. P lies in zone M, so F = 0.8 x 1.00 x 2.0 = +1.60 kN. TCVN 2737:1995, Table 6, diagram 30 note gives the same rule.
+
+The tempting answer treats P as a side wall of a rectangular plan: 22 m to 23 m from the upwind edge is beyond e = min(b, 2h) = 13 m, zone C of Table F.4, c_e = -0.5, F = -1.00 kN. Borrowing -0.6 for walls parallel to the wind from other codes' L-plan tables gives -1.20 kN.
+
+Check: print(round(0.8*1.00*1.0*2.0, 2))  # 1.6
+
+Sources: TCVN 2737:2023 PDF https://www.hcdc.com.vn/upload/cdn/files/TCVN%202737%202023.pdf (F.11, page 63); TCVN 2737:1995 PDF https://www.mtu.edu.vn/Resources/Docs/Khoa%20-%20Bo%20mon/Khoa%20Xay%20dung/Tai%20lieu%20tham%20khao/TCVN/Thiet-ke/TCVN2737_1995.pdf (Table 6, diagram 30 and note, page 27 of the file).
