@@ -1,0 +1,1 @@
+The key is -1.70 kPa. e = min(30, 20) = 20 m (Figure V.24 note); corner square C = e/5 = 4.0 m, edge strip D = e/10 = 2.0 m; the panel (x 3.40 to 3.80 m, y 0.80 to 1.10 m) lies in C; p = 0.50 x (-3.4) = -1.70 kPa. A corner square only as wide as the edge strip gives -1.20 kPa.
