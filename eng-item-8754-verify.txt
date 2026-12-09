@@ -1,0 +1,1 @@
+The key is 90.5 %. L = 3.45 - 0.45 = 3.00 m; splice region from 0.45 - 0.75 = -0.30 m to 3.45 + 0.75 = 4.20 m; both outside joints plated, factor 0.55, capacity 5.50 kN m; inside the region the largest moment is 4.98 kN m at 0.30 m depth: 4.98/5.50 = 90.5 %. The 5.59 kN m peak at 0.60 m depth is unspliced (55.9 %). Ending the region at the visible joints gives 55.9 %.
