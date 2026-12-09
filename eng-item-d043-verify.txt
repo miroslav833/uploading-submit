@@ -1,0 +1,1 @@
+The key is 2.40 kPa. l_s = min(5h = 7.5, b1 = 4.00, 15) = 4.00 m; mu1 = min(2h/s_k = 5.0, 2b/l_s = 2 x 8.00/4.00 = 4.0, 8) = 4.0; s = mu1 s_k = 2.40 kPa. With l_s = 5h the answer would be 1.28 kPa.
