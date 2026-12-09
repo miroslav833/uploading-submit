@@ -1,0 +1,5 @@
+The key is 252 kN/m. The wall and load are constructed: smooth vertical back face 8.0 m high, dry sand 18 kN/m3 and 30 degrees with a level surface, a 540 kN block on bearers 4.5 m long parallel to the crest at 1.5 m from the back face.
+
+A load of limited length spreads sideways in plan before it reaches the wall, so ROM 0.5-05 section 3.7.4.3 takes it along an indefinite length times f = L/(L + D) = 4.5/6.0 = 0.75: Q = 0.75 x 120 = 90 kN/m. With plane trial wedges through the foot of the back face, E = (576 cot(zeta) + 90) tan(zeta - 30 deg) peaks at zeta = 67.8 deg, with the load inside the wedge, at 252 kN/m. A 45 degree spread (L + 2D) gives 239 kN/m and no reduction 277 kN/m.
+
+The rule is on page 281 of ROM 0.5-05 (English edition), the smooth-face value in Table 3.7.1 on page 280.
