@@ -1,0 +1,5 @@
+The answer is 12.
+
+Cynoglossus dispar: 'Two lateral lines on blind side' (Menon 1977, Smithsonian Contributions to Zoology 238: 41); genus, p. 9: none on the blind side in most species, one in C. dubius and four others, two in C. bilineatus, C. attenuatus, C. lachneri and C. dispar. FAO sheet CYNO Cyno 15: 'Two lateral lines on eyed side and 2 on blind side.' Figure: 6 fish. 6 x 2 = 12.
+
+No line on the blind side: 0; one line: 6.
