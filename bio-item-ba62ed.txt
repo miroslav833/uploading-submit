@@ -1,0 +1,5 @@
+The answer is 45.
+
+Allium tricoccum has a 3-celled ovary with 1 ovule in each cell (Britton and Brown 1896, Illustrated Flora vol. 1, p. 412; genus 'ovules 1-6 in each cavity', p. 411). Choi et al. 2012 (Botany 90: 491-508) list it with A. microdictyon and A. ochotense as exceptions to the usual two ovules per locule. Figure: 15 closed buds. 15 x 3 = 45.
+
+Two ovules per locule gives 90.
