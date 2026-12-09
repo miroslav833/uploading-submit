@@ -1,0 +1,1 @@
+The key is 1.45. Quarter height 20 m; steepest 20 m window in the top half is 40-60 m with run 10/0.15 + 10/0.40 = 91.67 m, so psi_u = psi_e = 0.21818. Z = 30 m, x = 0.08182, K_u1 = 0.86768, K_u2 = 2.56233, s = 0.67155, I_v,z = 0.11856, S_t = (1 + 0.29304/1.43866)^2 = 1.4489. The mean slope of the top half gives 1.32 and the steepest single stretch 1.60.
