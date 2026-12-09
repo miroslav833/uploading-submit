@@ -1,0 +1,7 @@
+The answer is 48.
+
+Zacanthoides sampsoni has eight thoracic segments, Z. divergensis nine (Sundberg 2020, J. Paleontol. 94(S79), Z. sampsoni Diagnosis 'Thorax with eight segments'; Remarks 'Z. sampsoni has eight thoracic segments (versus nine)').
+
+Figure: 6 specimens (6 cephala, 6 pygidia). 6 x 8 = 48.
+
+Z. divergensis count carried over: 54; two fewer than Z. divergensis: 42; one more: 60.
