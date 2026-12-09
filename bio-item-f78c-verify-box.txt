@@ -1,0 +1,7 @@
+The answer is 11.6 cm.
+
+From the drawing: loggerhead; tape readings from the tail tip: 15.6 cm to the tail root at the plastron edge, 12.8 cm to the posterior notch of the carapace, 11.6 cm to the posterior marginal tip.
+
+STSSN report instructions (rev. 4 Oct 2021): loggerhead threshold 10 cm past the carapace; tail length measured from the posterior marginal tip to the tail tip: 11.6 cm (>= 10 cm, so entered).
+
+From the tail root: 15.6 cm; from the notch: 12.8 cm.
