@@ -1,0 +1,9 @@
+Key: 2460 kg. The chart is constructed: the hatched grounds lie between about 61 and 63 degrees North on the 5-degree graticule. The stem gives the season (January to March) and the areas: 122 m2 horizontal, 84 m2 vertical.
+
+46 CFR 28.550(a) applies north of 42 N between November 15 and April 15. Paragraph (b) gives 30 kg/m2 horizontal and 15 kg/m2 vertical north of 66 30 N; paragraph (c) gives one half of those values between 42 N and 66 30 N. So 15 x 122 + 7.5 x 84 = 1830 + 630 = 2460 kg.
+
+The tempting answers: the full paragraph (b) values give 30 x 122 + 15 x 84 = 4920 kg; halving with 7.5 kg/m2 taken as the full vertical value gives 15 x 122 + 3.75 x 84 = 2145, about 2150 kg.
+
+Check: print(15*122 + 7.5*84)  # 2460.0
+
+Source: https://www.ecfr.gov/current/title-46/part-28/section-28.550
