@@ -1,0 +1,9 @@
+Key: 172 daN/m2 (172.4 with the form in the question, 172.5 with Eq. 12, 172.2 with Table 9). The section is constructed: vertical rock face 40.0 m high from a beach at sea level to a level headland; mast base 30.0 m behind the edge; radar panel centre 15.0 m above the ground. W_3s,10 = 106.5 daN/m2, terrain A, k(z_e) = 1.180 (z_e/10)^0.174 (Eq. 12 for terrain A), c = 1.20 and G_f = 0.85 are given in the question.
+
+TCVN 2737:2023 Annex C, Figure C.1b (slope i >= 2): the datum z_0 stays at the lower ground Z_1 up to a point C at H behind the crest, then rises linearly over 3H. The mast is 30.0 m < H = 40.0 m behind the crest, so z is measured from the beach: z = 40.0 + 15.0 = 55.0 m, z_e = z for a mast (10.2.4 a). k = 1.180 x 5.5^0.174 = 1.587 (Eq. 12: 2.01 (55.0/213.36)^(2/11.5) = 1.588). W_k = 106.5 x 1.587 x 1.20 x 0.85 = 172.4, so 172 daN/m2.
+
+The tempting answer keeps z = 15.0 m from the cliff top (k = 1.266) and multiplies by an ASCE 7 style escarpment speed-up factor of about 1.61: W_k = 222 daN/m2. TCVN 2737:2023 has no such factor; it moves the datum instead. Ignoring the cliff altogether gives 138 daN/m2.
+
+Check: print(round(106.5*1.180*(55.0/10)**0.174*1.20*0.85, 1))  # 172.4
+
+Sources: TCVN 2737:2023 PDF https://www.hcdc.com.vn/upload/cdn/files/TCVN%202737%202023.pdf (10.2.2 to 10.2.5 and Tables 8 and 9 on printed pages 29 to 31, Annex C on printed page 40); TCVN 2737:1995 PDF https://www.mtu.edu.vn/Resources/Docs/Khoa%20-%20Bo%20mon/Khoa%20Xay%20dung/Tai%20lieu%20tham%20khao/TCVN/Thiet-ke/TCVN2737_1995.pdf (clause 6.6 on page 15 of the file, Annex G with Figures G1 and G2 on pages 53 to 54 of the file).
