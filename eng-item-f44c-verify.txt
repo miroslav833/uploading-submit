@@ -1,0 +1,9 @@
+Key: 0.615 ft. The drawing is constructed: 30-in. pipe flowing full and horizontal at the headwall, concrete broken-back outlet transition, canal water surface 0.90 ft above the top of the pipe opening, concrete-lined trapezoidal canal 2.0 ft bottom width, 1.25:1 sides, 2.20 ft normal depth. Q = 35.0 ft3/s and g = 32.2 ft/s2 are in the question.
+
+V1 = 35.0/4.909 = 7.130 ft/s, hv1 = 0.789 ft; A2 = 2.0 x 2.20 + 1.25 x 2.20^2 = 10.45 ft2, V2 = 3.349 ft/s, hv2 = 0.174 ft; dhv = 0.615 ft. Design of Small Canal Structures (1978) Sec. 2-11: outlet seal 0.90 ft > 2.50/6 = 0.42 ft, so the loss is computed as a sudden enlargement, 1.0 dhv = 0.615 ft (the 0.7 dhv broken-back value applies only without submergence). Design Standards No. 3 (1967) Sec. 2.2 gives the same rule.
+
+The tempting answer uses the tabulated 0.7 for a concrete broken-back outlet: 0.431 ft. A sealed outlet discharges a jet into deep water and the flare recovers nothing, which is why the manual switches to 1.0. Pipe-flow expansion (V1 - V2)^2/2g gives 0.222 ft; the whole pipe velocity head gives 0.789 ft.
+
+Check: import math; V1=35/(math.pi*2.5**2/4); V2=35/(2*2.2+1.25*2.2**2); print(round((V1**2-V2**2)/64.4,3))  # 0.615
+
+Sources: Design of Small Canal Structures (1978) PDF https://www.usbr.gov/tsc/techreferences/mands/mands-pdfs/SmallCanals.pdf (Sec. 2-11 on printed pages 28 to 29 = PDF pages 51 to 52); Design Standards No. 3 (1967) PDF https://www.usbr.gov/pn/snakeriver/landuse/authorized/designstandards3.pdf (Chap. 2, Sec. 2.2 Transitions, printed page 53 = PDF page 50).
