@@ -1,0 +1,5 @@
+The answer is 16.
+
+Mastigopsis hjorti (as Mastigoteuthis hjorti): the FAO family diagnosis gives it '2 photophores on ventral surface of eyeball' and the species characters give 'Two photophores on each eyeball' (Roper and Jereb 2010, FAO Cephalopods of the World 2: 250-251). Tree of Life (Vecchione and Young 2018): 'Two large circular photophores on ventral surface of eyeball; no other photophores present'. Figure: 4 adult squid, 8 eyes. 8 x 2 = 16.
+
+One photophore per eye (the paralarva): 8; two per squid: 8; none (the other whip-lash squids): 0.
