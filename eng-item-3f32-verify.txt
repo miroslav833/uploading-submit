@@ -1,0 +1,5 @@
+The key is 3.75 m. The drawing is constructed: box barge 9.00 m wide, 5.00 m deep, 3.00 m draft; dogged hatch coaming top 0.40 m in from the side, 0.45 m above deck; air pipe head 1.50 m in, 0.76 m above deck (42.6 deg, beyond 40); stack 5.00 m wide, 40.0 % of displacement; rest at 1.00 m above keel.
+
+46 CFR 174.015(b): downflooding angle to the first opening that does not close watertight automatically, so the hatch counts: tan = 2.45/4.10, 30.86 deg. Exact (clipped-section) righting arms beyond deck-edge immersion at 23.96 deg; area to 30.86 deg = 0.55399 - 0.14158 KG = 4.57 pi/180 gives KG 3.3495 m (peak GZ at 35.6 deg). KG = 2.60 + 0.200h gives h = 3.747 m. The general 170.055(i) definition gives 4.42, the wall-sided formula 3.86.
+
+The regulation is free on eCFR.
