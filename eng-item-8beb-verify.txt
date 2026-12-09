@@ -1,0 +1,5 @@
+The key is 3.16 MPa. The footing and borehole are constructed: granite, weathering grade II, RQD 70 %, joint sets at 0.60 m and 1.20 m, intact UCS 60 MPa, resultant V = 14 500 kN with H = 1 740 kN on a 4.0 m by 6.0 m base.
+
+The rock procedure of the 2009 Spanish road foundation guide gives pv,adm = 1 MPa x 0.8 x 0.7 x min(sqrt 0.60, sqrt 0.70) x sqrt 60 = 3.36 MPa. The load leans at tan delta = 0.12, beyond the 10 per cent up to which the procedure holds unchanged, so the reduction has to start from 1 at tan delta = 0.10. The guide's factor (1.1 - tan delta)^3 = 0.941 does that, and 3.36 x 0.941 = 3.16 MPa. The usual (1 - tan delta)^3 gives 2.29 MPa, and no reduction gives 3.36 MPa.
+
+The procedure is on pages 91 to 94 of the guide (section 4.5.3, Table 4.3, sections 4.5.3.2, 4.5.3.3 and 4.5.3.5).
