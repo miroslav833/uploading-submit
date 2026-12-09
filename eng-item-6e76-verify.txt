@@ -1,0 +1,1 @@
+The key is 1.32 kN. Centred screw: a1 = a2 = 50 mm, a3 = 75 mm >= a1 + 20; 6.4(4): t = 1.25 x 60 = 75 min; 45 <= 50 <= 65, so eta = (0.44 x 50 - 0.264 x 75)/(0.2 x 75 + 5) = 0.110; 0.110 x 12.0 = 1.32 kN. Without the 1.25 factor the answer would be 4.35 kN.
