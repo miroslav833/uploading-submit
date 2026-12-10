@@ -1,0 +1,10 @@
+Key: 150 kN
+"KEY remaining shear strength (kN) = 150.0 -> 150"
+
+The building was finished in 1972, before the 1976 cutoff. The clause excludes the 120 kN of stirrup shear resistance even with deformed bars and 135-degree hooks. The concrete supplies 200 kN of undamaged shear strength. Moderate damage leaves 75% of that strength, so 0.75 times 200 kN gives 150 kN.
+
+The most tempting answer, 240 kN, counts the sound-looking stirrups in full and takes 75% of the sum of 200 kN and 120 kN.
+
+print(round(0.75 * 200))
+
+Source: Mexico City NTC Evaluación y Rehabilitación Estructural de Edificios Existentes 2023, 3.4.4.3.3.2(b), p. 51.
