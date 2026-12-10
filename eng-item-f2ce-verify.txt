@@ -1,0 +1,5 @@
+Key: 13.2 kN m per metre (13.17 unrounded).
+
+DS/EN 1991-2 DK NA:2017, page 3, entry for 4.7.3.3 (2): the anchor bolts, the edge beam and the deck are designed for 1,50 times the load that the post can pass on at full yielding, in the plastic state. The design torque is T0 = 1.50 x 45 = 67.5 kN m. Cantilever strips: EI = 34.0e6 x 0.25^3/12 = 44,271 kN m2 per metre, k_phi = EI/1.6 = 27,669 kN m/rad per metre. Edge beam: GJ = 14.2e6 x 0.0128 = 181,760 kN m2. GJ phi'' = k_phi phi gives lambda = sqrt(GJ/k_phi) = 2.563 m, phi0 = T0/(2 sqrt(GJ k_phi)) = 4.76e-4 rad and m0 = k_phi phi0 = T0/(2 lambda) = 13.17 kN m per metre at the fixed end in line with the post.
+
+The recommended factor 1.25 of EN 1991-2 gives 10.97 kN m per metre. A finite-difference edge beam with 0.01 m elements gives the same 13.17.
