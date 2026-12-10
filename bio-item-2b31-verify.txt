@@ -1,0 +1,5 @@
+The answer is 168.
+
+Reptile red cells keep their nucleus, and a mature red cell that is not dividing holds one diploid set. Most lacertids have 2n = 38; Parvilacerta parva (Lacerta parva) has 2n = 24, 14 biarmed and 10 acrocentric, fundamental number 38 (Kupriyanova 1986, Studies in Herpetology p. 85; Capula, Lapini and Capanna 1989, Genetica 79, Table 1 p. 12 and p. 15; Reptile Database, Parvilacerta, genus diagnosis: 'only 24 chromosomes'). Figure: 7 whole red cells, one nucleus each. 7 x 24 = 168.
+
+With the usual lacertid 2n = 38: 266.
