@@ -1,0 +1,6 @@
+Key: D = 1810 m (1807.5 m).
+
+National Guidelines for Beef Cattle Feedlots in Australia, 3rd ed. (MLA 2012), Appendix B: D = sqrt(N) x S, S = s1 s2 s3 s4 s5. Table B.2 (p. 48): Rural school (not located in a town) s2 = 0.3, the same as a single rural or farm dwelling.
+sqrt(12000) = 109.545; x s1 55 = 6024.9 m; x s2 0.3 x 1.0 x 1.0 x 1.0 = 1807.5 m, so 1810 m to 3 s.f.
+
+School as a small town of 10 to 30 persons (0.6): 3615 m. As a small town of 30 to 125 persons (1.0): 6025 m. As a large town (1.6): 9640 m. As a low-use public area (0.05): 301 m.
