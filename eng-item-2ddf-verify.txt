@@ -1,0 +1,5 @@
+Key: 7890 kN m (7888 kN m unrounded).
+
+TSFS 2018:57, chapter 11, section 16 and general advice 9 (p. 38), on SS-EN 1991-2 6.7.3(1)P: 'Kraften som uppkommer av temperaturvariationer bör antas vara ± 1 000 kN/spår och verka i spårets längdriktning'. Two tracks that warm and cool together put 2000 kN on the deck. Pier 2: k2 = 3EI/h^3 = 3 x 2.448e7/1331 = 55,180 kN/m. Pier 1: wall 1.702e-6 m/kN plus footing rotation times 6.0 m. Full contact would give F1 = 1394 kN and e = 1.52 m > B/6 = 0.833 m, so the footing lifts: c = 3(2.5 - e), theta = 2N/(ks L c^2). Equal top displacement gives F1 = 1282.9 kN (e = 1.400 m, c = 3.30 m, 13.0 mm at both tops), F2 = 717.1 kN and M2 = 717.1 x 11.0 = 7888 kN m.
+
+SS-EN 1991-2 alone, with only the deck-temperature interaction of 6.5.4.3(2), gives 0 kN m. Keeping the footing in full contact gives 6663 kN m; one track only gives 3331 kN m. A strip model of 2000 compression-only springs gives the same 7888 kN m.
