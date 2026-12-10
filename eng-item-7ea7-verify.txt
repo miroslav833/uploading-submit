@@ -1,0 +1,10 @@
+Key: 1950 kN
+"KEY edge-pile compression (kN) = 1950.0 -> 1950"
+
+The full static share is 54000 / 40 = 1350 kN per pile. The sum of the squared pile offsets is 1280 m^2, so overturning adds 96000 * 8 / 1280 = 600 kN on the loaded edge. The edge-pile compression is 1350 + 600 = 1950 kN.
+
+The most tempting wrong answer is 1170 kN. Crediting the excavated soil gives (54000 - 31200) / 40 = 570 kN per pile before adding the 600 kN seismic increment.
+
+print(round(54000 / 40 + 96000 * 8 / 1280))
+
+Source: 2023 Mexico City NTC for Evaluation and Rehabilitation, section 5.3.6.1, printed p. 101.
