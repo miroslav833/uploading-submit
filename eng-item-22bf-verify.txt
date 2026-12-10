@@ -1,0 +1,13 @@
+Key: $0.350\,\mathrm{mrad}$
+
+`KEY roof twist (mrad) = 0.350093 -> 0.350`
+
+The wind sees a breadth of $20\,\mathrm{m}$ and a depth of $40\,\mathrm{m}$. At $B/D=0.5$, the prescribed offset is $0.05B=1.0\,\mathrm{m}$, giving a uniform torque of $110\,\mathrm{kN\,m}$ per metre. The two torsional rigidities and the height give $kH=2.9394$. At this value, $(kH)^2/2+1-\operatorname{sech}(kH)-kH\tanh(kH)=2.2915$. Multiplying by $mEI_\omega/(GJ)^2=1.5278\times10^{-4}\,\mathrm{rad}$ gives $3.5009\times10^{-4}\,\mathrm{rad}$, which rounds to $0.350\,\mathrm{mrad}$.
+
+The tempting result of $0.700\,\mathrm{mrad}$ uses an assumed offset of $0.10B=2.0\,\mathrm{m}$, doubling the applied torque and the calculated twist.
+
+```python
+print(f"{1000 * 110 * 2.0e12 / (1.2e9)**2 * 2.2915:#.3g}")
+```
+
+Source: Code of Practice on Wind Effects in Hong Kong 2019, clause 2.2.2, printed page 8 (PDF page 18).
