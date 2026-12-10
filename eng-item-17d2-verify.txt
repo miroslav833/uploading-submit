@@ -1,0 +1,10 @@
+Key: 272 kN
+"KEY interior wall shear (kN) = 271.54 -> 272"
+
+The manual excludes the $6$-inch block wall. The remaining north-south stiffness is $90$ kN/mm, so $x_r=40(6)/90\simeq2.667$ m. The mass centre is at $15/2=7.5$ m, giving $e\simeq4.833$ m and $T=1740$ kN m. The transverse arms are $8/2=4$ m, so $J=50x_r^2+40(6-x_r)^2+2(40)(4)^2=2080$ kN m$^2$/mm. The interior wall gets $360(40)/90=160$ kN directly and $1740(40)(6-x_r)/2080\simeq111.54$ kN from torsion, using unrounded distances.
+
+Counting the sound block wall gives $x_r\simeq6.462$ m, $e\simeq1.038$ m and $J\simeq6292.3$ kN m$^2$/mm. The resulting $109.67$ kN rounds to $110$ kN.
+
+print(round(360*40/90+1740*40*(6-40*6/90)/2080))
+
+Source: CIAPR Manual de Rehabilitación Sísmica de Viviendas en Puerto Rico, Paredes en Hormigón, p. 5-7.
