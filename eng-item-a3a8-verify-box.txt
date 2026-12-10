@@ -1,0 +1,7 @@
+The answer is 300 mm.
+
+From the drawing: duct A, 1.6 m wide, sill +10.0 m, top +19.6 m (height 9.6 m); duct B, 1.2 m wide, sill +28.2 m, top +35.4 m (height 7.2 m); section S at +25.2 m; inside diameter at S 6.6 m; shell 250 mm as built; no buttresses.
+
+ACI 307-08, 4.1.3.2: shell at least 1/24 of the opening height from half the opening height below the sill to half the opening height above the top. Duct A zone ends at +24.4 m, below S. Duct B zone starts at +24.6 m, below S, so S needs 7200/24 = 300 mm. 4.1.3.1 gives 8 in. (203 mm); 4.1.3.3 adds nothing (21.7 ft < 28 ft). Governing value 300 mm.
+
+Opening levels only or width-based zone: 203 mm. Zone of one full opening height: 400 mm. Ratio 1/12: 600 mm.
