@@ -1,0 +1,9 @@
+Key: 2530 kip-ft (2528). The drawing is constructed: section over the interior pier of a two-span continuous composite girder; doubly symmetric plate girder, flanges 14 x 1 in, web 36 x 1/2 in; 2 in haunch; 8.5 in deck over a 96 in effective width with two layers of 16 No. 7 bars (2.5 in top cover, 1.0 in bottom cover). Fy = 50 ksi is in the question.
+
+VDOT Part 2 File 11.01-3: in negative moment regions the contribution of the longitudinal reinforcement is ignored for service and strength resistance, so the bare steel resists. A = 46.0 in2, I = 11,529 in4, c = 19.0 in, S = 606.8 in3; My = 50 x 606.8/12 = 2528 kip-ft.
+
+The tempting answer is the AASHTO composite section with the deck bars: Ar = 19.2 in2 at 24.5 in above the steel centroid, NA shift 7.2 in, I = 19,742 in4, bottom fibre 26.2 in, My = 3138 kip-ft (+24 percent).
+
+Check: I=0.5*36**3/12+2*(14/12+14*18.5**2); print(round(50*I/19/12))  # 2528
+
+Source: VDOT Manual of the Structure and Bridge Division, Part 2, Chapter 11 PDF https://www.vdot.virginia.gov/x/vdotvirginiagov/doing-business/technical-guidance-and-support/technical-guidance-documents/structure-and-bridge/manuals-of-structure-and-bridge-acc/part2/Chapter11.pdf (File 11.01-3, sheet 3 of 5, dated 30 Apr 2021).
