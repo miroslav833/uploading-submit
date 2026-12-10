@@ -1,0 +1,11 @@
+Key: 54.0 kips
+
+The verification script prints "KEY pier C in-plane shear (kips) = 54.0 -> 54.0".
+
+C's shear capacity of $60$ kips is below its rocking capacity of $70$ kips, so the wall is shear controlled. The first distribution uses $D/H$ weights of $0.5$, $1.0$ and $1.5$. Dividing $54$ kips in those proportions gives A, B and C $9.0$, $18.0$ and $27.0$ kips. All are below their shear capacities, but A exceeds its $8$ kip rocking capacity. After omitting A, the weights sum to $2.5$. B takes $21.6$ kips and C takes $32.4$ kips. Both are below their shear capacities, but B exceeds its $20$ kip rocking capacity. Omitting B leaves C with $54.0$ kips, below both of C's capacities.
+
+The tempting answer is $27.6$ kips. Holding A at its $8$ kip rocking plateau leaves $46$ kips for B and C. The remaining weights give B $18.4$ kips and C $27.6$ kips, so B stays below its rocking capacity in that model.
+
+With C alone, `print(round(54 * 1.5 / 1.5, 1), "kips")` gives the rounded shear.
+
+Source: 2025 Existing Building Code of New York State, Appendix A, Chapter A1, Section A112.2.2, printed p. 110.
