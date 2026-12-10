@@ -1,0 +1,11 @@
+Key: $334\,\mathrm{s}$.
+
+In "Batch time and modelling checks", the key.py output line is "KEY batch time (s) = 334.4 -> 334".
+
+The total monomer concentration drops from $8.00$ to $4.80\,\mathrm{mol\,L^{-1}}$, giving a log depletion of $\ln(8.00/4.80)=0.510826$. The initial liquid styrene fraction is $0.250$, where the fitted ratios give $k_p=147.75\,\mathrm{L\,mol^{-1}\,s^{-1}}$. Following the liquid composition over the log depletion gives $1/([R]k_p)$ of about $677$, $655$ and $631\,\mathrm{s}$ at the start, midpoint and end. Simpson's rule gives $0.510826(677+4\times655+631)/6$ seconds, which rounds to $334\,\mathrm{s}$.
+
+The terminal propagation model gives $151\,\mathrm{s}$ by setting both radical ratios to $1$. This drops the correction for the penultimate unit and overstates the propagation rate along the same composition path.
+
+`print(f"{0.510826 * (677 + 4 * 655 + 631) / 6:.3g} s")`
+
+Source: A. M. van Herk, "An Example in Copolymerization Modeling", p. 140. [Article PDF](https://pure.tue.nl/ws/files/1334967/617671.pdf)
