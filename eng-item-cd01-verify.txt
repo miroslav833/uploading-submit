@@ -1,0 +1,11 @@
+Key: $46.2\,\mathrm{kip}$ per primary anchor, rounded to $0.1\,\mathrm{kip}$.
+
+Under "Primary anchor force check", key.py prints "KEY design force per primary anchor (kips) = 46.2 -> 46.2"
+
+By hand, the primary base shear is $1.5 \times 88 / 2.0 = 66.0\,\mathrm{kip}$ and the out-of-hill force is $66.0/2 = 33.0\,\mathrm{kip}$ per anchor. With the downhill bracing excluded, the cross-slope moment is $66.0 \times 21 = 1386\,\mathrm{kip\,ft}$, giving $1386/30 = 46.2\,\mathrm{kip}$ at each end of the chord couple. The secondary anchor force is $(1.5 \times 88 / 1.0)(84/1260) = 8.8\,\mathrm{kip}$. The minimum is $\max(66.0/4, 3 \times 8.8) = \max(16.5, 26.4) = 26.4\,\mathrm{kip}$. The largest demand is $46.2\,\mathrm{kip}$.
+
+The tempting wrong answer is $33.0\,\mathrm{kip}$. Crediting the braced downhill row as a lateral support lets the support reactions balance the cross-slope moment and leaves the out-of-hill force of $66.0/2 = 33.0\,\mathrm{kip}$ to govern.
+
+`print(round(max(66.0 / 2, 66.0 * 21 / 30, 66.0 / 4, 3 * 132.0 * 84 / 1260), 1))`
+
+Source: FEMA P-1100, Volume 1 (October 2019), printed pp. 6-6 to 6-9.
