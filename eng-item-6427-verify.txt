@@ -1,0 +1,5 @@
+Key: 561 kPa.
+
+DS/EN 1991-2 DK NA:2017, p. 2: under 4.3.3 there are two Danish entries, 4.3.3 (2) βQ = 0.80 (already in the 160 kN wheel: 400 x 0.80 / 2) and 4.3.3 (4) NOTE 2, 'Der skal anvendes samme kontaktareal som for lastmodel 1': the load model 2 wheel uses the load model 1 contact area, a 0.40 m square (EN 1991-2 4.3.2 (1)(a), p. 36). Spread depth 60 + 14/2 = 67 mm at 1:1 (EN 1991-2 4.3.6 (3), p. 40): side 0.40 + 2 x 0.067 = 0.534 m, area 0.2852 m2, p = 160 / 0.2852 = 561 kPa.
+
+Default rectangle of EN 1991-2 4.3.3 (4) without the Danish choice: (0.35 + 0.134)(0.60 + 0.134) = 0.3553 m2, p = 450 kPa.
