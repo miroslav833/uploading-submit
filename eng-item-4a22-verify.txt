@@ -1,0 +1,10 @@
+Key: 150 kN
+"KEY unthickened column shear (kN) = 150.0 -> 150"
+
+The thickening covers one face, so the assessment uses the original 400 mm square section for both columns. Their flexural stiffness ratio is 1, so each takes half of the 300 kN, giving 150 kN.
+
+The tempting 68.6 kN credits the bonded enlargement. Using the 600 mm depth makes the thickened column 3.375 times as stiff as the other column. Dividing 300 kN by 4.375 then gives 68.6 kN for the unthickened column.
+
+print(round(300 / 2), "kN")
+
+Source: amending regulation of 21 June 2019, Article 15(c), Ek-2 item 4.1.10(a), as reproduced in TMMOB JMO 2019 comments, PDF p. 32.
