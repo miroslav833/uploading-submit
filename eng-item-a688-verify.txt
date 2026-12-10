@@ -1,0 +1,5 @@
+Key: 1491 kN.
+
+ROK RTD 1001:2021 v2.0, ROK-0059 (on NEN-EN 1991-2 4.2.3(1)), p. 58: in all cases the carriageway may not stop more than 1.40 m short of the bridge edge, and verge constructions in between count as carriageway; cycle paths further in than 1.40 m count as carriageway with car traffic. So the barrier strip and the cycle path count, whatever the barrier: w = 12.00 - 1.40 - 0.75 = 9.85 m, three notional lanes (EN 1991-2 Table 4.1), remaining area 0.85 m left unloaded. Tandem axle lines 300 + 200 + 100 = 600 kN; ordinates 1 + 14.8/16 = 1.925: 1155 kN. UDL 27 + 7.5 + 7.5 = 42 kN/m: 42 x 16/2 = 336 kN. Total 1491 kN.
+
+Carriageway between the barrier and the south kerb (EN 1991-2 4.2.3(1)), 7.00 m, two lanes: 500 x 1.925 + 34.5 x 16/2 = 1238.5 kN.
