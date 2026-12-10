@@ -1,0 +1,5 @@
+Key: 0.206.
+
+Huon pine mitochondrial DNA is passed on by the pollen parent (Kersten et al. 2026, Tree Genetics & Genomes 22: 18), unlike the maternal mtDNA of the Pinaceae, so it migrates in pollen and in seed, m = m_s + m_p (Ennos 1994, Heredity 72: 250-259, Table 1 and eqn 2). From the nuclear value, 1/0.100 - 1 = 9.00 = 4N m_s (1 + 5.00/2), so N m_s = 9/14 = 0.642857. Only the male trees pass the genome on, N_1 = N/2, so 1/F - 1 = N m_s (1 + 5.00) = 3.857143, F = 7/34 = 0.205882, which gives 0.206.
+
+Taking mtDNA as maternal (seed only) gives 0.609; pollen only gives 0.237; N_1 = N gives 0.115; the nuclear rate in the one-parent relation gives 0.308. Check: 2[(1/F_pat - 1) + (1/F_mat - 1)] = 2(3.857 + 0.643) = 9.00 = 1/F_nuc - 1.
