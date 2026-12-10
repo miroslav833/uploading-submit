@@ -1,0 +1,8 @@
+Key: IF = 0.35 (0.3506).
+
+Noise Protocol 1826.5, Part I cl 8 to 15: circles of 140 m and 400 m diameter on the assessment point; Annex A Table A.1: GRZ type 1, C1Z type 2, IN1Z type 3, TRZ2 type 3 (cl 10: major roads type 3). Segment area S(R,d) = R^2 acos(d/R) - d sqrt(R^2 - d^2).
+70 m circle: road 20 m to edge, 4935 m2 of 15394 m2 = 0.3206 (type 3).
+200 m circle: road 20 to 75 m 21295 m2 = 0.1695 (type 3); C1Z 75 to 115 m 14040 m2 = 0.1117 (type 2); IN1Z beyond 115 m 19510 m2 = 0.1553 (type 3).
+IF = 0.5 (0.3206 + 0.1695 + 0.1553) + 0.25 (0.1117) = 0.3506.
+
+Road as type 2: 0.23. Road split at its centreline: 0.15. Road as type 1: 0.11.
