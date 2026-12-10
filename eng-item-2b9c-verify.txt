@@ -1,0 +1,5 @@
+The key is 123 kPa. The slab is constructed: precast panels 1500 mm square, effective depth 115 mm, spanning a 1200 mm clear cable trench in a station traction substation.
+
+LTA applies the concentrated loads of its Table 3.3 on a square of 300 mm side (the note to the table), so the 25 kN substation load, factored to 37.5 kN, acts on a 300 mm square. The basic control perimeter of SS EN 1992-1-1 6.4.2 at 2d = 230 mm is u1 = 4 x 0.300 + 2 pi x 0.230 = 2.645 m, and v_Ed = 37.5/(2.645 x 0.115) = 123.3 kPa, 123 kPa. A 50 mm square gives 198 kPa and a point load 226 kPa.
+
+The rule is the note to Table 3.3, Chapter 3, sheet 3 of 20 of LTA E/GD/09/106/A3; the perimeter is EN 1992-1-1 clause 6.4.2(1), page 98, and expression (6.38), page 101.
