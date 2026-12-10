@@ -1,0 +1,10 @@
+Key: 300 kN
+"KEY jacket shear (kN) = 300.0 -> 300"
+
+The end moments of 420 and 480 kN m add to 900 kN m. Dividing by the 3.0 m clear height gives a shear demand of 300 kN. Since the 1976 regulations predate the 1987 version, the existing column's 120 kN is disregarded. With 0 kN credited and no strength reduction factor, the jacket supplies 300 kN.
+
+The tempting 180 kN comes from crediting the full 120 kN against the 300 kN demand.
+
+print(f"{(420 + 480) / 3.0 - 0:.0f} kN")
+
+Source: 2023 Mexico City NTC for Evaluation and Rehabilitation, section 9.7.6.3.1(c)(1), printed p. 201.
