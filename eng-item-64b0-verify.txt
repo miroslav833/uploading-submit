@@ -1,0 +1,6 @@
+Key: 84,000 square feet.
+
+TxDOT Guidance: Traffic Noise Policy Implementation (Oct 2026): allowance 1,500 sq ft of wall per benefited receptor (p. 59); benefited = at least 5 dB(A) reduction (8.1, p. 60). 8.3.3 (p. 66): hotels with a common gathering area such as a pool are treated like multifamily residences with common area; the common area stands for the units facing the roadway inside the 66 dB(A) contour that the wall would reasonably shield, i.e. first and second story units (p. 64).
+Hotel: 22 rooms x 2 stories = 44. Homes with at least 5 dB(A): 12. Total 56; 1,500 x 56 = 84,000 sq ft.
+
+Hotel as one establishment: 19,500 sq ft. Pool counted on top of the rooms: 85,500. All 15 homes: 88,500.
