@@ -1,0 +1,5 @@
+Key: 2968 kN m.
+
+TSFS 2018:57, chapter 11, section 16 and general advice 9 (p. 38), on SS-EN 1991-2 6.7.3(1)P: 'Kraften som uppkommer av temperaturvariationer bör antas vara ± 1 000 kN/spår och verka i spårets längdriktning'. Two tracks that warm and cool together put 2000 kN on the deck. Pier 1: k1 = 3EI1/h1^3 = 3 x 34.0e6 x 0.4167/343 = 123,900 kN/m. Pier 2: h2^3/(3EI2) + h2^2/k_theta = 1.141e-5 + 4.033e-5 = 5.175e-5 m/kN, so k2 = 19,330 kN/m. F2 = 2000 x 19,325/143,232 = 269.8 kN and M2 = 269.8 x 11.0 = 2968 kN m.
+
+SS-EN 1991-2 alone, with only the deck-temperature interaction of 6.5.4.3(2), gives no moment from the rail temperature, 0 kN m. Ignoring the pile-cap rotation gives 9113 kN m; one track only gives 1484 kN m.
