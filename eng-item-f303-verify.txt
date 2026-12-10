@@ -1,0 +1,9 @@
+Key: 6.59 kip. The drawing is constructed: 52.00 ft roadway between curb lines; eight girders at 1.50 ft from each curb line and 7.00 ft apart (G3 at 15.50 ft from the left curb line, 36.50 ft from the right); barriers outside the curb lines. Span 92.0 ft and barrier weight 0.430 kip/ft are in the question.
+
+SDDOT BDM 4.2.2.1: barrier load goes evenly to the beams within 20 ft of the curb line or half the roadway width, whichever is less; half the roadway = 26 ft, so 20 ft governs. Left barrier -> G1, G2, G3; right barrier -> G6, G7, G8. G3: 0.430/3 = 0.1433 kip/ft; reaction 0.1433 x 92.0/2 = 6.59 kip.
+
+The tempting answer shares both barriers equally among all eight girders: 2 x 0.430/8 x 46.0 = 4.95 kip (half the roadway, four girders, gives the same 4.95).
+
+Check: print(round(0.430/3*92.0/2, 3))  # 6.593
+
+Source: SDDOT Bridge Design Manual Section 4 (April 2026) PDF https://dot.sd.gov/media/wyakiqjw/section-4-design-us-customary-april-2026.pdf (4.2.2.1, page 4-35); the September 2025 edition has the same text.
