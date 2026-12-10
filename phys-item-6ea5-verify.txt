@@ -1,0 +1,10 @@
+Key: $567\ \mathrm{mm}$ ($0.567\ \mathrm{m}$).
+"KEY h = 0.56691 m -> 0.567 m"
+
+The initial force balance gives $p_{\mathrm{He},0}=3462\ \mathrm{Pa}$. Evaluating $pV/T$ for each gas gives $a=0.055392\ \mathrm{J/K}$ for helium and $b=0.01384615\ \mathrm{J/K}$ for argon. The initial gas internal energy plus the piston's potential energy is $E=42.12\ \mathrm{J}$. At the common equilibrium temperature, energy conservation gives $T=(E-Wh)/[q(a+b)]$ and force balance gives $T[a/h-b/(H-h)]=W$, with $W=19.62\ \mathrm{N}$ and $q=3/2$. Substitution with $x=h/H$ gives $2.5x^2-4.446810x+1.717477=0$ to the displayed coefficient precision. The root inside the cylinder gives $h=0.56691\ \mathrm{m}$ and $T=298.46\ \mathrm{K}$.
+
+The tempting answer is $400\ \mathrm{mm}$. Suppressing energy exchange through piston fluctuations leaves the gases at their initial temperatures and the piston in its initial force balance.
+
+`print(round(1000 * (4.446810 - (4.446810**2 - 4 * 2.5 * 1.717477)**0.5) / (2 * 2.5)), "mm")`
+
+Source: Gruber, Pache and Lesne, "Introduction," pp. 1178 and 1179. [Published article](https://www.lptmc.jussieu.fr/user/lesne/GruberLesne03-JSP2.pdf#page=2)
