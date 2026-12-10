@@ -1,0 +1,5 @@
+Key: 72 lobes.
+
+Each true bug has a pair of principal salivary glands (Özyurt Koçakoğlu et al. 2025, Protoplasma 262: 1439, PMC12535508). The usual principal gland is bilobed, but 'Pyrrhocoris apterus (Pyrrhocoridae) possesses a quadrilobed principal gland with anterior, posterior, median, and lateral lobes' (same paper; also Arslan and Candan 2025, Microsc. Res. Tech. 88: 323, PMC11652824). So each firebug has 2 x 4 = 8 lobes. Figure: 9 whole adult firebugs. 9 x 8 = 72.
+
+Two lobes per gland, usual in true bugs, gives 36; three lobes per gland, as in some lygaeoid bugs, gives 54.
