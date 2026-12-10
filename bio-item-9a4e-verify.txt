@@ -1,0 +1,9 @@
+Key: 0.89.
+
+Ca(OH)2 + CO2 -> CaCO3 + H2O: the cartridge swaps each mole of CO2 for one mole of water vapour, which nothing removes, so the O2 analyser reads O2 as a fraction of the dry excurrent gas with its CO2 counted. Per mole of dry excurrent gas: CO2 0.01050, O2 0.19800, N2 0.79150. N2 balance: incurrent air 0.79150/0.79050 = 1.001265 mol. O2 uptake 0.20950 x 1.001265 - 0.19800 = 0.011765; CO2 output 0.01050; RER = 0.8925, which gives 0.89 (key.py, line 'KEY RER = 0.8925 -> 0.89').
+
+Most tempting wrong answer: reading 19.800 mol% as a fraction of dry, CO2-free gas (absorbent water ignored) gives O2 0.195921, N2 0.793579, incurrent 1.003895, uptake 0.014395, RER 0.73. Without the N2 balance: 0.77 (CO2-free basis) or 0.91 (raw readings).
+
+independent.py simulates the train species by species, solves for the uptake and output that reproduce both readings (11.7502 and 10.4867 mmol per 1000 mmol incurrent air) and gives 0.8925.
+
+Citation: Withers PC (2001) Aust J Zool 49: 445-461, doi:10.1071/ZO00057.
