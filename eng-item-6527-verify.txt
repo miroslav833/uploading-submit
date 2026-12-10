@@ -1,0 +1,5 @@
+Key: 1480 kN m.
+
+TSFS 2018:57, chapter 11, section 5 (p. 36), on SS-EN 1991-2 4.5.1(1): 'För lastgrupp 1a i tabell 4.4a i standarden ska 0,6 gånger karakteristiskt värde tillämpas för lastsystem Broms och accelerationskrafter samt Centrifugalkraft och sidokrafter': the Swedish gr1a carries 0.6 times the characteristic braking force with the characteristic load model 1. M = 1000 x 1.0 + 0.6 x 400 x 2.0 = 1000 + 480 = 1480 kN m.
+
+EN 1991-2 Table 4.4a (p. 43) without the Swedish choice keeps braking out of gr1a: M = 1000 kN m. Full braking force in gr1a gives 1800 kN m, half of it 1400 kN m.
