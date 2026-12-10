@@ -1,0 +1,5 @@
+The answer is 120.
+
+Brittle stars usually have 2 bursal slits in each interradius; Ophioderma has 4 (Kuk-Dzul et al. 2019, Brittle stars of coastal lagoons from the northern Yucatan Peninsula, Rev. Mex. Biodivers. 90: e902698, p. 7, Ophioderma appressa: 'There are 4 genital clefts in each interradial space'; Clark 1923, The echinoderm fauna of South Africa, Ann. S. Afr. Mus. 13, pp. 349-350, key to Ophiodermatidae: 'Four short genital slits in each interbrachial area' for Ophioderma, 'Two long genital slits' for the other genera). Figure: 6 five-armed Ophioderma appressa, so 30 interradii. 30 x 4 = 120.
+
+With the 2 slits per interradius usual in brittle stars: 60.
