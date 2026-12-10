@@ -1,0 +1,14 @@
+Key: 1.88 mol%
+
+In the section "Stack balance and alternative models", key.py prints:
+"KEY true dry O2 (mol%) = 1.8800568783 -> 1.88"
+
+For $1$ mol of methane, take $R=79.0/21.0$. Oxidation of the stack $\mathrm{CO}$ in the wet sample gives $0.01220=(2\lambda-2)/[1+2\lambda(1+R)]$. This gives $\lambda=1.0681547$ and $0.136309$ mol of $\mathrm{O_2}$ at the probe. In the dry stack gas, $D=2\lambda(1+R)-1+f/2$ and $f=0.00800D$. Solving gives $D=9.209741$ mol of dry gas and $f=0.0736779$ mol of $\mathrm{CO}$. The stack oxygen fraction is $(2\lambda-2+f/2)/D$, or $1.8800568783\,\mathrm{mol\%}$.
+
+The tempting answer is $1.49\,\mathrm{mol\%}$. It comes from equating the probe reading to the wet stack oxygen fraction, retaining the measured $\mathrm{CO}$ in the stack balance, and converting the resulting oxygen fraction to a dry basis. The mistaken equality omits oxygen consumption at the probe.
+
+```python
+print(f"{100 * (0.136309 + 0.0736779 / 2) / 9.209741:.3g} mol%")
+```
+
+Source: Yokogawa Electric, "Zirconia Oxygen Analyzers", TI 11M12A01-03E, PDF revision 010, section 8.1, p. 33, and section 8.4, p. 34. https://web-material3.yokogawa.com/TI11M12A01-03E_010.pdf#page=33
