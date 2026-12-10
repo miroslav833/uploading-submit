@@ -1,0 +1,5 @@
+Key: 12850 kN m.
+
+Each 6.0 m carriageway, kept apart by a permanent barrier, gives two 3.0 m notional lanes (EN 1991-2, 4.2.3(4)(a)). ASFINAG PLaPB 800.300.1000 V7.00, 6.3.1: on a common deck for both directional carriageways, LM1 to LM3 are applied on both carriageways independently, with alpha factors 1.0. So two Lane 1 tandems (2 x 300 kN axles, 27 kN/m) and two Lane 2 tandems (2 x 200 kN axles, 7.5 kN/m). Axle line 1000 kN, ordinate sum 9.4 m: M_TS = 9400 kN m; UDL 69 kN/m: M = 69 x 20^2/8 = 3450 kN m. Total 12850 kN m.
+
+One numbering over the whole deck (EN 1991-2, 4.2.4(5)) gives 600 x 9.4 + 49.5 x 20^2/8 = 8115 kN m.
