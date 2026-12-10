@@ -1,0 +1,5 @@
+Key: 8.00 mmol acetate.
+
+Syringate has two methoxy groups, so 6.00 mmol gives 12.0 mmol methyl groups; both are used and gallate is left (Trischler et al. 2026, Environ Sci Technol 60: 24792-24803, Discussion). T. acetatoxydans lacks formate dehydrogenase, so a methyl group it oxidizes stops at formate and yields four electrons; each acetate needs one methyl group and one CO made from CO2 with two electrons (same paper, abstract and Discussion). x + A = 12.0 and 4x = 2A give x = 4.00 mmol formate and A = 8.00 mmol acetate.
+
+Running methyl oxidation on to CO2 (six electrons) gives 9.00 mmol; one methoxy group per syringate gives 4.00 mmol. The paper's resting cells gave 1.24 acetate and 0.56 formate per syringate, close to the ideal 1.33 and 0.67.
