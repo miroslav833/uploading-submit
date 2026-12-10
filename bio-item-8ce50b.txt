@@ -1,0 +1,5 @@
+The answer is 36.
+
+Torpedo brasiliensis Olfers, 1831 is the original name of Narcine brasiliensis (GBIF name record). The species has 'two morphologically distinct electric organs (main and accessory)' (Wachtel et al. 1961, J. Cell Biol. 11: 663, abstract), and the accessory organ is bilateral like the main organ (FishBase, Biology section; Macesic & Kajiura 2009, Zoology 112: 442, abstract). So each ray has 4 electric organs. Figure: 9 whole rays. 9 x 4 = 36.
+
+The paired main organs of Torpedo alone give 18.
