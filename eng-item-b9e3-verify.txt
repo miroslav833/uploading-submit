@@ -1,0 +1,5 @@
+The key is 110 kPa. The underpass is constructed: 0.50 m of cover from the finished road level to the top of the roof slab, the top 200 mm of it surfacing, under a carriageway 7.30 m wide between raised kerbs.
+
+With 0.50 m of cover (not over 600 mm) Appendix 9.1 Table A.9.4 calls for full HA loading. Two notional lanes of 3.65 m (BD 37/01 3.2.9.3.1) and a KEL of 120 kN per lane give q = 32.88 kN/m. BD 37/01 gives the KEL no dispersal on a deck; for underground structures LTA lets it spread at 1 horizontal to 2 vertical, but only from 200 mm below the finished road level, the depth it counts as surfacing, while wheel loads spread from the road level. So the line spreads through 0.30 m of fill to a strip 0.30 m wide, and p = 32.88/0.30 = 109.6 kPa, 110 kPa. Spreading from the road level as for a wheel load gives 66 kPa.
+
+The rule is clause A.9.1.2.3.3(a), sheet 27 of 31 of Chapter 9 of LTA E/GD/09/106/A3; the KEL value is BD 37/01 clause 6.2.2, page A/56.
