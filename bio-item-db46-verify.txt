@@ -1,0 +1,1 @@
+Key: 7.80 umol ATP per gram per hour. Seibel et al., J Exp Biol 2014, page 2555 (Abstract): total ATP demand in 1% oxygen suppressed by 35% in adults and 52% in juveniles; oxygen consumption reduced to 20%. 12.0 x 0.65 = 7.80 (notes, section 2). Most tempting wrong answer: the juvenile suppression, 12.0 x 0.48 = 5.76; scaling by oxygen uptake alone gives 2.40.
