@@ -1,0 +1,5 @@
+Key value is $35.2\,\mathrm{mm}$. In the uploaded verification notes, under "Cap deflection and modelling errors", key.py prints "KEY cap deflection = 35.23 mm -> 35.2 mm".
+
+Worked by hand, the spacing is $1.82/0.70=2.60\leq3$ and the side is $0.70\,\mathrm{m}\leq0.80\,\mathrm{m}$, so § 189(1) of Dz.U. 2025 item 483 (p. 43) gives one solid section $2.52\,\mathrm{m}$ across the pull by $0.70\,\mathrm{m}$ along it. Then $EI=2.1609\times10^9\,\mathrm{N\,m^2}$, $k=k_sb=50.4\times10^6\,\mathrm{N/m^2}$ and $\beta=0.27633\,\mathrm{m^{-1}}$. The Hetényi bracket $h^3/3+h^2/\beta+h/\beta^2+1/(2\beta^3)$ is $304.55\,\mathrm{m^3}$, and times $F/EI$ it gives $35.23\,\mathrm{mm}$, so $35.2\,\mathrm{mm}$.
+
+The most tempting wrong answer is $63.4\,\mathrm{mm}$. It comes from two separate piles at $125\,\mathrm{kN}$ each, with a $0.70\,\mathrm{m}$ soil width and $EI=6.0025\times10^8\,\mathrm{N\,m^2}$ in the same formula. The rule text is on p. 43 of the official gazette, https://dziennikustaw.gov.pl/D2025000048301.pdf#page=43
