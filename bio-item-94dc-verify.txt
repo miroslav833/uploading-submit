@@ -1,0 +1,5 @@
+Key value is 22.4 nmol/L of free Al3+. The lake's [BC*]0 of 16.8 µeq/L is below the 25 µeq/L cutoff in the Swedish focal centre's report (CCE Status Report 2003, printed p. 110), so the ANC limit is 0.75 × 16.8 = 12.6 µeq/L rather than the fixed 20 µeq/L.
+
+key.py in the verification notes solves the charge balance by bisection on log h and prints "KEY free Al3+ (nmol/L) = 22.42 -> 22.4". The root is pH 6.150 with h = 7.0833e-7 mol/L, the anion and cation sides of the balance come to 17.5588 and 4.9588 µeq/L, and 10^10.80 × (7.0833e-7)^3 × 1e9 is 22.42.
+
+The fixed 20 µeq/L limit gives pH 6.277 and 9.3 nmol/L with the same balance, so the Swedish branch decides the answer. The report opens at https://www.pbl.nl/sites/default/files/downloads/259101013.pdf on PDF page 116.
