@@ -1,0 +1,7 @@
+Key value is $0.712\,\mathrm{mm}$ (unrounded $0.7124$).
+
+Section 7-3 of the Road Structures Design Manual (1441 H / 2019), printed page 231, caps the intermediate diaphragm spacing of a curved post-tensioned bridge at $25\,\mathrm{m}$ when the inside radius is between $135$ and $250\,\mathrm{m}$. The surveyed inside radius is $56.0^2/(8\times2.80)+2.80/2=141.4\,\mathrm{m}$, so the $87.0\,\mathrm{m}$ span needs $4$ equal bays of $21.75\,\mathrm{m}$.
+
+For a bay clamped at both diaphragms, $t=(k/4D)^{1/4}L/2=0.64663$ and the mid-bay deflection is $25.0(1-0.971506)=0.7124\,\mathrm{mm}$. The script key.py prints the same value on its KEY line.
+
+Third-point diaphragms give $29\,\mathrm{m}$ bays and $2.15\,\mathrm{mm}$. Leaving out the intermediate diaphragms gives $26.2\,\mathrm{mm}$.
