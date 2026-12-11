@@ -1,0 +1,11 @@
+Key: 13.9 %
+
+In Carbon balance and isotope tracing, key.py prints "KEY CO2 molecules carrying 13C (%) = 13.888889 -> 13.9".
+
+Xanthine C-4 becomes the glycine carboxyl carbon. The organism has no glycine reductase, so decarboxylation on the serine and pyruvate route sends all $5.00\,\mathrm{mmol}$ of label to $\mathrm{CO_2}$. The electron balance gives $(8\times5.00+6\times6.00)/8=9.50\,\mathrm{mmol}$ of acetate. The carbon balance gives $5(5.00+6.00)-2(9.50)=36.0\,\mathrm{mmol}$ of $\mathrm{CO_2}$. The labelled share is $100(5.00/36.0)\%$, which rounds to $13.9\%$.
+
+The tempting $1.89\%$ assumes glycine reductase retains the carboxyl carbon of $9.50\,\mathrm{mmol}$ of glycine in acetate. Oxidising the remaining $1.50\,\mathrm{mmol}$ with a pooled labelled fraction of $5.00/11.0$ gives $0.682\,\mathrm{mmol}$ of labelled $\mathrm{CO_2}$ out of $36.0\,\mathrm{mmol}$.
+
+`print(f"{100 * 5.00 / (5 * (5.00 + 6.00) - 2 * (8 * 5.00 + 6 * 6.00) / 8):.3g} %")`
+
+Source: Hartwich et al., Abstract and the section Utilization of Glycine. [PLOS ONE article](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0051662)
