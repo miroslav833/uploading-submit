@@ -1,0 +1,5 @@
+Key value is $3.48\,\mathrm{mrad}$ (midspan twist). The attached notes print the line "KEY twist = 3.4827 mrad -> 3.48 mrad".
+
+By hand, the sections are $2.10$, $1.80$, $6.00$ and $2.10\,\mathrm{m}$. Article 65(3) of Narodne novine 53/2017 takes the longest section for a beam made of several sections, so the bow is $6.00/333=18.018\,\mathrm{mm}$. The critical moment is $\pi(720)/12=188.496\,\mathrm{kN\,m}$, and the second-order twist per unit bow is $100/[720(1-(100/188.496)^2)]=0.193290\,\mathrm{mrad/mm}$. The twist is $0.193290\times18.018=3.4827\,\mathrm{mrad}$.
+
+The most tempting wrong answer takes the whole $12.00\,\mathrm{m}$ length, a bow of $36.036\,\mathrm{mm}$, and gets $6.97\,\mathrm{mrad}$, twice the key.
