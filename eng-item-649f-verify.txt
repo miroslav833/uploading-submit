@@ -1,0 +1,10 @@
+Key: $3560\ \mathrm{s}$.
+
+The batch-time section of the verification notes has this key.py output line.
+"KEY batch time (s) = 3564.5 -> 3560"
+
+The reactants each start at $2.00\ \mathrm{mol}$ and fall by $\xi$. The products each rise by $\xi$. Put $b_i=K_i/M_i$, with $(b_\mathrm{HAc},b_\mathrm{MeOH},b_\mathrm{MeAc},b_\mathrm{H_2O})=(3.15/60.05,\,5.64/32.04,\,4.15/74.08,\,5.24/18.015)$ in $\mathrm{mol\,g^{-1}}$. The common divisor of $4.00\ \mathrm{mol}$ cancels from the net rate, so with $A=b_\mathrm{HAc}+b_\mathrm{MeOH}$ and $B=b_\mathrm{MeAc}+b_\mathrm{H_2O}$ the time is $t=\int_0^{1.20}\frac{[A(2.00-\xi)+B\xi]^2}{m_\mathrm{cat}[k_\mathrm{f}b_\mathrm{HAc}b_\mathrm{MeOH}(2.00-\xi)^2-k_\mathrm{r}b_\mathrm{MeAc}b_\mathrm{H_2O}\xi^2]}\,d\xi$. Using $m_\mathrm{cat}=5.00\ \mathrm{g}$ and the Arrhenius constants at $323.15\ \mathrm{K}$ gives $3564.5\ \mathrm{s}$ by quadrature.
+
+The most tempting wrong answer is $1970\ \mathrm{s}$. Setting $b_i=K_i$ in that integral gives this time, because the species are then weighted by their adsorption constants alone.
+
+Source: Collazos, section 2.2, pp. 5-6, Tab. 2, Tab. 3 and Eq. (1), copied from Pöpken, Götze and Gmehling (2000). [EPFL report](https://www.epfl.ch/labs/la/wp-content/uploads/2018/08/rapport-Collazos.pdf)
