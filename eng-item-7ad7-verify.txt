@@ -1,0 +1,7 @@
+Keyed on Shah's 2013 occupied-pool factor $E/E_0 = 1.9 - 21(\rho_r-\rho_w) + 5.3N^*$, the hall settles at 10.4 g/kg, and the attached notes print "KEY hall humidity ratio (g/kg) = 10.39 -> 10.4".
+
+By hand, at $W_r = 0.01039$ the hall vapour pressure is about 1664 Pa and the hall air is denser than the saturated film air by 0.00061 kg per cubic metre, so the vapour-pressure relation governs, $E_0 = 0.00005(3567-1664)\approx0.0951$ kg per square metre per hour. The factor is $1.9 - 0.013 + 0.53 \approx 2.42$, so 400 square metres evaporate about 92 kg/h, and $4.0 \times 3600 \times (0.01039 - 0.0040)\approx92$ kg/h leaves with the air, which closes the balance.
+
+The most tempting wrong answer, 8.3 g/kg, replaces Shah's factor with a fixed bather multiplier of 1.4 (one plus four times the bathers per square metre) in the same balance.
+
+The factor is Eq. 15 on p. 451 of Shah, ASHRAE Transactions 119(2), 2013: https://www.mmshah.org/publications/evap%20occ%20pool%20ASHRAE%202013.pdf
