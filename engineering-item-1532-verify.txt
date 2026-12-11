@@ -1,0 +1,7 @@
+Key value is $67.5\,\%\mathrm{NBS}$ (unrounded $67.50$).
+
+Section C10 of The Seismic Assessment of Existing Buildings (version 1, July 2017), clause C10.6.8 on printed page C10-26, asks for a force-based assessment of curtain wall framing only when the system weighs more than $70\,\mathrm{kg/m^2}$. This module weighs $60.0+5.0=65.0\,\mathrm{kg/m^2}$, so only the deformation-based assessment applies.
+
+The dynamic stiffness at $10\,\mathrm{rad/s}$ is $\begin{pmatrix}27&-12\\-12&7\end{pmatrix}\,\mathrm{MN/m}$ with $-0.100\,\mathrm{MN}$ forcing at each floor. It gives $u_1=-42.22\,\mathrm{mm}$, $u_2=-86.67\,\mathrm{mm}$ and an upper storey drift of $44.44\,\mathrm{mm}$, so the score is $100\times30.0/44.44=67.5\,\%\mathrm{NBS}$. The script key.py prints the same value on its KEY line.
+
+Counting the connector check gives $30.0\,\%\mathrm{NBS}$. The lower storey drift gives $71.1$, and roof displacement relative to ground gives $34.6\,\%\mathrm{NBS}$.
