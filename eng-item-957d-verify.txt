@@ -1,0 +1,7 @@
+Key value is $0.803\,\mathrm{mm}$. In the attached notes key.py prints it on the line "KEY remaining clamp rise (mm) = 0.8027 -> 0.803", and its finite-difference line gives an end moment of $0.6235133\,\mathrm{kN\,m}$ per millimetre against the closed form $0.62354$.
+
+The guided-end lift of a semi-infinite beam on a Winkler bed gives an end moment $2EI\beta^2\delta$ that is hogging, so the top notch is on the tension side. Taiwan's timber code, chapter 5, 5.4.3(1)(a), Eq. (5.15) (printed p. 5-13), then sets $Z_e=0.6Z_0$. With $EI=388.8\,\mathrm{kN\,m^2}$ and $\beta=0.89547\,\mathrm{m^{-1}}$ the end moment is $0.62354\,\mathrm{kN\,m}$ per millimetre, $Z_0=3.1212\times10^{-4}\,\mathrm{m^3}$, and the allowable moment $8\,\mathrm{MPa}\times0.6Z_0=1.498176\,\mathrm{kN\,m}$ is reached at $2.4027\,\mathrm{mm}$, which leaves $2.4027-1.60=0.8027\,\mathrm{mm}$.
+
+The most tempting wrong answer uses the net section modulus alone, as for a notch on the compression side, and gives $2.40\,\mathrm{mm}$.
+
+A short check: `print(f"{8e6*0.6*0.08*0.153**2/6/(2*388.8e3*(1e6/(4*388.8e3))**0.5*1e-3)-1.60:.3g} mm")` prints 0.803 mm.
