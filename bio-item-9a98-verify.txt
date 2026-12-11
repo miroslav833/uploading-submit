@@ -1,0 +1,8 @@
+Key: 18.0 days after dosing.
+"KEY day after dosing = 18.000000 -> 18.0"
+
+Hand calculation: At day $18.0$, $8$ days have elapsed since the first sample. The site marker is $100$ micrograms per kg, giving $200$ micrograms per kg of residue of concern and $60$ micrograms in the muscle portion. The liver marker is $90$ micrograms per kg, giving $360$ micrograms per kg of residue of concern and $36$ micrograms in the liver portion. The basket holds $60+36=96$ micrograms.
+
+Most tempting wrong answer: $11.3$ days comes from using the $50$ g visible lesion as the site contribution and assigning negligible residue to the rest of the muscle portion.
+
+Source: EMA, Guideline on injection site residue, Revision 1, section 4.3, page 6.
