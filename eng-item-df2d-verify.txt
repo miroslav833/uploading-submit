@@ -1,0 +1,11 @@
+Key value is 3.57 s.
+
+In the verification notes, the section "Current limit, run-up time, and time-domain check" prints "KEY run-up time = 3.5694 s -> 3.57 s", and the section "Independent route" prints 3.5694 s for the 88 A case.
+
+Rated torque times rated speed is 23.70 kW, or 31.78 hp, which sits in the KAHRAMAA section 8.1.3 row "Above 5 HP and up to 50 HP: 2 x full-load current", so the cap is 2 x 44 A = 88 A. Splitting 88 A between the magnetizing and rotor branches and taking the air-gap torque gives 37.35, 33.20 and 29.88 N m at slips 0.80, 0.90 and 1.00. Take off the 12 N m load at each point and apply Simpson's rule to the reciprocals over slip 0.80 to 1.00, scaled by J times synchronous speed, 376.99 kg m^2/s. That gives 3.57 s, and the fine integration in the notes gives 3.5694 s.
+
+The tempting wrong answer is 1.20 s. It puts a usual soft-starter setting of 3 times full-load current, 132 A, through the same torque and run-up calculation.
+
+A one-line check: `print(f"{376.99 * 0.20 / 6 * (1/(37.35 - 12) + 4/(33.20 - 12) + 1/(29.88 - 12)):.3g} s")` prints 3.57 s.
+
+The rule is in KAHRAMAA, Low Voltage Electricity Wiring Code CS-CSI-P1/C1, Issue 0 (16-10-2016, published as the 2018 Electricity Wiring Code), section 8.1.3, printed page 64 (PDF page 65), https://www.km.com.qa/CustomerService/ServiceRegulations/ELECTRICTY%20WIRING%20CODE%202018.pdf
