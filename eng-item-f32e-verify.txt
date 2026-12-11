@@ -1,0 +1,7 @@
+Key value is $364\,\mathrm{W}$. The key.py output in the verification notes has the line "KEY fan air power = 364.2 W -> 364 W".
+
+Room $R$ is low-fire-risk and its fire-door openings take $2.10/10.0=0.21$ of the wall, no more than a quarter, so MLIT Notification No. 696 (2016) 五ハ(1)(i) applies: with the door open $40\,\mathrm{cm}$, $V\ge2.7\sqrt{2.10}=3.9127\,\mathrm{m/s}$. That is $3.2866\,\mathrm{m^3/s}$ through $0.84\,\mathrm{m^2}$ and a door drop of $21.74\,\mathrm{Pa}$. The leakage balances give $P_L=33.88$, $P_R=12.14$ and $P_B=5.20\,\mathrm{Pa}$, a supply of $3.8757\,\mathrm{m^3/s}$ and a fan rise of $93.97\,\mathrm{Pa}$, so $364.2\,\mathrm{W}$.
+
+The $3.3\sqrt H$ branch would need $647\,\mathrm{W}$ instead.
+
+Notification read on the MLIT site, PDF page 4: https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006591.pdf#page=4
