@@ -1,0 +1,7 @@
+Key value is $2110\,\mathrm{kN\,m}$ (unrounded $2107.87\,\mathrm{kN\,m}$).
+
+Section 7.5.4 of the Nigeria Highway Manual Part 1 Volume V (2013, printed p. 18) loads the cap beam and breast wall over the full width and, below the cap underside, applies active pressure over twice the width of each embedded column, ignoring relief in front. With $K_a=1/3$ the column line load is $w(t)=13.333(2.10+t)\,\mathrm{kN/m}$, giving $W=522.67\,\mathrm{kN}$ over $7.00\,\mathrm{m}$. The cap share per column is $F=58.80\,\mathrm{kN}$ at $0.70\,\mathrm{m}$ above the cap underside, so $M_0=41.16\,\mathrm{kN\,m}$.
+
+With $k=\sqrt{6000/800000}=0.086603\,\mathrm{m^{-1}}$, solving $M''+k^2M=w$ with $M(0)=M_0$ and $M'(L)=F+W$ gives $2107.87\,\mathrm{kN\,m}$. The script key.py gets the same value, and an independent check that iterates the P-delta deflection on 4000 segments also gives $2107.87\,\mathrm{kN\,m}$ with a cap sway of $34.5\,\mathrm{mm}$.
+
+Loading the $1.00\,\mathrm{m}$ face width gives $1314\,\mathrm{kN\,m}$, three times the width gives $2901\,\mathrm{kN\,m}$, and dropping the second-order term gives $1901\,\mathrm{kN\,m}$.
