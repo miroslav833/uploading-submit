@@ -1,0 +1,12 @@
+Key: 9.30 mmol butyrate
+
+The "Butyrate balance and modelling mistakes" section prints:
+"KEY butyrate (mmol) = 9.3 -> 9.30"
+
+The strain consumes $6.00\,\mathrm{mmol}$ of D-lactate. Glucose and the consumed lactate supply $2(3.50)+6.00=13.0\,\mathrm{mmol}$ of pyruvate, of which $2.20\,\mathrm{mmol}$ yields formate, leaving $10.8\,\mathrm{mmol}$ of carbon dioxide. For net acetate uptake $A$ and butyrate formation $B$, the carbon balance gives $4B-2A=26.00$. The electron balance after accounting for formate and hydrogen gives $20B-8A=141.20$. Subtracting four times the carbon balance gives $4B=37.20$, so $B=9.30\,\mathrm{mmol}$ and $A=5.60\,\mathrm{mmol}$.
+
+The tempting wrong answer is $15.30\,\mathrm{mmol}$. Using all $12.0\,\mathrm{mmol}$ of lactate gives $4B-2A=38.00$ and $20B-8A=213.20$. Solving gives $15.30\,\mathrm{mmol}$ of butyrate by counting L-lactate as a substrate.
+
+`print(f"{(24 * 3.50 + 12 * (12.0 / 2) - 2 * (2.20 + 5.20) - 4 * (4 * 3.50 + 2 * (12.0 / 2))) / 4:.2f} mmol")`
+
+Source: Sheridan et al. (2022), Results, "Wider occurrence of lactate-utilization gene clusters in the genomes of human colonic bacteria", https://pmc.ncbi.nlm.nih.gov/articles/PMC8914356/.
