@@ -1,0 +1,5 @@
+Key value is $132\,\mathrm{kN\,m/rad}$ (132.017 before rounding), printed by key.py as "KEY added roll stiffness = 132.017 kN m/rad -> 132 kN m/rad".
+
+The truck fails the speed and mass-ratio conditions of Article 86 item 4 ($80\,\mathrm{km/h}$, ratio $1.25$), but its laden centre of mass, $1.4367\,\mathrm{m}$, is below the empty one, $1.5833\,\mathrm{m}$, so the empty truck is tilted to $30^\circ$. Uphill-wheel lift at $30^\circ$ gives $\sin(a+p) = (13800\cos a - 8500\sin a)/10500 = 0.733443$ and a body roll of $0.299774\,\mathrm{rad}$, and the spring balance $Kp = m_s g d\sin(a+p)$ with $m_s g d = 103.005\,\mathrm{kN\,m}$ gives $252.017\,\mathrm{kN\,m/rad}$ in total; less the $120$ already there, $132.017$.
+
+The tempting answer is $1.19\times10^3\,\mathrm{kN\,m/rad}$, from the ordinary $35^\circ$ angle when the centre-of-mass heights are not compared. The rule is quoted from the official MLIT PDF of the notice, Article 86, item 4 (https://www.mlit.go.jp/jidosha/content/S086.pdf).
