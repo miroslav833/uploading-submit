@@ -1,0 +1,11 @@
+Key: 143 Hz.
+
+The "Final spin and numerical checks" section of the verification notes contains the line "KEY final rotation frequency = 143.0355 Hz -> 143 Hz".
+
+The rotating quadrupole gives $\dot E=(J/I_1)\dot J$, so the rigid body's kinetic energy differential fixes $J_3=J\cos\theta$. With $h=1.00001$ and $\theta_0=55.1^\circ$, the initial magnitude gives $J_0/(2\pi I_1)=(250.0\,\mathrm{Hz})/\sqrt{\sin^2\theta_0+\cos^2\theta_0/h^2}\simeq250.0008\,\mathrm{Hz}$. After alignment, $f_{\mathrm f}=J_3/(2\pi I_3)=[J_0/(2\pi I_1)]\cos\theta_0/h\simeq143.0355\,\mathrm{Hz}$, which rounds to $143\,\mathrm{Hz}$ at 3 significant figures.
+
+The tempting answer is $250\,\mathrm{Hz}$. Torque-free rigid motion keeps $f=250.0\,\mathrm{Hz}$ forever, and damping the wobble by internal friction at fixed $J$ gives $J_0/(2\pi I_3)\simeq249.998\,\mathrm{Hz}$, also $250\,\mathrm{Hz}$.
+
+`from math import cos, hypot, radians, sin; a = radians(55.1); print(f"{250.0 * cos(a) / hypot((1 + 1.0e-5) * sin(a), cos(a)):.3g} Hz")`
+
+Source: Cutler and Jones, "Gravitational wave damping of neutron star wobble", Sec. II, p. 3 of the arXiv PDF. [PDF, p. 3](https://arxiv.org/pdf/gr-qc/0008021v1#page=3)
