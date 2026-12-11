@@ -1,0 +1,9 @@
+Keyed at 0.215, a ratio with no unit. The first section of the verification notes prints "KEY residual amplitude ratio = 0.21533 -> 0.215", and the numerical integration in the second section gives 0.21533347.
+
+By hand, the tanker runs at $450/18.0=25.0\ \mathrm{m\,s^{-1}}$, which is $90.0\ \mathrm{km\,h^{-1}}$, so the LTA rate of rotation is 0.09 and the crossfall change of 0.0710 needs $0.0710\times 90.0/0.09=71.0\ \mathrm{m}$, more than the 23.43 m from the width formula. That gives $T=2.840\ \mathrm{s}$. With $k=\pi/2.40\ \mathrm{m^{-1}}$, $h=0.90\ \mathrm{m}$ and $g=9.81\ \mathrm{m\,s^{-2}}$, the slosh frequency is $\omega=\sqrt{gk\tanh(kh)}=3.2585\ \mathrm{rad\,s^{-1}}$, and $2|\sin(\omega T/2)|/(\omega T)$ rounds to 0.215.
+
+A fixed 0.50 percent edge gradient in place of the LTA rule gives $0.0710\times 3.30/0.005=46.86\ \mathrm{m}$ and $T=1.8744\ \mathrm{s}$, and the same expression then gives 0.0287.
+
+`from math import pi, sin, sqrt, tanh; phase = 2.840 * sqrt(9.81 * (pi / 2.40) * tanh((pi / 2.40) * 0.90)); print(f"{2 * abs(sin(phase / 2)) / phase:.3g}")`
+
+The rule is clause 10.4.2.5.3 of the Land Transport Authority, Singapore, Civil Design Criteria for Road and Rail Transit Systems, Revision A2, September 2019, PDF page 208.
