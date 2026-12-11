@@ -1,0 +1,8 @@
+Key: day 873 after the first sample.
+"KEY day of the change = 873.035577 -> 873"
+
+Hand calculation: the cited table prints $k_e = 7.59 \times 10^{-4}$ per day for perfluorononanoic acid. On an interval of constant intake the balance gives $C_{\text{end}} = C_{\text{start}} e^{-k_e \Delta t} + (r/k_e)(1 - e^{-k_e \Delta t})$, so the plateaus are $13.175$ and $2.635$ ng per mL. Joining the two intervals, $C(1800) = C(0)e^{-1800k_e} + (r_2/k_e)(1 - e^{-1800k_e}) + ((r_1-r_2)/k_e)(e^{-k_e(1800-s)} - e^{-1800k_e})$, whose first two terms are $2.473062$ ng per mL. Setting the whole thing to $5.00$ ng per mL gives $s = 873.04$ days, with the serum at $7.4145$ ng per mL on that day. A change on day $872$ would end at $4.9959$ ng per mL and one on day $874$ at $5.0038$, so the nearest whole day is $873$.
+
+Most tempting wrong answer: day $484$, from the perfluorooctanoic acid column, $4.95 \times 10^{-4}$ per day. Rebuilding the rate constant from the $900$ day half-life row gives day $889$.
+
+Source: ATSDR, Toxicological Profile for Perfluoroalkyls, May 2021, Table A-4, page A-13.
