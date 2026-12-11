@@ -1,0 +1,12 @@
+Key: $16.50\,\mathrm{mmol}$ acetate.
+
+In the verification notes under "Acetate balance and alternate calculations," key.py prints:
+"KEY acetate (mmol) = 16.5 -> 16.50"
+
+Glucose and xylose give $2(15.00)+(5/3)(9.00)=45.00\,\mathrm{mmol}$ each of pyruvate and NADH. Lactate uses $12.00\,\mathrm{mmol}$ of each, leaving $33.00\,\mathrm{mmol}$ of pyruvate for acetyl-CoA and $33.00\,\mathrm{mmol}$ of NADH for ethanol. The ethanol amount is $33.00/2=16.50\,\mathrm{mmol}$, leaving $33.00-16.50=16.50\,\mathrm{mmol}$ of acetate.
+
+The tempting phosphoketolase calculation gives $39.00\,\mathrm{mmol}$ each of pyruvate and NADH and $9.00\,\mathrm{mmol}$ of direct acetyl-phosphate. It gives $39.00-12.00=27.00\,\mathrm{mmol}$ of acetyl-CoA and $27.00/2=13.50\,\mathrm{mmol}$ of ethanol, yielding $27.00+9.00-13.50=22.50\,\mathrm{mmol}$ of acetate.
+
+print(f"{(2 * 15.00 + 5 * 9.00 / 3 - 12.00) / 2:.2f} mmol")
+
+Source: Andreevskaya et al. (2015), Results, section "General metabolism", https://pmc.ncbi.nlm.nih.gov/articles/PMC4421071/
