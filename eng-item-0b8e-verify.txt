@@ -1,0 +1,11 @@
+Key value is $8.35\,\mathrm{K}$.
+
+The script prints "KEY aluminium temperature rise (K) = 8.349066 -> 8.35".
+
+Clause 9.1.4 of СП РК 2.03-105-2013 sets $120\,\mathrm{mm^2}$ for a $110\,\mathrm{kV}$ main line in a seismic area and allows a branch one standard size smaller, so the branch B to D takes $95\,\mathrm{mm^2}$. At the $100\,\mathrm{mm^2}$ reference the Joule input is $108\,\mathrm{W\,m^{-1}}$ and the steady rise is $54\,\mathrm{K}$. The two heat balances give decay rates of $0.0067940875$ and $0.1279885212\,\mathrm{s^{-1}}$ with amplitudes $53.152729$ and $0.847271\,\mathrm{K}$, so the reference rise at $20\,\mathrm{s}$ is $7.53503\,\mathrm{K}$. The area change leaves the decay rates alone and scales the rise by $(100/95)^2$, giving $8.349066\,\mathrm{K}$.
+
+The most tempting wrong answer is $5.23\,\mathrm{K}$, from giving the branch the $120\,\mathrm{mm^2}$ main line minimum.
+
+`from math import exp; print(f"{(53.152729 * (1 - exp(-0.0067940875 * 20)) + 0.847271 * (1 - exp(-0.1279885212 * 20))) * (100 / 95)**2:.3g} K")`
+
+The rule is clause 9.1.4 of Kazakhstan's СП РК 2.03-105-2013, printed p. 10.
