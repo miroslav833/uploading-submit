@@ -1,0 +1,11 @@
+Keyed on serine as the one donor these cells can oxidise, the acetate comes to 8.0 mmol.
+
+The attached notes run key.py, and it prints "KEY acetate (mmol) = 8.00 -> 8.0".
+
+Alanine is not used by this organism, so the $4.00\,\mathrm{mmol}$ of it gives nothing. The $6.00\,\mathrm{mmol}$ of serine gives $6.00\,\mathrm{mmol}$ of acetate and $6.00\,\mathrm{mmol}$ of electron pairs. Proline takes $4.00$ of the pairs. The $2.00$ left reduce $2.00\,\mathrm{mmol}$ of glycine to acetate. That makes $6.00+2.00=8.0\,\mathrm{mmol}$.
+
+Most solvers who miss will land on $20.0\,\mathrm{mmol}$. They count alanine as the Stickland donor of the textbooks, with two pairs and one acetate each, and get $6.00+4.00+10.00$.
+
+`print(f"{6.00 + (6.00 - 4.00):.1f}")`
+
+The fact comes from Fonknechten et al. (2010), BMC Genomics 11, article 555. They write that the Stickland pair of alanine and glycine "is not operative in C. sticklandii" and that the gene for alanine dehydrogenase is absent.
