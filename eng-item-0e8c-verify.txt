@@ -1,0 +1,11 @@
+Key: $138\,\mathrm{mm}$.
+
+"KEY longitudinal bearing displacement = 138.06 mm -> 138 mm"
+
+At convergence, the secant stiffness $K_\mathrm{eff}=7{,}897.2\,\mathrm{kN/m}$ gives $T=2\pi\sqrt{W/(gK_\mathrm{eff})}=2.0191\,\mathrm{s}$. The loop energy $E_D=204.90\,\mathrm{kN\,m}$ gives $\xi=100E_D/(2\pi K_\mathrm{eff}D^2)=21.66\%$ and $\eta=0.61241$. The category I square-root branch gives $\beta=1.11274$, so $A\beta\eta g=1.3370\,\mathrm{m/s^2}$. Substitution gives $D=S_a W/(gK_\mathrm{eff})=(1.3370\times8{,}000)/(9.81\times7{,}897.2)\,\mathrm{m}=0.13806\,\mathrm{m}$, which rounds to $138\,\mathrm{mm}$.
+
+The tempting $61\,\mathrm{mm}$ result comes from using inverse-period decay. At its converged period of $1.667\,\mathrm{s}$ the model uses $\beta=0.8$ and $\eta=0.55$, giving $(0.2\times0.8\times0.55\times8{,}000-400)/5{,}000\,\mathrm{m}=60.80\,\mathrm{mm}$.
+
+`print(round(1000 * 1.3370 * 8000 / (9.81 * 7897.2)), "mm")`
+
+Source: BNbD 22-01-21 (2021), clause 5.6, equation (3), printed p. 19, and the dynamic coefficient lower limit on printed p. 20.
