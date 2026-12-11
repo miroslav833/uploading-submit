@@ -1,0 +1,7 @@
+Key value is $1019\,\mathrm{kN}$, from the line "KEY bearing shear (kN) = 1019.24 -> 1019" of key.py in the verification notes.
+
+The depth average is $C=(2.0\cdot24+1.6\cdot6)/30=1.92$, so $T_B=0.768\,\mathrm{s}$. The first mode has a period of $3.2063\,\mathrm{s}$, and since $C>1.8$ and $T_1>T_B$ the code spectrum of NCSP-07 (section 3.5.1.1, text under Figure 3.2, p. 24058) keeps the plateau for that mode. The second mode, at $0.6156\,\mathrm{s}$, lies on the ordinary plateau. Both ordinates are $2.4525\,\mathrm{m/s^2}$. The modal bearing forces are $1018.55\,\mathrm{kN}$ and $-37.55\,\mathrm{kN}$, and the square root of their summed squares is $1019.24\,\mathrm{kN}$.
+
+Scaling the first-mode ordinate by $T_B/T_1$ on the ordinary descending branch gives $247\,\mathrm{kN}$ instead.
+
+`print(round((1018.55**2 + (-37.55)**2)**0.5))`
