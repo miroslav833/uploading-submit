@@ -1,0 +1,11 @@
+Key: $92.6\ \mathrm{mm}$.
+
+The key.py output line is "KEY roof displacement (mm) = 92.58 -> 92.6".
+
+The frame eigenproblem gives squared angular frequencies $(26.7451,168.2549)\ \mathrm{s^{-2}}$, periods $(1.2149,0.4844)\ \mathrm{s}$ and participation factors $(1.18900,-0.18900)$ for unit roof components. The first period gives $x=(0.5/1.2149)^2=0.16937$ and $C_h=2.5[1.8+(1-1.8)x]x=0.70478$. The second period gives the plateau value $C_h=2.5$. Multiplying by $ZIg$ and dividing by the respective squared angular frequencies gives spectral displacements $(0.07755,0.04373)\ \mathrm{m}$. Applying the participation factors gives signed modal roof displacements $(92.210,-8.265)\ \mathrm{mm}$, whose SRSS is $92.58\ \mathrm{mm}$.
+
+Using a $1/T$ descending branch gives $C_h(T_1)=2.5(0.5/1.2149)$ and raises the SRSS roof displacement to $135\ \mathrm{mm}$.
+
+`print(f"{(92.210**2 + (-8.265)**2)**0.5:.3g}")`
+
+Source: NBC 105:2020, clauses 4.1.1 and 4.1.2 and Table 4-1, printed pp. 19-20 (PDF pp. 27-28).
