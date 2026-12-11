@@ -1,0 +1,9 @@
+Key value is 4.41 kN m. The attached key.py prints it as "KEY peak bending moment (kN m) = 4.4064 -> 4.41".
+
+The diagonal is $2.50\ \mathrm{m}$ long at $36.87^\circ$ from the vertical, past the $15^\circ$ limit in section 51.4.2 of ÖVE/ÖNORM E 8111, so it carries a soil prism over $3b=0.36\ \mathrm{m}$. Per metre of member and normal to it, that is $q(x)=18(0.36)(0.50+0.80x)(0.60)^2=1.1664+1.86624x\ \mathrm{kN\,m^{-1}}$. With $k=\sqrt{70/120}=0.763763\ \mathrm{m^{-1}}$ and zero moment at both pins, $M(x)=[q_0\cos kx+(q_L-q_0\cos kL)\sin kx/\sin kL-q(x)]/k^2$, which peaks at $4.4064\ \mathrm{kN\,m}$ at $x=1.3384\ \mathrm{m}$. key.py gets the same peak with a finite-difference solve.
+
+A prism over one width gives $1.47\ \mathrm{kN\,m}$, and a first-order analysis with the right load gives $2.77\ \mathrm{kN\,m}$.
+
+`print(f"{4.4064:.3g} kN m")`
+
+The rule is in section 51.4.2 of ÖVE/ÖNORM E 8111:2002-09-01 as printed in BGBl. II Nr. 33/2006, gazette pp. 38 to 39.
