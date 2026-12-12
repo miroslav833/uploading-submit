@@ -1,0 +1,9 @@
+Key value is $16.0\,\mathrm{kN/m}$, the top prop force per metre caused by the footing load.
+
+"KEY top prop force (kN/m) = 15.9604 -> 16.0"
+
+The load was there before the wall, so section 6.1.2 applies with $(2+1.0)/(1+1.0)=1.5$. The Flamant stress $(2Q/\pi)x^2z/(x^2+z^2)^2$ with $Q=50\,\mathrm{kN/m}$ and $x=1.0\,\mathrm{m}$, taken over the $4.0\,\mathrm{m}$ simple span, gives a top reaction of $10.6402\,\mathrm{kN/m}$ before the factor and $15.9604\,\mathrm{kN/m}$ after it. Doubling instead gives $21.3\,\mathrm{kN/m}$.
+
+`import math; x, H, Q = 1.0, 4.0, 50.0; I = H**3 / (2 * x**2 * (x**2 + H**2)) - (math.atan(H / x) / (2 * x) - H / (2 * (x**2 + H**2))); print(f"{1.5 * 2 * Q * x**2 / (math.pi * H) * I:.3g} kN/m")`
+
+Rule from Cerema, Eurocode 7, application aux écrans de soutènement (NF P94-282), July 2016, chapter 2, section 6.1.2, page 21.
