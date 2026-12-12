@@ -1,0 +1,5 @@
+Key value is 2.53 mm (2.5308 mm before rounding).
+
+The hoist is medium under § 541 of Dz.U. 2017 poz. 1118 (3.2 m/s, 34 kN) and makes $(2\times8\times60)/12 = 80$ cycles a day, so it is in traffic class II. Dz.U. 2004 Nr 99 poz. 1003, annex point 1.3.7(2), printed page 6894, sets the minimum sheave-to-rope ratio for medium class II hoists at 60 for stranded rope, so $R = 60(0.032)/2 = 0.960\,\mathrm{m}$. The wrap gives $p_2 = 80000\sin(120^\circ)/(\pi R) = 22972\,\mathrm{N/m}$. The inextensible ring has second-harmonic bending stiffness $9EI/R^4 = 8.4771\times10^6\,\mathrm{N/m^2}$, and the spoke foundation brings the total to $9.0771\times10^6\,\mathrm{N/m^2}$. Dividing gives $2.5308\times10^{-3}\,\mathrm{m}$, or 2.53 mm.
+
+The tempting answer is 5.25 mm, from the ratio 80 that applies to large hoists and to medium class I hoists (5.249 mm before rounding). A one-line check is from math import pi, radians, sin; print(format(1000 * 80000 * sin(radians(120)) / (pi * 0.960 * (9 * 800000 / 0.960**4 + 600000)), ".3g"), "mm").
