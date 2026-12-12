@@ -1,0 +1,9 @@
+Key value is 23.1 %, from the key.py line "KEY least moisture-recovery effectiveness = 23.0778 %".
+
+At 2,400 m the section 1.5 limit is $30-16=14$ % RH, or $0.14\times18.32=2.5648\,\mathrm{g/m^3}$. The effective flow $q=150(1-\eta)$ that puts the 10 % level of the daily cycle, mean $0.70+260/q$ less $\cos(0.1\pi)\,70/|Z|$, on that limit is 115.3832 m³/h, so $\eta=23.08$ %. An RK4 run of the room and store balances at this $\eta$ spends 10.000 % of the day below the limit.
+
+The 30 % limit without the altitude reduction gives 67.85 %.
+
+A one line check is `import math; q=115.3832; w=2*math.pi/24; Z=1j*w*180+q+50-2500/(50+1j*w*500); print(round(0.70+260/q-70*math.cos(0.1*math.pi)/abs(Z),4), round(100*(1-q/150),2))`, which prints 2.5648 23.08.
+
+The rule is section 1.5 of Huber, Ventilation des habitations, SuisseEnergie and EnDK, January 2023.
