@@ -1,0 +1,9 @@
+Key value is 3.56 MN m.
+
+Under "Design forces and peak pile moment", key.py prints "KEY peak moment decrease = 3.5578 MN m -> 3.56 MN m".
+
+TRVK Bro 11, B.4.2 row f, takes the smaller of $25\%$ bearing friction and the largest launching equipment force at the ultimate limit state. That is $\min(2.50, 2.10) = 2.10\,\mathrm{MN}$ while the girder cantilevers past the support and $\min(1.25, 2.10) = 1.25\,\mathrm{MN}$ after the nose lands, a drop of $0.85\,\mathrm{MN}$. With $\beta = 0.500\,\mathrm{m^{-1}}$ and the load $4.00\,\mathrm{m}$ above ground, zero shear sits where $\tan\beta z = 1/5$, $z = 0.3948\,\mathrm{m}$, and the largest moment there is $4.18561\,H$. So the drop is $4.18561\times 0.85 = 3.5578\,\mathrm{MN\,m}$, or $3.56\,\mathrm{MN\,m}$.
+
+Using $25\%$ friction in both positions without the equipment limit gives $5.23\,\mathrm{MN\,m}$ instead.
+
+The rule is in TRVK Bro 11, publication 2011:085, B.4.2 row f, printed p. 62: https://trafikverket.diva-portal.org/smash/get/diva2%3A1542357/FULLTEXT01.pdf#page=64
