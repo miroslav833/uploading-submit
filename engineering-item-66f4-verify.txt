@@ -1,0 +1,9 @@
+Key value is $1.33\,\mathrm{MVAr}$. In the verification notes, key.py prints "KEY plant reactive injection (MVAr) = 1.3332 -> 1.33".
+
+With an impedance base of $40.0\,\Omega$ and $v_i=|V_i|^2$ in per unit, the plant-to-load section gives $v_1=v_2+0.0605+0.001132625/v_2$. Solving both sections together with the Enedis $Q=f(U)$ law puts the plant at $|V_1|=0.966548$ per unit and the load at $|V_2|=0.934033$ per unit. That voltage is on the injection ramp from $0.9600$ to $0.9725$ per unit, so the plant injects $2.80(0.9725-0.966548)/0.0125=1.3332\,\mathrm{MVAr}$. The upstream section then receives $0.37533+j0.34835$ per unit and returns $1.0000$ per unit at the substation.
+
+A guessed symmetric deadband with its lower edge at $0.9750$ per unit gives $1.45\,\mathrm{MVAr}$ instead.
+
+`print(f"{2.80 * (0.9725 - 0.966548) / 0.0125:.3g} MVAr")`
+
+The rule comes from Enedis-NOI-RES_60E (2017), section 6 "Loi de réglage", p. 5, reissued unchanged as Enedis-MOP-RES_079E (2025).
