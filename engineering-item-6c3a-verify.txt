@@ -1,0 +1,9 @@
+Key value is $+3.18\,\mathrm{m}$. In the verification notes, key.py prints "KEY stopping offset = +3.1812 m -> +3.18 m".
+
+The timed speed is $100/6.00=16.6667\,\mathrm{m/s}=60.0\,\mathrm{km/h}$, and Table 3-1 of the LTA code gives a $20\,\mathrm{m}$ longitudinal safety buffer at that speed. With $a(t)=7.50(1-e^{-t/0.300})$ the car stops at $t_s=2.52216\,\mathrm{s}$ after $x_s=v_0t_s-7.50[t_s^2/2-0.300t_s+0.300^2(1-e^{-t_s/0.300})]=23.1812\,\mathrm{m}$, so the front ends $23.1812-20=3.1812\,\mathrm{m}$ inside the work area.
+
+Instant full braking would stop the car in $18.52\,\mathrm{m}$, $1.48\,\mathrm{m}$ short.
+
+`from math import exp; t = 100 / 6 / 7.5 + 0.3; print(f"{100 / 6 * t - 7.5 * (t * t / 2 - 0.3 * t + 0.09 * (1 - exp(-t / 0.3))) - 20:+.3g} m")`
+
+The rule comes from the Land Transport Authority, Singapore, Code of Practice for Traffic Control at Work Zone (July 2019 edition), clause 3-5.2(3)(a) and Table 3-1, p. 14.
