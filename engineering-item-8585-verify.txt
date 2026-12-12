@@ -1,0 +1,11 @@
+Key value is $237\,\mathrm{J}$.
+
+The key.py output line is "KEY lowest-mode peak elastic energy (J) = 236.803399 -> 237".
+
+The $2$ roof outriggers make $2$ suspensions, so item 3 of section 4.2.6.2 gives $0.5\,\mathrm{m/s}$. With the drums fixed, the stiffness matrix divided by the common stiffness is $\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$. Its lower eigenvalue is $(3-\sqrt{5})/2$, with mode shape $(1,\varphi)$ and $\varphi=(1+\sqrt{5})/2$. The common starting velocity projects onto this mode with effective mass $m(1+\varphi)^2/(1+\varphi^2)=1894.427\,\mathrm{kg}$ for $m=1000\,\mathrm{kg}$. The mode starts with no elastic energy about equilibrium, so its peak elastic energy is $\tfrac12m_{\mathrm{eff}}v^2=236.803399\,\mathrm{J}$, or $237\,\mathrm{J}$ to 3 significant figures.
+
+Counting the $4$ ropes as suspensions gives $v=0.3\,\mathrm{m/s}$ under item 4, and the same effective mass gives $85.249224\,\mathrm{J}$.
+
+`print(f"{0.5 * 1000 * 0.5**2 * (1 + 2 / 5**0.5):.3g} J")`
+
+The speed table is in DGUV Regel 101-005, "Hochziehbare Personenaufnahmemittel", January 2015, section 4.2.6.2, page 13.
