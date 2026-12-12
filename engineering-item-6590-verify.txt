@@ -1,0 +1,5 @@
+Key value is 0.692 mrad (0.69247 mrad before rounding).
+
+The rack has no seismic certificate and its first beam is at $0.80\,\mathrm{m}$, above the $0.40\,\mathrm{m}$ class 2 limit, so Table 4 of the 2023 CSLLPP guideline (section 7.1.2, printed pages 12 to 13) puts it in class 3: half the load levels from the bottom, rounded down without the ground level, which is 2 of 5. Then $W = 22\,\mathrm{kN}$ and $S = 28\,\mathrm{kN\,m}$. Eliminating the base translation gives a rotational stiffness of $7754\,\mathrm{kN\,m/rad}$ less the gravity term, and $\theta = 250(28 - 0.30 \times 22)/(7754 - 28) = 0.69247\,\mathrm{mrad}$. key.py prints "KEY base rotation (mrad) = 0.69247 -> 0.692".
+
+The tempting answer is 1.44 mrad, from three loaded levels. A one-line check is W, S = 22, 28; print(round(250*(S - 0.3*W)/(7754 - S), 3), "mrad").
