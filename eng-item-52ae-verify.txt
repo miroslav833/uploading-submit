@@ -1,0 +1,5 @@
+Key value is 10.3 kN (10.2694 kN before rounding).
+
+The trolley runs on one track rope, so DL/T 2541-2022 clause 3.1.1 makes this a single-rope ropeway, and clause 5.1.4 with Table 2 (PDF p. 11) sets its minimum track-rope safety factor at 2.6, against 3.4 for multi-rope ropeways. The anchor tension limit is $330/2.6 = 126.9231\,\mathrm{kN}$. With kN and m, Irvine's compatibility condition reads $(400.1667 + 245P + 50P^2)/(2H^2) - 0.0555787 = 0.005(H - 60.0)$, and the anchor limit gives $H = \sqrt{126.9231^2 - [(4.9 + P)/2]^2}$. Solving gives $P = 13.2694\,\mathrm{kN}$ and $H = 126.5975\,\mathrm{kN}$; less the $3.0\,\mathrm{kN}$ trolley the payload is $10.2694\,\mathrm{kN}$.
+
+The tempting answer is 6.58 kN, from a generic track-rope factor of 3.0 (anchor limit 110 kN, point load 9.5785 kN). The multi-rope row, 3.4, gives 3.94 kN. A check is to run verification/key.py, which solves the same two equations by bisection and prints 10.2694 kN.
