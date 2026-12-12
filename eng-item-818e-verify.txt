@@ -1,0 +1,9 @@
+Key value is 36.6 min, from the key.py line "KEY latest protection time = 2196.49 s = 36.6082 min".
+
+The deck is 0.100 m thick, below 0.20 m, so AAB section 3.8.3 allows $1.5\times0.100/0.20=0.750\,\mathrm{kg/m^2}$. Each kelvin of mean cooling evaporates $0.80\times2.25\times10^6\times0.100/2.40\times10^6=0.0750\,\mathrm{kg/m^2}$, so the limit comes at a 10 K mean fall, $(\bar T-4)/30=2/3$. With $\mathrm{Bi}=5.5556$ and $\alpha=8.0\times10^{-7}\,\mathrm{m^2/s}$ the series gives 2196 s; a finite-difference run agrees.
+
+The unreduced 1.5 kg/m² gives 117 min.
+
+A one line check of the first term alone is `import math; m=1.334972; B=100*0.1/1.8; print(math.log(2*B*B/(m*m*(m*m+B*B+B))/(2/3))/(m*m*8e-7/0.01)/60)`, which prints 35.9; the higher terms of the series bring it to 36.6.
+
+The rule is section 3.8.3 of AAB Betonbro - Beton, May 2025.
