@@ -1,0 +1,7 @@
+Key value is $4.47\ \mathrm{kN}$.
+
+CNR-DT 205/2007, Section 3.6.2(3), p. 10: "In presenza di carichi sia durevoli che ciclici, il fattore di conversione complessivo si ottiene come prodotto dei relativi fattori di conversione" (when both sustained and cyclic loads are present, the overall conversion factor is the product of the relevant factors). Table 3-3, p. 10, gives the serviceability values 0,30 for "Quasi permanente" and 0,50 for "Carico Ciclico (fatica)". Section 6.1(1), p. 35, sets the stress limit $f_{Rd}=\eta f_{Rk}/\gamma_f$.
+
+So $\eta=1.0\times0.30\times0.50=0.15$ and $f_{Rd}=45\ \mathrm{MPa}$. The pipe pull gives $15.0\ \mathrm{MPa}$ in the tension bar, leaving $30\ \mathrm{MPa}$, or a storey shear amplitude of $10.8\ \mathrm{kN}$. The two-storey response at $12.0\ \mathrm{rad/s}$ gives a storey shear of $2.414246F$, so $F=4.4734464\ \mathrm{kN}$.
+
+key.py prints "KEY agitator force amplitude (kN) = 4.4734464 -> 4.47". The quasi-permanent factor alone gives $11.2\ \mathrm{kN}$.
