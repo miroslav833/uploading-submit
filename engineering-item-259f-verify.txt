@@ -1,0 +1,7 @@
+Key value is 0.490 mm (0.4902 mm before rounding).
+
+The bus carries only children aged 3 to 6, so GB 24407-2012 clause 3.2 makes it a preschool bus, and clause 5.3.1 gives 30 kg per child for the clause 5.9 tilt test (printed pp. 2 and 4 to 5 of the official text).
+
+Each leg carries 30 x 9.81 x cos 32° = 249.58 N normal to the floor. The rail and bed give beta = 2.00 per metre and beta a = 0.90, the own-leg deflection is 0.31198 mm and the second leg raises it by the factor 1.57120, so the deflection is 0.4902 mm. A generic 54 kg ballast gives 0.882 mm, 80% too large.
+
+A one-line check is `from math import cos, exp, radians, sin; print(f"{1000 * 30 * 9.81 * cos(radians(32)) * 2.00 / (2 * 800000) * (1 + exp(-0.90) * (cos(0.90) + sin(0.90))):#.3g} mm")`.
