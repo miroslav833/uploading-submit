@@ -1,0 +1,5 @@
+Key value is $20.6\,\mu\mathrm{s}$. In the uploaded verification notes, under "Key calculation and wrong values", key.py prints "KEY slow time constant (us) = 20.619 -> 20.6".
+
+Worked by hand, the $77\,\Omega$ resistor on the $20\,\mathrm{kV}$ network gives a $150\,\mathrm{A}$ regime, and for a rural subdivision with separate earths section 4.2 of SéQuélec GP 03 (PDF p. 9) asks for a global neutral earth of $5\,\Omega$. The matrix gives a global resistance of $4r/3$, so $r=3.75\,\Omega$. The constrained modes satisfy $\sum_i1/(r-\lambda L_i)=0$, the slow root is $u=(6-\sqrt3)/11$, and $\tau=11\times 30\,\mu\mathrm{H}/(3.75\times 4.26795)=20.62\,\mu\mathrm{s}$, so $20.6\,\mu\mathrm{s}$.
+
+The most tempting wrong answer is $6.87\,\mu\mathrm{s}$, from the $15\,\Omega$ row. The guide is at https://www.enedis.fr/media/2237/download#page=9
