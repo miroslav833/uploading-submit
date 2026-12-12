@@ -1,0 +1,9 @@
+Key value is 9.70 mm, from the key.py line "KEY first peak of the upper mass = 9.701489 mm".
+
+Annex 2, item 4 of the Bulgarian ordinance on lifting equipment (2010) allows an offset of abutting rail ends of 3 mm in service for portal cranes (1 mm at installation), so $h=3\,\mathrm{mm}$. For the two masses the house moves as $y_2/h=1-2.139152\cos(25.745t)+1.139152\cos(35.280t)$; its first maximum is at $t=0.14852\,\mathrm{s}$ with $y_2/h=3.23383$, so the house rises $9.70\,\mathrm{mm}$.
+
+With the 1 mm installation value it would rise 3.23 mm, and with a rigid crane on the lower spring $2h=6.00\,\mathrm{mm}$.
+
+A one line check is `import math; print(3*(1-2.139152*math.cos(25.74533*0.14852)+1.139152*math.cos(35.27999*0.14852)))`, which prints 9.7015.
+
+The rule is item 4 of Annex 2 to the ordinance, portal-crane column for operation, PDF page 52.
