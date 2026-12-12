@@ -1,0 +1,9 @@
+Key value is 7.50 kN, from the key.py line "rule value lateral contact force (kN) = 7.5 -> 7.50".
+
+The roller at $12.0\,\mathrm{m}$ is past the split at $0.4(20.0\,\mathrm{m})=8.0\,\mathrm{m}$, so the side guide may deviate $5.0\,\mathrm{mm}$, and after the $2.0\,\mathrm{mm}$ gap there is $3.0\,\mathrm{mm}$ of interference. The nose cantilever gives $0.120\,\mathrm{mm/kN}$, the bracket $0.080\,\mathrm{mm/kN}$, and the rail on its bedding $0.200\,\mathrm{mm/kN}$ from $\beta=1.00\,\mathrm{m^{-1}}$ and point stiffness $8EI_r\beta^3=5000\,\mathrm{kN/m}$. key.py checks this rail stiffness again by integrating the infinite beam Green function. The compliances add to $0.400\,\mathrm{mm/kN}$, and $3.0/0.400$ gives $7.50\,\mathrm{kN}$.
+
+With the connection end row of $2.0\,\mathrm{mm}$ at the roller the force is $0\,\mathrm{kN}$.
+
+A one line check is `print(f"{(5.0 - 2.0) / (0.120 + 0.080 + 0.200):#.3g}")`, which prints 7.50.
+
+The tolerance is on page 5 of 12 of Main Roads Western Australia Specification 808 Incremental Launching, issued 12/10/2020, clause 808.08(3)(ii)(d).
