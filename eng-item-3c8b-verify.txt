@@ -1,0 +1,13 @@
+The figure carries these data. Each sealing arc is 105 mm long, each crest land is 5.0 mm wide in the slip direction, and the slip crosses land 1 and then land 2. Crest clearance at s = 0, 21, 42, 63, 84 and 105 mm is 18, 22, 29, 40, 50 and 58 um on the drive spindle and 23, 31, 41, 52, 61 and 67 um on the idler spindle.
+
+In the closed chambers the rotation throws the denser water out to the casing bore, so the crest clearances run full of water (Aleksieva 2008, pp. 56-57) and the slip takes 0.89 mPa s. With the clearance linear between stations, the integral of h^3 along the arc is 6.671e-15 m^4 for the drive crest and 1.289e-14 m^4 for the idler crest. One land then conducts (6.671e-15 + 1.289e-14)/(12 x 0.89e-3 x 5.0e-3) = 3.663e-10 m^3/(s Pa), and the two lands in series 1.832e-10 m^3/(s Pa), or 0.06594 m^3/h per bar. The operating point solves Q = 0.600 - 0.06594 (2.00 + 8.00 Q^2), so Q = 0.3885 m^3/h, which is 0.39 m^3/h to two significant figures, at a pressure rise of 3.21 bar.
+
+The most tempting wrong answer uses the stirred-stream reading of 10 mPa s in the clearances and gives 0.57 m^3/h. The oil viscosity gives 0.59 m^3/h.
+
+These few lines of Python redo the sum and print the slip per bar and the delivery.
+S=[0,21,42,63,84,105]; D=[18,22,29,40,50,58]; I=[23,31,41,52,61,67]
+f=lambda h: sum((S[i+1]-S[i])*1e-3*(h[i]+h[i+1])*1e-6*((h[i]*1e-6)**2+(h[i+1]*1e-6)**2)/4 for i in range(5))
+k=(f(D)+f(I))/(12*0.89e-3*5e-3)/2*3600*1e5
+A=k*8; C=0.6-2*k; print(k, (-1+(1+4*A*C)**0.5)/(2*A))
+
+It prints 0.06594 and 0.3885.
