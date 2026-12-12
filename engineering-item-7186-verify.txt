@@ -1,0 +1,11 @@
+Key value is 69.2 J.
+
+In the verification notes key.py prints "KEY second actuator work = 69.24 J -> 69.2 J".
+
+The frame shears of $8.0\,\mathrm{kN}$ and $9.5\,\mathrm{kN}$ are both under $20\%$ of the $100\,\mathrm{kN}$ base shear, so GB 55005-2021 clause 4.4.5 takes the frame shear up to the smaller of $25\,\mathrm{kN}$ and $1.8 \times 9.5 = 17.1\,\mathrm{kN}$, and the second actuator adds $9.1\,\mathrm{kN}$. With $P = 500\,\mathrm{kN}$, $EI = 4500\,\mathrm{kN\,m^2}$ and $qL = 1$, one column has a sway stiffness of $Pq\cos(qL)/[\sin(qL) - qL\cos(qL)] = 299.003\,\mathrm{kN/m}$; the two give $598.006\,\mathrm{kN/m}$, and $(\Delta V)^2/(2K) = 69.24\,\mathrm{J}$.
+
+The most tempting wrong answer is $32.7\,\mathrm{J}$, from the concrete rule of $20\%$ and $1.5$ times the largest frame shear.
+
+print(f"{1000 * 9.1**2 / (2 * 598.006):.3g} J")
+
+The clause is reproduced on printed page 74 of the Hubei review guide. [Hubei review guide](https://zjt.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202605/P020260527528176432403.pdf#page=79)
