@@ -1,0 +1,9 @@
+Key value is 26.2 MN/m, from the key.py line "KEY k = 26.190802 MN/m".
+
+The satellite is $45.0+70.0=115.0\,\mathrm{kg}$, a Micro S/C in section 4.2.4 of the SSMS Vega-C User's Manual (200 to 60 kg), so its first lateral frequency must be above 60 Hz. For the chain with base spring $k$, bus $m_1=45.0\,\mathrm{kg}$, ring $k_r=20.0\,\mathrm{MN/m}$ and upper module $m_2=70.0\,\mathrm{kg}$, the frequency equation $(k+k_r-m_1\lambda)(k_r-m_2\lambda)=k_r^2$ gives $k=\lambda[m_1+m_2k_r/(k_r-m_2\lambda)]$ with $\lambda=(2\pi\cdot60)^2$, so $k=26.19\,\mathrm{MN/m}$, and key.py finds the first mode at exactly 60.0 Hz for that $k$.
+
+Taking the satellite as one rigid 115 kg mass gives 16.3 MN/m, and a 40 Hz target gives 8.52 MN/m.
+
+A one line check is `import math; L=(2*math.pi*60)**2; print(L*(45+70*20e6/(20e6-70*L))/1e6)`, which prints 26.19.
+
+The frequency table is on page 36 of section 4 of the SSMS Vega-C User's Manual, Issue 1 Revision 0, Arianespace, September 2020.
